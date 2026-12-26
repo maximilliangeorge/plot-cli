@@ -1,8 +1,8 @@
 import { expect, test } from "bun:test";
-import { gaggleProject } from "../helpers";
+import { plotProject } from "../helpers";
 
 function projectWithRef() {
-  const p = gaggleProject();
+  const p = plotProject();
   p.write("src/a.ts", "one\ntwo\nthree\n");
   const pinned = p.codeCommit("add a.ts");
   const node = p.commit("a.ts does three things", "--ref", "src/a.ts");
@@ -85,7 +85,7 @@ test("a later statement that rests on the same file settles nothing; only a chor
 });
 
 test("status gives branch, head, documents, code, drift and push state in one call", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   const id = p.commit("Here we are");
   p.doc("notes.md", "draft\n");
   const s = p.ok(["status"]);
@@ -104,7 +104,7 @@ test("status gives branch, head, documents, code, drift and push state in one ca
 });
 
 test("drift is listed by file, with the nodes that rest on it and one command per change", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   p.write("src/a.ts", "one\ntwo\nthree\n");
   p.write("src/b.ts", "b\n");
   const pinned = p.codeCommit("add a.ts and b.ts");
@@ -118,7 +118,7 @@ test("drift is listed by file, with the nodes that rest on it and one command pe
   expect(out.files).toBe(2);
   const s = p.ok(["status"]);
   expect([s.drifted, s.driftedFiles]).toEqual([3, 2]);
-  expect(p.ok(["status"], { text: true })).toContain("Drift: 3 drifted references in 2 files (gaggle drift)");
+  expect(p.ok(["status"], { text: true })).toContain("Drift: 3 drifted references in 2 files (plot drift)");
   const h = (c: string) => c.slice(0, 7);
   expect(p.ok(["drift"], { text: true }).trim().split("\n")).toEqual([
     "src/a.ts",
@@ -133,7 +133,7 @@ test("drift is listed by file, with the nodes that rest on it and one command pe
 });
 
 test("a file read before it was committed drifts only when it is committed with other content", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   p.write("src/a.ts", "one\n");
   p.codeCommit();
   // Read with an uncommitted edit, and a file git does not track yet.
@@ -169,21 +169,21 @@ test("a file read before it was committed drifts only when it is committed with 
   expect(p.ok(["drift"]).drifted).toEqual([]);
 });
 
-test("what was read travels with the graph, and a node made by an older gaggle still drifts the old way", () => {
-  const p = gaggleProject();
+test("what was read travels with the graph, and a node made by an older plot still drifts the old way", () => {
+  const p = plotProject();
   p.write("src/a.ts", "one\n");
   const node = p.commit("a.ts exists", "--ref", "src/a.ts");
   const full = p.ok(["show", node]).nodes[0];
   const stored = p.git("rev-parse", "--git-common-dir").trim();
-  const file = p.read(`${stored}/gaggle/nodes/${full.fullId}`);
+  const file = p.read(`${stored}/plot/nodes/${full.fullId}`);
   expect(file).toContain(`\ncontent ${full.refs[0].content} src/a.ts\n`);
-  // The ref line keeps its old form, which an older gaggle reads.
+  // The ref line keeps its old form, which an older plot reads.
   expect(file).toMatch(/\nref src\/a\.ts [0-9a-f]{40} dirty\n/);
-  expect(p.read(`${stored}/gaggle/objects/${full.refs[0].content}`)).toBe("one\n");
+  expect(p.read(`${stored}/plot/objects/${full.refs[0].content}`)).toBe("one\n");
 });
 
 test("status says how many code commits were made since the head node", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   const at = p.git("rev-parse", "HEAD").trim();
   p.commit("Here we are");
   expect(p.ok(["status"]).codeSince).toBe(null);
@@ -199,7 +199,7 @@ test("status says how many code commits were made since the head node", () => {
 });
 
 test("status counts the statements, the open ones, and names a report only where one exists", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   const one = p.commit("One");
   p.commit("One, revised", "--supersedes", one);
   p.commit("tidy", "--chore");
@@ -209,7 +209,7 @@ test("status counts the statements, the open ones, and names a report only where
   let text = p.ok(["status"], { text: true });
   expect(text).toContain("Context: 2 statements\n");
   expect(text).not.toContain("Report:");
-  expect(text).toContain("Open: 1 statement not agreed yet (gaggle context --label open --brief)");
+  expect(text).toContain("Open: 1 statement not agreed yet (plot context --label open --brief)");
   // Settling the question takes it out of the count.
   const at = p.commit("The question is settled", "--supersedes", q);
   expect(p.ok(["status"]).open).toBe(0);

@@ -3,17 +3,17 @@
 import { expect, test } from "bun:test";
 import { chmodSync, existsSync, mkdirSync, realpathSync, renameSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { GIT_ENV, gaggleProject, gitProject, Project, sh, tempDir } from "../helpers";
+import { GIT_ENV, plotProject, gitProject, Project, sh, tempDir } from "../helpers";
 
 const HOOK = resolve(import.meta.dir, "../../skills/report/hooks/stale-check.sh");
 const MAIN = resolve(import.meta.dir, "../../src/main.ts");
 
-// A `gaggle` on PATH that runs this checkout's source.
+// A `plot` on PATH that runs this checkout's source.
 const BIN = (() => {
   const bin = join(tempDir(), "bin");
   mkdirSync(bin);
-  writeFileSync(join(bin, "gaggle"), `#!/bin/sh\nexec bun ${JSON.stringify(MAIN)} "$@"\n`);
-  chmodSync(join(bin, "gaggle"), 0o755);
+  writeFileSync(join(bin, "plot"), `#!/bin/sh\nexec bun ${JSON.stringify(MAIN)} "$@"\n`);
+  chmodSync(join(bin, "plot"), 0o755);
   return bin;
 })();
 
@@ -28,7 +28,7 @@ function hook(p: Project, stdin?: string): string {
 }
 
 function reported(marker = "report") {
-  const p = gaggleProject();
+  const p = plotProject();
   p.commit("One");
   const at = p.commit("Two");
   p.doc("CONTEXT.md", `<!-- ${marker} at ${at} -->\nWe agree on one and two. [${at}]\n`);
@@ -78,19 +78,19 @@ test("after checkout the notice follows that branch's own report, and a merge pu
   expect(hook(p).trim()).toBe(`The report CONTEXT.md is 2 statements behind (written at ${at})`);
 });
 
-test("as an agent hook it answers only gaggle commands, in the harness's format", () => {
+test("as an agent hook it answers only plot commands, in the harness's format", () => {
   const { p, at } = reported();
   p.commit("Three");
   const other = JSON.stringify({ tool_name: "Bash", tool_input: { command: "ls -la" } });
   expect(hook(p, other)).toBe("");
-  const call = JSON.stringify({ tool_name: "Bash", tool_input: { command: 'gaggle commit -m "Three"' } });
+  const call = JSON.stringify({ tool_name: "Bash", tool_input: { command: 'plot commit -m "Three"' } });
   const out = JSON.parse(hook(p, call));
   expect(out.hookSpecificOutput.hookEventName).toBe("PostToolUse");
   expect(out.hookSpecificOutput.additionalContext).toBe(`The report CONTEXT.md is 1 statement behind (written at ${at})`);
 });
 
-// A PATH holding only what the hook itself needs, without gaggle.
-function pathWithoutGaggle(): string {
+// A PATH holding only what the hook itself needs, without plot.
+function pathWithoutPlot(): string {
   const bin = join(tempDir(), "bin");
   mkdirSync(bin);
   for (const tool of ["sh", "cat", "grep", "find", "sort", "head", "sed", "awk", "dirname", "pwd"]) {
@@ -100,44 +100,44 @@ function pathWithoutGaggle(): string {
   return bin;
 }
 
-function hookWithoutGaggle(dir: string, stdin?: string): { code: number; out: string } {
+function hookWithoutPlot(dir: string, stdin?: string): { code: number; out: string } {
   const r = Bun.spawnSync(["/bin/sh", HOOK], {
     cwd: dir,
     stdin: stdin === undefined ? "ignore" : Buffer.from(stdin),
-    env: { ...process.env, PATH: pathWithoutGaggle() },
+    env: { ...process.env, PATH: pathWithoutPlot() },
   });
   return { code: r.exitCode ?? -1, out: r.stdout.toString() };
 }
 
-test("without gaggle on PATH it says so where a graph is in use, and stays quiet elsewhere", () => {
+test("without plot on PATH it says so where a graph is in use, and stays quiet elsewhere", () => {
   const { p } = reported();
-  const call = JSON.stringify({ tool_name: "Bash", tool_input: { command: "gaggle status" } });
-  const r = hookWithoutGaggle(p.dir, call);
+  const call = JSON.stringify({ tool_name: "Bash", tool_input: { command: "plot status" } });
+  const r = hookWithoutPlot(p.dir, call);
   expect(r.code).toBe(0);
   const msg = JSON.parse(r.out).hookSpecificOutput.additionalContext;
-  expect(msg).toContain("gaggle is not on PATH");
+  expect(msg).toContain("plot is not on PATH");
   expect(msg).toContain("install.sh | sh");
-  expect(hookWithoutGaggle(p.dir).out).toContain("gaggle is not on PATH");
-  // A project that does not use gaggle hears nothing.
+  expect(hookWithoutPlot(p.dir).out).toContain("plot is not on PATH");
+  // A project that does not use plot hears nothing.
   const plain = tempDir();
-  expect(hookWithoutGaggle(plain, call)).toEqual({ code: 0, out: "" });
+  expect(hookWithoutPlot(plain, call)).toEqual({ code: 0, out: "" });
 });
 
-// The session-start notice shipped with the gaggle skill.
-const START = resolve(import.meta.dir, "../../skills/gaggle/hooks/session-start.sh");
+// The session-start notice shipped with the plot skill.
+const START = resolve(import.meta.dir, "../../skills/plot/hooks/session-start.sh");
 
 function sessionStart(dir: string, path = `${BIN}:${process.env.PATH}`): string {
   const r = Bun.spawnSync(["/bin/sh", START], {
     cwd: dir,
     stdin: Buffer.from(JSON.stringify({ hook_event_name: "SessionStart", source: "startup" })),
-    env: { ...process.env, ...GIT_ENV, PATH: path, GAGGLE_NO_UPDATE_CHECK: "1" },
+    env: { ...process.env, ...GIT_ENV, PATH: path, PLOT_NO_UPDATE_CHECK: "1" },
   });
   if (r.exitCode !== 0) throw new Error(`hook failed: ${r.stderr.toString()}`);
   return r.stdout.toString();
 }
 
-test("a session in a project with a graph starts with gaggle status; other projects hear nothing", () => {
-  const p = gaggleProject();
+test("a session in a project with a graph starts with plot status; other projects hear nothing", () => {
+  const p = plotProject();
   p.commit("Here we are");
   p.write("a.txt", "a\n");
   p.codeCommit();
@@ -146,23 +146,23 @@ test("a session in a project with a graph starts with gaggle status; other proje
   expect(out).toContain("On branch main at");
   expect(out).toContain("1 commit since the head node was made");
   expect(out).toContain("Context: 1 statement\n");
-  // From a subfolder, and in a second worktree that has never run gaggle.
+  // From a subfolder, and in a second worktree that has never run plot.
   mkdirSync(join(p.dir, "sub"));
   expect(sessionStart(join(p.dir, "sub"))).toContain("On branch main at");
   const second = join(tempDir(), "second");
   p.git("worktree", "add", "-q", second, "-b", "feature");
   expect(sessionStart(second)).toContain("On branch main at");
   // Without the binary it says how to get it.
-  expect(sessionStart(p.dir, `${pathWithoutGaggle()}:${dirname(Bun.which("git")!)}`)).toContain("gaggle is not on PATH");
+  expect(sessionStart(p.dir, `${pathWithoutPlot()}:${dirname(Bun.which("git")!)}`)).toContain("plot is not on PATH");
   // A git project without a graph, and a folder outside git, are left alone.
   expect(sessionStart(gitProject().dir)).toBe("");
   expect(sessionStart(tempDir())).toBe("");
 });
 
 // A project whose context history was pushed to a bare repository, for clones
-// in which `gaggle init` has not been run.
+// in which `plot init` has not been run.
 function pushedProject(): { p: Project; bare: string } {
-  const p = gaggleProject();
+  const p = plotProject();
   p.commit("Here we are");
   const bare = join(tempDir(), "shared.git");
   p.git("init", "-q", "--bare", "-b", "main", bare);
@@ -178,14 +178,14 @@ function cloneOf(bare: string, ...options: string[]): Project {
   return new Project(dir);
 }
 
-test("in a clone where gaggle init has not been run, the session-start notice names it", () => {
+test("in a clone where plot init has not been run, the session-start notice names it", () => {
   const { bare } = pushedProject();
   const c = cloneOf(bare);
   // The remote is gone, so the notice can only come from what the clone holds.
   renameSync(bare, `${bare}.away`);
   const out = sessionStart(c.dir);
   expect(out).toContain("context history");
-  expect(out).toContain("`gaggle init`");
+  expect(out).toContain("`plot init`");
   expect(out.trim().split("\n")).toHaveLength(1);
   // From a subfolder and in a second worktree as well.
   mkdirSync(join(c.dir, "sub"));
@@ -194,17 +194,17 @@ test("in a clone where gaggle init has not been run, the session-start notice na
   c.git("worktree", "add", "-q", second, "-b", "feature");
   expect(sessionStart(second)).toBe(out);
   // Without the binary it says how to get it.
-  const withoutGaggle = `${pathWithoutGaggle()}:${dirname(Bun.which("git")!)}`;
-  expect(sessionStart(c.dir, withoutGaggle)).toContain("install.sh | sh");
+  const withoutPlot = `${pathWithoutPlot()}:${dirname(Bun.which("git")!)}`;
+  expect(sessionStart(c.dir, withoutPlot)).toContain("install.sh | sh");
   // The hook set nothing up.
-  expect(c.exists(".gaggle")).toBe(false);
-  expect(c.exists(".git/gaggle")).toBe(false);
+  expect(c.exists(".plot")).toBe(false);
+  expect(c.exists(".git/plot")).toBe(false);
   // Once init has pulled the context history, the usual notice takes over in both worktrees.
   renameSync(`${bare}.away`, bare);
   c.ok(["init"]);
   expect(sessionStart(c.dir)).toContain("On branch main at");
   expect(sessionStart(second)).toContain("On branch main at");
-  expect(sessionStart(c.dir)).not.toContain("gaggle init");
+  expect(sessionStart(c.dir)).not.toContain("plot init");
 });
 
 test("the notice in a clone gives commands that work when the remote is not called origin", () => {
@@ -212,7 +212,7 @@ test("the notice in a clone gives commands that work when the remote is not call
   const c = cloneOf(bare, "-o", "upstream");
   const out = sessionStart(c.dir);
   expect(out).toContain("upstream");
-  expect(out).not.toContain("gaggle pull");
+  expect(out).not.toContain("plot pull");
   c.ok(["init"]);
   expect(c.ok(["status"]).statements).toBe(1);
 
@@ -224,35 +224,35 @@ test("the notice in a clone gives commands that work when the remote is not call
   expect(sessionStart(two.dir)).toBe("");
   two.git("remote", "add", "shared", bare);
   two.git("fetch", "-q", "shared");
-  expect(sessionStart(two.dir)).toContain("`gaggle init` and then `gaggle pull shared`");
+  expect(sessionStart(two.dir)).toContain("`plot init` and then `plot pull shared`");
   two.ok(["init"]);
   two.ok(["pull", "shared"]);
   expect(two.ok(["status"]).statements).toBe(1);
 });
 
-test("a git branch that only happens to be called gaggle is no context history", () => {
+test("a git branch that only happens to be called plot is no context history", () => {
   const p = gitProject();
   const bare = join(tempDir(), "code.git");
   p.git("init", "-q", "--bare", "-b", "main", bare);
-  p.git("push", "-q", bare, "main", "main:gaggle", "main:feat/gaggle");
+  p.git("push", "-q", bare, "main", "main:plot", "main:feat/plot");
   expect(sessionStart(cloneOf(bare).dir)).toBe("");
 });
 
-test("without a conventions file of its own, a project's session-start notice names gaggle's defaults", () => {
-  const p = gaggleProject();
+test("without a conventions file of its own, a project's session-start notice names plot's defaults", () => {
+  const p = plotProject();
   p.commit("Here we are");
   p.write("AGENTS.md", "Ask before you add to the context history.\n");
-  const defaults = resolve(import.meta.dir, "../../skills/gaggle/conventions.md");
+  const defaults = resolve(import.meta.dir, "../../skills/plot/conventions.md");
   expect(existsSync(defaults)).toBe(true);
   const out = sessionStart(p.dir);
   expect(out).toContain(defaults);
   expect(out.indexOf("Context: 1 statement")).toBeLessThan(out.indexOf(defaults));
   // The missing file is not named: sessions that looked for it took its absence for "no conventions".
-  expect(out).not.toContain(".gaggle/files/conventions.md");
+  expect(out).not.toContain(".plot/files/conventions.md");
   // The person's own rules are looked up here too.
   expect(out).toContain("grep -n");
   // Then it asks for the whole list: told of the conventions alone, sessions read those and searched the rest.
-  expect(out.lastIndexOf("gaggle context --brief")).toBeGreaterThan(out.indexOf("grep -n"));
+  expect(out.lastIndexOf("plot context --brief")).toBeGreaterThan(out.indexOf("grep -n"));
   // After that come only the rules that a session needs even when it opens none of these files.
   const rules = out.slice(out.indexOf("Rules for every task:")).trim().split("\n");
   expect(rules).toHaveLength(9);
@@ -264,19 +264,19 @@ test("without a conventions file of its own, a project's session-start notice na
   expect(rules[8]).toContain("never carried out");
   // Without this, a session undid what the person had just set, to fit an older decision.
   expect(rules[8]).toContain("Never change something the person set after that decision");
-  expect(out.indexOf("Rules for every task")).toBeGreaterThan(out.lastIndexOf("gaggle context --brief"));
+  expect(out.indexOf("Rules for every task")).toBeGreaterThan(out.lastIndexOf("plot context --brief"));
   // Once the project has its own file, only that one is named.
   p.doc("conventions.md", "# Conventions\n");
-  p.commit("Add gaggle's default conventions", "--chore");
+  p.commit("Add plot's default conventions", "--chore");
   expect(sessionStart(p.dir)).not.toContain(defaults);
 });
 
-test("the session-start notice names the project's conventions file, also in a worktree new to gaggle", () => {
-  const p = gaggleProject();
+test("the session-start notice names the project's conventions file, also in a worktree new to plot", () => {
+  const p = plotProject();
   p.commit("Here we are");
   p.doc("conventions.md", "# Conventions\n");
-  p.commit("Add gaggle's default conventions", "--chore");
-  const file = (dir: string) => join(realpathSync(dir), ".gaggle/files/conventions.md");
+  p.commit("Add plot's default conventions", "--chore");
+  const file = (dir: string) => join(realpathSync(dir), ".plot/files/conventions.md");
   expect(sessionStart(p.dir)).toContain(file(p.dir));
   mkdirSync(join(p.dir, "sub"));
   expect(sessionStart(join(p.dir, "sub"))).toContain(file(p.dir));
@@ -284,23 +284,45 @@ test("the session-start notice names the project's conventions file, also in a w
   p.git("worktree", "add", "-q", second, "-b", "feature");
   const out = sessionStart(second);
   expect(out).toContain(file(second));
-  expect(out).toContain("gaggle context --brief");
+  expect(out).toContain("plot context --brief");
   // Named after the status, which is what an agent acts on first.
   expect(out.indexOf("On branch main at")).toBeLessThan(out.indexOf(file(second)));
 });
 
 test("the session-start notice gives a command that finds the person's own rules for the context history", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   p.doc("conventions.md", "# Conventions\n");
-  p.commit("Add gaggle's default conventions", "--chore");
+  p.commit("Add plot's default conventions", "--chore");
   const lookup = () => sessionStart(p.dir).match(/grep -n .*$/m)?.[0] ?? "";
   // A file is named only when it is there: a project with AGENTS.md alone is not told of a CLAUDE.md.
   p.write("AGENTS.md", "Prices are in kronor.\nAsk before you add to the context history.\n");
   expect(lookup()).toContain(join(realpathSync(p.dir), "AGENTS.md"));
   expect(lookup()).not.toContain(join(realpathSync(p.dir), "CLAUDE.md"));
-  p.write("CLAUDE.md", "In gaggle, `open` marks what is agreed.\n");
+  p.write("CLAUDE.md", "In plot, `open` marks what is agreed.\n");
   const found = Bun.spawnSync(["sh", "-c", lookup()], { cwd: p.dir }).stdout.toString();
   expect(found).toContain("Ask before you add");
   expect(found).toContain("`open` marks what is agreed");
   expect(found).not.toContain("kronor");
+});
+
+test("a session in a project from before the rename hears of its context history, and the project is taken over", () => {
+  const p = plotProject();
+  p.commit("Decided under the old name");
+  renameSync(join(p.dir, ".git", "plot"), join(p.dir, ".git", "gaggle"));
+  renameSync(join(p.dir, ".plot"), join(p.dir, ".gaggle"));
+  const out = sessionStart(p.dir);
+  expect(out).toContain("Decided under the old name");
+  expect(p.exists(".plot/HEAD")).toBe(true);
+  expect(p.exists(".gaggle")).toBe(false);
+});
+
+test("in a clone of a remote last pushed to before the rename, the notice names plot init, which then pulls it", () => {
+  const { bare } = pushedProject();
+  sh(tempDir(), ["git", "--git-dir", bare, "branch", "-m", "plot", "gaggle"]);
+  const c = cloneOf(bare);
+  const out = sessionStart(c.dir);
+  expect(out).toContain("`plot init`");
+  expect(out.trim().split("\n")).toHaveLength(1);
+  c.ok(["init"]);
+  expect(c.ok(["status"]).head.statement).toBe("Here we are");
 });

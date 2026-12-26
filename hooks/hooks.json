@@ -3,7 +3,7 @@
     "SessionStart": [
       {
         "hooks": [
-          { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/skills/gaggle/hooks/session-start.sh\"" }
+          { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/skills/plot/hooks/session-start.sh\"" }
         ]
       }
     ],

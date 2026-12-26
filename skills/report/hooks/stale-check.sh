@@ -9,20 +9,20 @@
 #   The report CONTEXT.md is 2 statements behind (written at p7)
 #
 # A report is behind once a non-chore node is on the path after the node it
-# was written at (`gaggle log --since <node> --no-chores`). Other branches,
+# was written at (`plot log --since <node> --no-chores`). Other branches,
 # uncommitted edits and code changes never put it behind. The hook only says
 # so; the agent offers the person an update.
 #
 # Run it by hand, or as an agent harness hook after Bash tool calls. When a
 # tool call arrives on standard input (as JSON), it stays quiet unless the call
-# ran a gaggle command that can move the path, and answers in the harness's
-# PostToolUse format. Set GAGGLE to use a gaggle other than the one on PATH.
+# ran a plot command that can move the path, and answers in the harness's
+# PostToolUse format. Set PLOT to use a plot other than the one on PATH.
 #
-# In a worktree that uses gaggle but has no gaggle binary, it says so (after
-# any gaggle command, in hook mode) instead of checking. Elsewhere it is quiet.
+# In a worktree that uses plot but has no plot binary, it says so (after
+# any plot command, in hook mode) instead of checking. Elsewhere it is quiet.
 
-GAGGLE=${GAGGLE:-gaggle}
-INSTALL='curl -fsSL https://raw.githubusercontent.com/maximilliangeorge/gaggle/main/install.sh | sh'
+PLOT=${PLOT:-plot}
+INSTALL='curl -fsSL https://raw.githubusercontent.com/maximilliangeorge/plot-cli/main/install.sh | sh'
 hook_mode=0
 moves_path=1
 
@@ -30,8 +30,8 @@ if [ ! -t 0 ]; then
   input=$(cat)
   if [ -n "$input" ]; then
     hook_mode=1
-    printf '%s' "$input" | grep -Eq '(^|[^[:alnum:]_./-])gaggle +[a-z]' || exit 0
-    printf '%s' "$input" | grep -Eq 'gaggle +(commit|checkout|merge|cherry-pick|pull)' || moves_path=0
+    printf '%s' "$input" | grep -Eq '(^|[^[:alnum:]_./-])plot +[a-z]' || exit 0
+    printf '%s' "$input" | grep -Eq 'plot +(commit|checkout|merge|cherry-pick|pull)' || moves_path=0
   fi
 fi
 
@@ -44,16 +44,16 @@ say() {
   fi
 }
 
-# The worktree's .gaggle/files, found from the current folder upwards.
+# The worktree's .plot/files, found from the current folder upwards.
 dir=$(pwd)
-while [ "$dir" != "/" ] && [ ! -d "$dir/.gaggle/files" ]; do
+while [ "$dir" != "/" ] && [ ! -d "$dir/.plot/files" ]; do
   dir=$(dirname "$dir")
 done
-files="$dir/.gaggle/files"
+files="$dir/.plot/files"
 [ -d "$files" ] || exit 0
 
-if ! command -v "$GAGGLE" >/dev/null 2>&1; then
-  say "gaggle is not on PATH, so the reports in this worktree were not checked.
+if ! command -v "$PLOT" >/dev/null 2>&1; then
+  say "plot is not on PATH, so the reports in this worktree were not checked.
 Install it with: $INSTALL"
   exit 0
 fi
@@ -64,8 +64,8 @@ notices=$(
     node=$(head -n 1 "$f" | sed -n -e 's/^<!-- report at \([0-9a-fA-F][0-9a-fA-F]*\) -->[[:space:]]*$/\1/p' -e 's/^<!-- baked at \([0-9a-fA-F][0-9a-fA-F]*\) -->[[:space:]]*$/\1/p')
     [ -n "$node" ] || continue
     name=${f#"$files"/}
-    if ! out=$(cd "$dir" && "$GAGGLE" log --since "$node" --no-chores 2>/dev/null); then
-      echo "The report $name names node $node, which gaggle cannot find; write it again"
+    if ! out=$(cd "$dir" && "$PLOT" log --since "$node" --no-chores 2>/dev/null); then
+      echo "The report $name names node $node, which plot cannot find; write it again"
       continue
     fi
     n=$(printf '%s' "$out" | grep -c .)

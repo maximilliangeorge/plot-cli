@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>gaggle dashboard option D</title>
+<title>plot dashboard option D</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
@@ -65,7 +65,7 @@
 <body>
 <section class="mock" aria-label="Mockup D">
   <div class="top">
-    <span class="name">gaggle</span>
+    <span class="name">plot</span>
     <span class="where">176 statements on <b>main</b></span>
   </div>
 
@@ -90,9 +90,9 @@
       <li><p><mark>Store</mark> the graph as plain files in git's style: each node and saved document version is a file named by a hash of its content, and files are only ever added.<span class="id">8d88</span></p></li>
       <li><p>Not a nested git repository with one node per commit: git will not track it as ordinary files.<span class="id">774b</span></p></li>
       <li><p>Not nodes as commits in the project's own history: thinking branches and code branches would become the same thing.<span class="id">da9e</span></p></li>
-      <li><p>gaggle implements the graph operations itself: walking a path, comparing nodes, copying a node across branches and merging.<span class="id">5fe3</span></p></li>
+      <li><p>plot implements the graph operations itself: walking a path, comparing nodes, copying a node across branches and merging.<span class="id">5fe3</span></p></li>
       <li class="is-picked">
-        <p>The <mark>store</mark> never depends on git; git, when present, is used around it: to back up and share the <mark>store</mark>, to pin references and detect drift, and to hide <code>.gaggle/</code>.<span class="id">e061</span></p>
+        <p>The <mark>store</mark> never depends on git; git, when present, is used around it: to back up and share the <mark>store</mark>, to pin references and detect drift, and to hide <code>.plot/</code>.<span class="id">e061</span></p>
         <dl class="more">
           <dt>Note</dt><dd>Settles contradiction C3 of the retrofit plan, decided by the person on 2026-12-09.</dd>
           <dt>Replaced</dt><dd>Nothing</dd>
@@ -128,7 +128,7 @@
   </div>
 
   <div class="foot">
-    <span>The same from a terminal:</span><code>gaggle grep store</code><button type="button">Copy</button>
+    <span>The same from a terminal:</span><code>plot grep store</code><button type="button">Copy</button>
   </div>
 </section>
 </body>

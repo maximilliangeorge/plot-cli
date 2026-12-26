@@ -127,7 +127,7 @@ export function renderText(r: Result): string {
       return `Made an empty context history in ${r.store} with branch ${r.branch}. The first commit becomes the root.`;
     }
     case "push": {
-      const lines = [`Pushed the context history (${r.nodes} nodes, ${r.branches} branches) to ${r.remote}'s gaggle branch.`];
+      const lines = [`Pushed the context history (${r.nodes} nodes, ${r.branches} branches) to ${r.remote}'s plot branch.`];
       if (r.keptHere.length) {
         const n = r.keptHere.length;
         const names = r.keptHere.slice(0, 5).join(", ") + (n > 5 ? ` and ${n - 5} more` : "");
@@ -142,21 +142,21 @@ export function renderText(r: Result): string {
       if (r.created.length) lines.push(`New branches: ${r.created.join(", ")}`);
       if (r.fastForwarded.length) lines.push(`Moved on: ${r.fastForwarded.join(", ")}`);
       for (const d of r.diverged) {
-        lines.push(`${d.name} moved on both sides: kept local ${d.local}; ${r.remote} has ${d.remote} (gaggle merge ${d.remote} to bring it in)`);
+        lines.push(`${d.name} moved on both sides: kept local ${d.local}; ${r.remote} has ${d.remote} (plot merge ${d.remote} to bring it in)`);
       }
       if (r.notRecreated.length) lines.push(`Not recreated (deleted here): ${r.notRecreated.join(", ")}`);
       if (r.headMoved) lines.push("The head followed its branch; working documents were updated.");
       return lines.join("\n");
     }
     case "version":
-      return `gaggle ${r.version}`;
+      return `plot ${r.version}`;
     case "update":
-      if (r.upToDate) return `gaggle is up to date (${short(r.to)}).`;
+      if (r.upToDate) return `plot is up to date (${short(r.to)}).`;
       return [
-        `Updated gaggle ${short(r.from)} → ${short(r.to)}${r.commits === undefined ? "" : ` (${r.commits} commit${r.commits === 1 ? "" : "s"})`}.`,
+        `Updated plot ${short(r.from)} → ${short(r.to)}${r.commits === undefined ? "" : ` (${r.commits} commit${r.commits === 1 ? "" : "s"})`}.`,
         "Plugin refreshed; restart Claude Code sessions to load the new skills.",
         ...(r.conventionsChanged
-          ? ["gaggle's default conventions changed. A project with its own conventions.md keeps it as it is; ask your agent there what is new in the defaults."]
+          ? ["Plot's default conventions changed. A project with its own conventions.md keeps it as it is; ask your agent there what is new in the defaults."]
           : []),
       ].join("\n");
     case "status": {
@@ -164,7 +164,7 @@ export function renderText(r: Result): string {
       const at = r.head ? `at ${r.head.id}: ${r.head.statement}` : "with no nodes yet";
       lines.push(r.branch ? `On branch ${r.branch} ${at}` : `Head detached ${at}`);
       if (r.branchTip) {
-        lines.push(`${r.branch} has moved on to ${r.branchTip} since this worktree's head; gaggle checkout ${r.branch} to follow it (commit document edits first)`);
+        lines.push(`${r.branch} has moved on to ${r.branchTip} since this worktree's head; plot checkout ${r.branch} to follow it (commit document edits first)`);
       }
       if (r.merge) lines.push(`Merging ${r.merge.theirs}: ${r.merge.toSettle.length} statements to keep or supersede (${r.merge.toSettle.join(" ")})`);
       if (r.documents.length) lines.push("Changed working documents:", ...docChanges(r.documents));
@@ -176,12 +176,12 @@ export function renderText(r: Result): string {
       lines.push(code);
       if (r.pairedBranch) {
         lines.push(
-          `The code is on ${r.pairedBranch}, which has a gaggle branch of the same name, but this worktree is on the gaggle branch ${r.branch}; gaggle checkout ${r.pairedBranch} if the work belongs there`,
+          `The code is on ${r.pairedBranch}, which has a Plot branch of the same name, but this worktree is on the Plot branch ${r.branch}; plot checkout ${r.pairedBranch} if the work belongs there`,
         );
       }
       lines.push(
         r.drifted
-          ? `Drift: ${plural(r.drifted, "drifted reference")} in ${plural(r.driftedFiles, "file")} (gaggle drift)`
+          ? `Drift: ${plural(r.drifted, "drifted reference")} in ${plural(r.driftedFiles, "file")} (plot drift)`
           : "Drift: 0 drifted references",
       );
       lines.push(`Context: ${plural(r.statements, "statement")}`);
@@ -199,7 +199,7 @@ export function renderText(r: Result): string {
         const stale = c.stale.length ? `, ${c.stale.length} stale (${c.stale.join(", ")})` : "";
         lines.push(`Corpora: ${plural(c.digests, "digest")}${stale}; ${plural(c.naked, "naked node")}${growth}`);
       }
-      if (r.open) lines.push(`Open: ${plural(r.open, "statement")} not agreed yet (gaggle context --label open --brief)`);
+      if (r.open) lines.push(`Open: ${plural(r.open, "statement")} not agreed yet (plot context --label open --brief)`);
       lines.push(
         r.everPushed
           ? `Push: ${r.unpushed} node${r.unpushed === 1 ? "" : "s"} not pushed`
@@ -216,12 +216,12 @@ export function renderText(r: Result): string {
         lines.push(...docChanges(r.documents));
         for (const f of r.alsoResting) {
           if (f.nodes.length) lines.push(`Also resting on ${f.target}:`, ...f.nodes.map((n) => `  ${n.id} ${n.statement}`));
-          else lines.push(`Also resting on ${f.target}: ${f.statements} statements (gaggle refs ${f.target})`);
+          else lines.push(`Also resting on ${f.target}: ${f.statements} statements (plot refs ${f.target})`);
         }
         if (r.alike.length) lines.push("About the same thing, by their words. Most can hold beside the new one, and then stay:", ...r.alike.map((n) => `  ${n.id} ${n.statement}`));
         if (r.alike.length || r.alsoResting.some((f) => f.nodes.length)) {
           lines.push(
-            `If one of these can no longer hold beside ${r.node.id}, supersede it: gaggle commit --chore -m "<node> is replaced by ${r.node.id}" --supersedes <node>`,
+            `If one of these can no longer hold beside ${r.node.id}, supersede it: plot commit --chore -m "<node> is replaced by ${r.node.id}" --supersedes <node>`,
           );
         }
         if (r.open) {
@@ -229,8 +229,8 @@ export function renderText(r: Result): string {
           lines.push(
             `Open: ${r.open.statements} statement${r.open.statements === 1 ? "" : "s"} not agreed yet${r.open.statements > 1 ? ", newest first" : ""}:`,
             ...r.open.nodes.map((n) => `  ${n.id} ${n.statement}`),
-            ...(more > 0 ? [`  and ${more} more (gaggle context --label open --brief)`] : []),
-            `If ${r.node.id} settles one of these, supersede it: gaggle commit --chore -m "<node> is settled by ${r.node.id}" --supersedes <node>`,
+            ...(more > 0 ? [`  and ${more} more (plot context --label open --brief)`] : []),
+            `If ${r.node.id} settles one of these, supersede it: plot commit --chore -m "<node> is settled by ${r.node.id}" --supersedes <node>`,
           );
         }
       } else lines.push(`  from ${r.from}`);
@@ -242,14 +242,14 @@ export function renderText(r: Result): string {
         .map((b) => `${b.current ? "*" : " "} ${b.name}  ${b.tip ? `${b.tip} ${b.statement}` : "(no nodes)"}`)
         .join("\n");
     case "branch-create":
-      return `Made branch ${r.name} at ${r.at ?? "the start"}${r.switched ? "; this worktree is now on it" : ` (gaggle checkout ${r.name} to work on it)`}.`;
+      return `Made branch ${r.name} at ${r.at ?? "the start"}${r.switched ? "; this worktree is now on it" : ` (plot checkout ${r.name} to work on it)`}.`;
     case "branch-delete":
       return `Deleted branch ${r.name}${r.tip ? ` (was ${r.tip}; its nodes stay reachable by ID)` : ""}.`;
     case "branch-rename":
       return `Renamed branch ${r.from} to ${r.to}.`;
     case "checkout": {
       const at = r.head ? `${r.head.id}: ${r.head.statement}` : "the start (no nodes yet)";
-      const lines = [r.branch ? `On branch ${r.branch} at ${at}` : `Head at ${at}, not on a branch. To make nodes from here, run gaggle branch <name>.`];
+      const lines = [r.branch ? `On branch ${r.branch} at ${at}` : `Head at ${at}, not on a branch. To make nodes from here, run plot branch <name>.`];
       if (r.documents.length) lines.push(`Working documents swapped: ${r.documents.join(", ")}`);
       return lines.join("\n");
     }
@@ -259,7 +259,7 @@ export function renderText(r: Result): string {
       return `${r.theirs} is already part of this path; nothing to merge.`;
     case "merge-ff":
       return [
-        `${r.ours} had nothing of its own since ${r.theirs} split off, so it moved on to ${r.head.id} with no merge node (gaggle merge --no-ff for the manual pass).`,
+        `${r.ours} had nothing of its own since ${r.theirs} split off, so it moved on to ${r.head.id} with no merge node (plot merge --no-ff for the manual pass).`,
         `${plural(r.statements.length, "statement")} taken:`,
         ...r.statements.map((n) => `  ${n.id} ${n.statement}`),
         ...r.documents.map((d) => `  swapped ${d}`),
@@ -272,7 +272,7 @@ export function renderText(r: Result): string {
       lines.push("", `Working documents are ${r.ours}'s. Read-only copies beside them:`);
       lines.push(`  ${r.theirsDir}/  ${r.theirs}'s versions`, `  ${r.baseDir}/  versions from before the split`);
       for (const d of r.documents) lines.push(`  ${d.path}: ${d.state}`);
-      lines.push("", `Finish with gaggle commit -m "<statement>" --keep <node> / --supersedes <node> (or --keep-rest), or back out with gaggle merge --abort.`);
+      lines.push("", `Finish with plot commit -m "<statement>" --keep <node> / --supersedes <node> (or --keep-rest), or back out with plot merge --abort.`);
       return lines.join("\n");
     }
     case "context": {

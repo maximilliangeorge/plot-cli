@@ -1,11 +1,11 @@
 import { expect, test } from "bun:test";
 import { statSync } from "node:fs";
 import { join } from "node:path";
-import { gaggleProject } from "../helpers";
+import { plotProject } from "../helpers";
 
 // main and side split after `base`; each adds statements and edits plan.md.
 function diverged() {
-  const p = gaggleProject();
+  const p = plotProject();
   p.doc("plan.md", "base plan\n");
   const base = p.commit("Shared start");
   p.ok(["branch", "side"]);
@@ -29,7 +29,7 @@ test("merge keeps our documents, puts theirs and the pre-split versions beside t
   // Chores and statements side already superseded are not listed.
   expect(out.theirsStatements.map((n: any) => n.id)).toEqual([s3]);
   expect(p.doc("plan.md")).toBe("main plan\n");
-  expect(p.exists(".gaggle/files/side-only.md")).toBe(false);
+  expect(p.exists(".plot/files/side-only.md")).toBe(false);
   expect(p.read(`${out.theirsDir}/plan.md`)).toBe("side plan\n");
   expect(p.read(`${out.theirsDir}/side-only.md`)).toBe("side notes\n");
   expect(p.read(`${out.baseDir}/plan.md`)).toBe("base plan\n");
@@ -55,7 +55,7 @@ test("the merge commit is refused until every listed statement is kept or supers
   expect(out.merged).toBe("side");
   expect(out.node.parents).toHaveLength(2);
   expect(out.node.supersedes).toEqual([m2]);
-  expect(p.exists(".gaggle/merge")).toBe(false);
+  expect(p.exists(".plot/merge")).toBe(false);
   const show = p.ok(["show", out.node.id], { text: true });
   expect(show).not.toContain("keep");
   // Settled statements do not come back in a later merge.
@@ -95,14 +95,14 @@ test("merge is refused with uncommitted changes, and --abort restores everything
   expect(p.run(["checkout", "side"]).code).toBe(1);
   p.ok(["merge", "--abort"]);
   expect(p.doc("plan.md")).toBe("main plan\n");
-  expect(p.exists(".gaggle/files/new.md")).toBe(false);
-  expect(p.exists(".gaggle/merge")).toBe(false);
+  expect(p.exists(".plot/files/new.md")).toBe(false);
+  expect(p.exists(".plot/merge")).toBe(false);
   expect(p.ok(["status"]).merge).toBe(null);
   expect(p.ok(["status"]).documents).toEqual([]);
 });
 
 test("merging a branch that is already on the path does nothing", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   p.commit("a");
   p.ok(["branch", "old"]);
   p.ok(["checkout", "main"]);
@@ -112,7 +112,7 @@ test("merging a branch that is already on the path does nothing", () => {
 
 test("a branch that only moved on the other side is merged by moving on to it, unless --no-ff asks for the manual pass", () => {
   const side = () => {
-    const p = gaggleProject();
+    const p = plotProject();
     p.doc("plan.md", "base plan\n");
     const base = p.commit("Shared start");
     p.ok(["branch", "side"]);

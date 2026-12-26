@@ -1,11 +1,11 @@
 import { expect, test } from "bun:test";
 import { join } from "node:path";
-import { gaggleProject, Project, tempDir } from "../helpers";
+import { plotProject, Project, tempDir } from "../helpers";
 
-const DOC = ".gaggle/files/plan.md";
+const DOC = ".plot/files/plan.md";
 
 function projectWithDocRef() {
-  const p = gaggleProject();
+  const p = plotProject();
   p.doc("plan.md", "one\ntwo\nthree\n");
   const node = p.commit("The plan has three steps", "--ref", DOC);
   return { p, node };
@@ -34,7 +34,7 @@ test("a reference to a working document pins the version saved with the node", (
   expect(p.ok(["show", node]).nodes[0].refs[0].drift).toBeDefined();
   const text = p.ok(["drift"], { text: true });
   expect(text).toContain(`as read → ${d[0].to.slice(0, 7)}  (+2 −1)`);
-  expect(text).toContain(`gaggle diff --doc plan.md ${node}`);
+  expect(text).toContain(`plot diff --doc plan.md ${node}`);
 });
 
 test("a chore that references the document again settles the drift", () => {
@@ -51,7 +51,7 @@ test("a chore that references the document again settles the drift", () => {
   expect(p.ok(["drift"]).drifted).toEqual([]);
 });
 
-test("each gaggle branch compares with its own version of the document", () => {
+test("each plot branch compares with its own version of the document", () => {
   const { p, node } = projectWithDocRef();
   p.ok(["branch", "other"]);
   p.doc("plan.md", "another plan\n");
@@ -98,9 +98,9 @@ test("diff --doc shows how a working document changed since a node", () => {
 });
 
 test("a folder of working documents cannot be referenced", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   p.doc("adr/0001.md", "a\n");
-  const r = p.run(["commit", "-m", "Records", "--ref", ".gaggle/files/adr"]);
+  const r = p.run(["commit", "-m", "Records", "--ref", ".plot/files/adr"]);
   expect(r.code).toBe(1);
   expect(r.json.error.reason).toContain("is a folder of working documents");
 });

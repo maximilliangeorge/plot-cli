@@ -15,10 +15,10 @@ const SCOPE: Options = { all: { type: "boolean" } };
 const LABELS: Options = { label: { type: "string", multiple: true }, "without-label": { type: "string", multiple: true } };
 
 const COMMANDS: Record<string, { options: Options; usage: string }> = {
-  init: { options: { empty: { type: "boolean" } }, usage: "gaggle init [--empty]" },
-  push: { options: {}, usage: "gaggle push [remote]" },
-  pull: { options: {}, usage: "gaggle pull [remote]" },
-  status: { options: {}, usage: "gaggle status" },
+  init: { options: { empty: { type: "boolean" } }, usage: "plot init [--empty]" },
+  push: { options: {}, usage: "plot push [remote]" },
+  pull: { options: {}, usage: "plot pull [remote]" },
+  status: { options: {}, usage: "plot status" },
   commit: {
     options: {
       message: { type: "string", short: "m" },
@@ -38,15 +38,15 @@ const COMMANDS: Record<string, { options: Options; usage: string }> = {
       unfold: { type: "boolean" },
       reopen: { type: "string" },
     },
-    usage: `gaggle commit -m "<statement>" [--body <text>] [--ref <file or URL>]… [--supersedes <node>]… [--unfold] [--chore] [--label <label>] [--reopen "<the person's words>"] [--author <author>] [--corpus <name>]… [--digest-of <corpus> [--take <node>]… | --digest | --confirm <digest>]`,
+    usage: `plot commit -m "<statement>" [--body <text>] [--ref <file or URL>]… [--supersedes <node>]… [--unfold] [--chore] [--label <label>] [--reopen "<the person's words>"] [--author <author>] [--corpus <name>]… [--digest-of <corpus> [--take <node>]… | --digest | --confirm <digest>]`,
   },
-  "cherry-pick": { options: {}, usage: "gaggle cherry-pick <node>" },
+  "cherry-pick": { options: {}, usage: "plot cherry-pick <node>" },
   branch: {
     options: { delete: { type: "boolean", short: "d" }, move: { type: "boolean", short: "m" } },
-    usage: "gaggle branch [<name> [node]] | -d <name> | -m <old> <new>",
+    usage: "plot branch [<name> [node]] | -d <name> | -m <old> <new>",
   },
-  checkout: { options: {}, usage: "gaggle checkout <branch or node>" },
-  merge: { options: { abort: { type: "boolean" }, "no-ff": { type: "boolean" } }, usage: "gaggle merge <branch> [--no-ff] | --abort" },
+  checkout: { options: {}, usage: "plot checkout <branch or node>" },
+  merge: { options: { abort: { type: "boolean" }, "no-ff": { type: "boolean" } }, usage: "plot merge <branch> [--no-ff] | --abort" },
   context: {
     options: {
       ...SCOPE,
@@ -56,7 +56,7 @@ const COMMANDS: Record<string, { options: Options; usage: string }> = {
       with: { type: "string", multiple: true },
       unfold: { type: "string", multiple: true },
     },
-    usage: "gaggle context [branch or node] [--all] [--brief] [--expand <node>] [--with <node>]… [--unfold <corpus>]… [--label <l>]… [--without-label <l>]…",
+    usage: "plot context [branch or node] [--all] [--brief] [--expand <node>] [--with <node>]… [--unfold <corpus>]… [--label <l>]… [--without-label <l>]…",
   },
   log: {
     options: {
@@ -68,20 +68,20 @@ const COMMANDS: Record<string, { options: Options; usage: string }> = {
       before: { type: "string" },
       "no-chores": { type: "boolean" },
     },
-    usage: "gaggle log [branch or node] [--all] [--label <l>]… [--without-label <l>]… [--author <a>] [--since <node>] [--after <date>] [--before <date>] [--no-chores]",
+    usage: "plot log [branch or node] [--all] [--label <l>]… [--without-label <l>]… [--author <a>] [--since <node>] [--after <date>] [--before <date>] [--no-chores]",
   },
-  show: { options: {}, usage: "gaggle show <node>…" },
-  corpus: { options: {}, usage: "gaggle corpus [name]" },
+  show: { options: {}, usage: "plot show <node>…" },
+  corpus: { options: {}, usage: "plot corpus [name]" },
   // Case never matters; -i is taken because agents type it out of habit, and a refusal they do not see reads as "nothing found".
-  grep: { options: { ...SCOPE, "ignore-case": { type: "boolean", short: "i" } }, usage: "gaggle grep <text>[\\|<text>]… [branch or node] [--all]" },
-  diff: { options: { doc: { type: "string" } }, usage: "gaggle diff <a> [b] | --doc <document> <node> [node]" },
-  refs: { options: SCOPE, usage: "gaggle refs <file> [branch or node] [--all]" },
-  drift: { options: SCOPE, usage: "gaggle drift [branch or node] [--all]" },
-  update: { options: {}, usage: "gaggle update" },
-  "--version": { options: {}, usage: "gaggle --version" },
+  grep: { options: { ...SCOPE, "ignore-case": { type: "boolean", short: "i" } }, usage: "plot grep <text>[\\|<text>]… [branch or node] [--all]" },
+  diff: { options: { doc: { type: "string" } }, usage: "plot diff <a> [b] | --doc <document> <node> [node]" },
+  refs: { options: SCOPE, usage: "plot refs <file> [branch or node] [--all]" },
+  drift: { options: SCOPE, usage: "plot drift [branch or node] [--all]" },
+  update: { options: {}, usage: "plot update" },
+  "--version": { options: {}, usage: "plot --version" },
 };
 
-const HELP = `gaggle: a context history, kept as a git-style graph of reasoning.
+const HELP = `plot: a context history, kept as a git-style graph of reasoning.
 
 ${Object.values(COMMANDS)
   .map((c) => `  ${c.usage}`)
@@ -90,9 +90,9 @@ ${Object.values(COMMANDS)
 Every command takes --json.`;
 
 function isTerminal(env: NodeJS.ProcessEnv): boolean {
-  // GAGGLE_TTY=1 or 0 overrides detection (used by tests).
-  if (env.GAGGLE_TTY === "1") return true;
-  if (env.GAGGLE_TTY === "0") return false;
+  // PLOT_TTY=1 or 0 overrides detection (used by tests).
+  if (env.PLOT_TTY === "1") return true;
+  if (env.PLOT_TTY === "0") return false;
   return !!process.stdin.isTTY && !!process.stderr.isTTY;
 }
 
@@ -110,7 +110,7 @@ async function run(argv: string[], env: NodeJS.ProcessEnv): Promise<Result | "he
   const [name, ...rest] = argv;
   if (!name || name === "help" || name === "--help" || name === "-h") return "help";
   const spec = COMMANDS[name];
-  if (!spec) throw new Refusal(`unknown command ${name}`, "gaggle help");
+  if (!spec) throw new Refusal(`unknown command ${name}`, "plot help");
   let parsed;
   try {
     parsed = parseArgs({
@@ -180,7 +180,7 @@ async function run(argv: string[], env: NodeJS.ProcessEnv): Promise<Result | "he
     case "drift":
       return C.drift(app, pos[0], o);
   }
-  throw new Refusal(`unknown command ${name}`, "gaggle help");
+  throw new Refusal(`unknown command ${name}`, "plot help");
 }
 
 async function main(): Promise<number> {
@@ -206,14 +206,14 @@ async function main(): Promise<number> {
       if (json) {
         process.stdout.write(JSON.stringify({ ok: false, error: { reason: e.reason, hint: e.hint ?? null } }) + "\n");
       } else {
-        process.stderr.write(`gaggle: ${e.reason}\n`);
+        process.stderr.write(`plot: ${e.reason}\n`);
         if (e.hint) process.stderr.write(`  try: ${e.hint}\n`);
       }
       return 1;
     }
     const msg = e instanceof Error ? e.message : String(e);
     if (json) process.stdout.write(JSON.stringify({ ok: false, error: { reason: msg, hint: null, internal: true } }) + "\n");
-    else process.stderr.write(`gaggle: internal error: ${msg}\n`);
+    else process.stderr.write(`plot: internal error: ${msg}\n`);
     return 2;
   }
 }

@@ -1,14 +1,14 @@
 // A corpus is renamed by a digest of a new name that supersedes the digest of
 // the old one, and the growth number in `status` is counted from a tidy marker.
 import { expect, test } from "bun:test";
-import { gaggleProject, sh, type Project } from "../helpers";
+import { plotProject, sh, type Project } from "../helpers";
 
 const statements = (out: any) => out.nodes.map((n: any) => n.statement);
 const names = (p: Project) => p.ok(["corpus"]).corpora.map((c: any) => c.name);
 
 // Two nodes taken by a digest of bake, one that named bake at its commit, and a naked one.
 function withBake(): { p: Project; ids: Record<string, string> } {
-  const p = gaggleProject();
+  const p = plotProject();
   const ids: Record<string, string> = {};
   ids.b1 = p.commit("A bake is prose for people");
   ids.b2 = p.commit("A bake names the node it was written at");
@@ -89,7 +89,7 @@ test("one digest that supersedes the digests of two corpora joins them", () => {
 });
 
 test("a renamed corpus keeps its place, and a corpus under it stays under it", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   const s = p.commit("Push writes one git branch");
   const ds = p.commit("Syncing goes through git", "--digest-of", "sync", "--take", s);
   const di = p.commit("Infra is files and git", "--digest-of", "infra", "--take", ds);
@@ -178,7 +178,7 @@ const growth = (p: Project) => p.ok(["status"]).corpora;
 const line = (p: Project) => p.ok(["status"], { text: true }).split("\n").find((l: string) => l.startsWith("Corpora:"));
 
 test("status says how many naked nodes were added since the last tidy pass", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   expect(growth(p)).toBeNull();
   const a = p.commit("One");
   p.commit("Two");
@@ -211,7 +211,7 @@ test("status says how many naked nodes were added since the last tidy pass", () 
 });
 
 test("cherry-picking the mark of a tidy pass does not end a pass here", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   p.commit("Root idea");
   p.ok(["branch", "side"]);
   const pass = p.commit("Tidied: nothing folded", "--chore", "--label", "tidy");
@@ -229,7 +229,7 @@ test("cherry-picking the mark of a tidy pass does not end a pass here", () => {
 });
 
 test("naked nodes that a merge brings in count as new", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   p.commit("Root idea");
   p.ok(["branch", "side"]);
   p.commit("From side");

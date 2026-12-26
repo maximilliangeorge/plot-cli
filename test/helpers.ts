@@ -1,5 +1,5 @@
 // Test helper for the CLI seam: a real temporary git project and a way to run
-// gaggle in it the way an agent would.
+// plot in it the way an agent would.
 import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, existsSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
@@ -21,7 +21,7 @@ export type RunOptions = {
   cwd?: string;
 };
 
-export function tempDir(prefix = "gaggle-test-"): string {
+export function tempDir(prefix = "plot-test-"): string {
   return mkdtempSync(join(tmpdir(), prefix));
 }
 
@@ -38,7 +38,7 @@ export function sh(cwd: string, cmd: string[], stdin?: string): string {
 }
 
 // An empty home folder, so the user's own git config stays out of tests.
-const TEST_HOME = mkdtempSync(join(tmpdir(), "gaggle-home-"));
+const TEST_HOME = mkdtempSync(join(tmpdir(), "plot-home-"));
 
 export const GIT_ENV = {
   HOME: TEST_HOME,
@@ -49,7 +49,7 @@ export const GIT_ENV = {
   GIT_CONFIG_NOSYSTEM: "1",
 };
 
-export function runGaggle(cwd: string, args: string[], opts: RunOptions = {}): RunResult {
+export function runPlot(cwd: string, args: string[], opts: RunOptions = {}): RunResult {
   const fullArgs = opts.text ? args : [...args, "--json"];
   const r = Bun.spawnSync(["bun", MAIN, ...fullArgs], {
     cwd,
@@ -58,10 +58,10 @@ export function runGaggle(cwd: string, args: string[], opts: RunOptions = {}): R
       ...process.env,
       ...GIT_ENV,
       HOME: TEST_HOME, // keep the user's git config out of tests
-      GAGGLE_DATE: "2026-12-05T10:00:00Z",
-      GAGGLE_AUTHOR: "test agent",
-      GAGGLE_TTY: "0",
-      GAGGLE_NO_UPDATE_CHECK: "1",
+      PLOT_DATE: "2026-12-05T10:00:00Z",
+      PLOT_AUTHOR: "test agent",
+      PLOT_TTY: "0",
+      PLOT_NO_UPDATE_CHECK: "1",
       ...opts.env,
     },
   });
@@ -81,14 +81,14 @@ export class Project {
   constructor(public dir: string) {}
 
   run(args: string[], opts: RunOptions = {}): RunResult {
-    return runGaggle(opts.cwd ?? this.dir, args, opts);
+    return runPlot(opts.cwd ?? this.dir, args, opts);
   }
 
-  // Runs gaggle and fails the test if the command was refused.
+  // Runs plot and fails the test if the command was refused.
   ok(args: string[], opts: RunOptions = {}): any {
     const r = this.run(args, opts);
     if (r.code !== 0) {
-      throw new Error(`gaggle ${args.join(" ")} exited ${r.code}\n${r.stdout}\n${r.stderr}`);
+      throw new Error(`plot ${args.join(" ")} exited ${r.code}\n${r.stdout}\n${r.stderr}`);
     }
     return opts.text ? r.stdout : r.json;
   }
@@ -120,10 +120,10 @@ export class Project {
     rmSync(join(this.dir, path), { force: true, recursive: true });
   }
 
-  // Working documents live in .gaggle/files/.
+  // Working documents live in .plot/files/.
   doc(name: string, content?: string): string {
-    if (content !== undefined) this.write(join(".gaggle/files", name), content);
-    return this.read(join(".gaggle/files", name));
+    if (content !== undefined) this.write(join(".plot/files", name), content);
+    return this.read(join(".plot/files", name));
   }
 
   codeCommit(message = "code change"): string {
@@ -144,7 +144,7 @@ export function gitProject(): Project {
 }
 
 // A git project with an initialised graph.
-export function gaggleProject(): Project {
+export function plotProject(): Project {
   const p = gitProject();
   p.ok(["init"]);
   return p;

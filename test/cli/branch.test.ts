@@ -1,8 +1,8 @@
 import { expect, test } from "bun:test";
-import { gaggleProject } from "../helpers";
+import { plotProject } from "../helpers";
 
 test("branch lists every branch with its latest statement", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   p.commit("Root");
   const b = p.commit("On main");
   p.ok(["branch", "idea"]);
@@ -14,7 +14,7 @@ test("branch lists every branch with its latest statement", () => {
 });
 
 test("backtracking: branch from an earlier node and check out back and forth with documents swapping", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   p.doc("plan.md", "version 1\n");
   const root = p.commit("Plan v1");
   p.doc("plan.md", "version 2 on main\n");
@@ -27,7 +27,7 @@ test("backtracking: branch from an earlier node and check out back and forth wit
   expect(co.branch).toBe("alt");
   expect(co.documents).toEqual(["extra.md", "plan.md"]);
   expect(p.doc("plan.md")).toBe("version 1\n");
-  expect(p.exists(".gaggle/files/extra.md")).toBe(false);
+  expect(p.exists(".plot/files/extra.md")).toBe(false);
 
   p.doc("plan.md", "version 2 on alt\n");
   p.commit("Plan v2, the other way");
@@ -40,7 +40,7 @@ test("backtracking: branch from an earlier node and check out back and forth wit
 });
 
 test("checkout is refused while working documents have uncommitted changes", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   p.doc("a.md", "1\n");
   p.commit("one");
   p.ok(["branch", "other"]);
@@ -52,7 +52,7 @@ test("checkout is refused while working documents have uncommitted changes", () 
 });
 
 test("moving the head never touches the code branch or project files", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   const a = p.commit("one");
   p.commit("two");
   p.write("src/x.ts", "uncommitted code\n");
@@ -64,7 +64,7 @@ test("moving the head never touches the code branch or project files", () => {
 });
 
 test("deleting and renaming a branch keeps every node reachable by ID", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   p.commit("root");
   p.ok(["branch", "tmp"]);
   const t = p.commit("on tmp");
@@ -82,19 +82,19 @@ test("deleting and renaming a branch keeps every node reachable by ID", () => {
 });
 
 test("branch names are checked and never overwritten", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   p.commit("x");
   expect(p.run(["branch", "bad name"]).code).toBe(1);
   expect(p.run(["branch", "main"]).code).toBe(1);
   expect(p.ok(["branch", "topic/sub"]).name).toBe("topic/sub");
 });
 
-test("status says when the code branch and the gaggle branch belong to two different pairs", () => {
-  const p = gaggleProject();
+test("status says when the code branch and the plot branch belong to two different pairs", () => {
+  const p = plotProject();
   p.commit("Root");
   const paired = () => p.ok(["status"]).pairedBranch;
   expect(paired()).toBe(null);
-  // A code branch with no gaggle branch of its name says nothing.
+  // A code branch with no plot branch of its name says nothing.
   p.git("checkout", "-q", "-b", "try-x");
   expect(paired()).toBe(null);
   // The pair is made: still nothing.
@@ -103,13 +103,13 @@ test("status says when the code branch and the gaggle branch belong to two diffe
   // Back on main in git only: the worktree sits across two pairs.
   p.git("checkout", "-q", "main");
   expect(paired()).toBe("main");
-  expect(p.ok(["status"], { text: true })).toContain("gaggle checkout main if the work belongs there");
+  expect(p.ok(["status"], { text: true })).toContain("plot checkout main if the work belongs there");
   p.ok(["checkout", "main"]);
   expect(paired()).toBe(null);
   // The other way round.
   p.git("checkout", "-q", "try-x");
   expect(paired()).toBe("try-x");
-  // A gaggle branch with no code branch of its name says nothing.
+  // A plot branch with no code branch of its name says nothing.
   p.ok(["branch", "idea-only"]);
   expect(paired()).toBe(null);
 });
