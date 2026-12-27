@@ -40,7 +40,7 @@ export class App {
   // Opens a project that has a graph, setting up this worktree on first use.
   static open(cwd: string, env: Env): App {
     const app = App.detect(cwd, env);
-    if (!app.store.exists()) refuse("this project has no context history yet", "gaggle init");
+    if (!app.store.exists()) refuse("this project has no context history yet", "plot init");
     if (!app.wt.exists()) {
       app.kind.hideWorktreeDir();
       app.wt.create();
@@ -63,14 +63,14 @@ export class App {
     if (changes.length > 0) {
       refuse(
         `cannot ${action}: working documents have uncommitted changes (${changes.map((c) => c.path).join(", ")})`,
-        `gaggle commit -m "<statement>"`,
+        `plot commit -m "<statement>"`,
       );
     }
   }
 
   requireNoMerge(action: string): void {
     const m = this.wt.mergeState();
-    if (m) refuse(`cannot ${action} while merging ${m.theirsName}`, `gaggle commit -m "<statement>" or gaggle merge --abort`);
+    if (m) refuse(`cannot ${action} while merging ${m.theirsName}`, `plot commit -m "<statement>" or plot merge --abort`);
   }
 
   // The nodes a context command looks at: the head's path by default, the
@@ -164,12 +164,12 @@ export class App {
   }
 
   author(flag: string | undefined): string {
-    const a = flag || this.env.GAGGLE_AUTHOR || this.kind.defaultAuthor();
-    if (!a) refuse("no author set", "pass --author, or set GAGGLE_AUTHOR or git's user.name");
+    const a = flag || this.env.PLOT_AUTHOR || this.kind.defaultAuthor();
+    if (!a) refuse("no author set", "pass --author, or set PLOT_AUTHOR or git's user.name");
     return a.replace(/\n/g, " ").trim();
   }
 
   date(): string {
-    return this.env.GAGGLE_DATE ?? new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
+    return this.env.PLOT_DATE ?? new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
   }
 }

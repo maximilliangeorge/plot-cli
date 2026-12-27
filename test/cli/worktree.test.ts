@@ -1,9 +1,9 @@
 import { expect, test } from "bun:test";
 import { join } from "node:path";
-import { gaggleProject, Project, tempDir } from "../helpers";
+import { plotProject, Project, tempDir } from "../helpers";
 
 function twoWorktrees() {
-  const p = gaggleProject();
+  const p = plotProject();
   p.doc("plan.md", "start\n");
   const root = p.commit("Start");
   const dir = join(tempDir(), "second");
@@ -58,9 +58,9 @@ test("init in a second worktree sets it up instead of making a second graph", ()
 });
 
 test("a document committed by a chore counts as no statement, swaps on checkout and reaches a second worktree", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   p.doc("conventions.md", "one fact per statement\n");
-  p.commit("Add gaggle's default conventions", "--chore");
+  p.commit("Add plot's default conventions", "--chore");
   // Setup leaves a graph like this one, and a retrofit may still start from it.
   expect(p.ok(["log", "--all", "--no-chores"]).nodes).toEqual([]);
   expect(p.ok(["log", "--all"]).nodes).toHaveLength(1);

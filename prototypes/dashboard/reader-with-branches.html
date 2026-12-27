@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>gaggle dashboard option E</title>
+<title>plot dashboard option E</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
@@ -75,14 +75,14 @@
   <div class="cols">
 
     <nav class="index" aria-label="Statements">
-      <span class="name">gaggle</span>
+      <span class="name">plot</span>
       <input class="find" type="search" value="store" aria-label="Find a word in a statement or its body">
-      <div class="scope" role="group" aria-label="Which gaggle branches to search">
+      <div class="scope" role="group" aria-label="Which plot branches to search">
         <button type="button" aria-pressed="false">main</button>
         <button type="button" aria-pressed="false">plain-folders</button>
         <button type="button" aria-pressed="true">All</button>
       </div>
-      <p class="count">14 statements on 2 gaggle branches</p>
+      <p class="count">14 statements on 2 plot branches</p>
       <ol class="list">
         <li><div class="st"><mark>Store</mark> the graph as plain files in git's style: each node and saved document version is a file named by a hash of its content.</div>
           <div class="meta"><span class="id">8d88</span><span>1 line</span></div></li>
@@ -100,7 +100,7 @@
         <li><div class="st">A <mark>store</mark> fully separate from the project's repository is kept as the choice outside git or on opt-out.</div>
           <div class="gone">Replaced on plain-folders</div>
           <div class="meta"><span class="id">97a2</span><span>1 line</span></div></li>
-        <li class="other"><div class="st">In a plain folder the <mark>store</mark> sits in <code>.gaggle/store/</code>, beside the working documents.</div>
+        <li class="other"><div class="st">In a plain folder the <mark>store</mark> sits in <code>.plot/store/</code>, beside the working documents.</div>
           <div class="meta"><span class="id">9d17</span><span class="tag">only on plain-folders</span></div></li>
         <li class="gap">5 more, made apart</li>
       </ol>
@@ -112,7 +112,7 @@
 
       <div class="body">
         <p>The graph must not change when the code branch is switched, yet should still clone and push with the project. A branch of its own, sharing no history with the code, gives both.</p>
-        <p>The graph itself sits in the repository's shared git folder, <code>.git/gaggle/</code>, which every worktree sees. Each worktree has its own <code>.gaggle/</code> folder holding only its head and its working documents. Saving writes the graph onto the branch with git's low-level commands, without checking the branch out. After a clone, the tool fetches the branch and unpacks it into <code>.git/gaggle/</code>.</p>
+        <p>The graph itself sits in the repository's shared git folder, <code>.git/plot/</code>, which every worktree sees. Each worktree has its own <code>.plot/</code> folder holding only its head and its working documents. Saving writes the graph onto the branch with git's low-level commands, without checking the branch out. After a clone, the tool fetches the branch and unpacks it into <code>.git/plot/</code>.</p>
         <p><a href="#">13 more lines</a></p>
       </div>
 
@@ -122,7 +122,7 @@
         <dt>Rests on</dt>
         <dd><a href="#" class="mono">docs/adr/0002-store-on-a-dedicated-git-branch.md</a><br>as it was at code commit <span class="id">a2ef05d</span>; unchanged since. 3 statements rest on it.</dd>
         <dt>Replaced</dt>
-        <dd><s>The store's git branch is checked out at <code>.gaggle/</code>.</s> <span class="id">3fa1</span></dd>
+        <dd><s>The store's git branch is checked out at <code>.plot/</code>.</s> <span class="id">3fa1</span></dd>
         <dt>Labels</dt>
         <dd>None</dd>
         <dt>Code then</dt>

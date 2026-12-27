@@ -5,9 +5,9 @@ description: Write or update a report, a prose summary for people of what a proj
 
 # report
 
-A **report** is a working document (such as `.gaggle/files/CONTEXT.md`) that says in readable prose what the head's context agrees on. It is written **for people**: someone who wants to read where the project stands without running gaggle, for example in the project's readable copy on GitHub.
+A **report** is a working document (such as `.plot/files/CONTEXT.md`) that says in readable prose what the head's context agrees on. It is written **for people**: someone who wants to read where the project stands without running Plot, for example in the project's readable copy on GitHub.
 
-**Agents do not work from a report.** A report is a copy, and a copy can be behind. A session starts from `gaggle status` and `gaggle context`, and looks things up with `gaggle show`, `grep` and `refs`. When the context is too long to read at the start of every session, the tool for that is a digest (the **digest** skill), not a report.
+**Agents do not work from a report.** A report is a copy, and a copy can be behind. A session starts from `plot status` and `plot context`, and looks things up with `plot show`, `grep` and `refs`. When the context is too long to read at the start of every session, the tool for that is a digest (the **digest** skill), not a report.
 
 Write a report only when a person asks for one. Do not suggest one because the context is long.
 
@@ -30,40 +30,40 @@ Paragraph of prose stating what is agreed. [p2 p4]
 Another paragraph. [p6]
 ```
 
-- **First line**: `<!-- report at <node> -->`, the head the report reflects. `gaggle status`, the hook and later updates read it. A report that starts with the earlier `<!-- baked at <node> -->` is still recognised; change the line to the new form when you next update it.
+- **First line**: `<!-- report at <node> -->`, the head the report reflects. `plot status`, the hook and later updates read it. A report that starts with the earlier `<!-- baked at <node> -->` is still recognised; change the line to the new form when you next update it.
 - **Citations**: every paragraph ends with the short IDs of the nodes it rests on, in brackets. A paragraph without a citation cannot be kept stable, so every paragraph has one.
 - **References** appear at their pinned versions only (`src/a.ts at 77c0b2e`), never with drift markers, so code commits never change the file.
-- Prose, not a listing: group related statements, state the current position, and leave out superseded ones (the context already does). Write for a reader who does not know gaggle's terms: say "replaced" for superseded, and explain a term the first time it is needed.
+- Prose, not a listing: group related statements, state the current position, and leave out superseded ones (the context already does). Write for a reader who does not know Plot's terms: say "replaced" for superseded, and explain a term the first time it is needed.
 
 ## Writing the first report
 
-1. `gaggle status`: the head must have no unsaved document changes other than the report itself. Note the head's short ID: this is the node the report is written at.
-2. `gaggle context` (with `--expand` for long paths, and `--unfold <corpus>` for each part behind a digest) to read every statement on the path.
+1. `plot status`: the head must have no unsaved document changes other than the report itself. Note the head's short ID: this is the node the report is written at.
+2. `plot context` (with `--expand` for long paths, and `--unfold <corpus>` for each part behind a digest) to read every statement on the path.
 3. Write the report in the format above. Every statement in the context is covered by at least one paragraph's citation.
-4. `gaggle commit --chore -m "Write the report CONTEXT.md at <node>"`.
+4. `plot commit --chore -m "Write the report CONTEXT.md at <node>"`.
 5. Tell the person where the file is and, if the project keeps a readable copy, the command that puts it there.
 
 ## Updating a report
 
 The wording of a report stays stable: only paragraphs that cite a changed node are rewritten.
 
-1. Read the node from the first line. Run `gaggle log --since <node> --no-chores` for the new nodes, and `gaggle show` each one.
+1. Read the node from the first line. Run `plot log --since <node> --no-chores` for the new nodes, and `plot show` each one.
 2. Work out the **affected** paragraphs: those citing a node that a new node supersedes, or that a new node revises. List them by their citations before editing.
 3. Rewrite only the affected paragraphs, and add paragraphs for new statements that no existing paragraph covers. Update the first line to the current head.
 4. **Check**: compare the old and new files paragraph by paragraph (`git diff --no-index` on a saved copy works). Every paragraph not on your affected list is byte-for-byte unchanged. If one moved, restore it.
-5. `gaggle commit --chore -m "Update the report CONTEXT.md at <node>"`.
+5. `plot commit --chore -m "Update the report CONTEXT.md at <node>"`.
 
 Done when the check in step 4 passes and the report's first line names the head that the commit was made on.
 
 ## When a report is behind
 
-Where a report exists, `gaggle status` has a `Report:` line:
+Where a report exists, `plot status` has a `Report:` line:
 
 ```
 Report: CONTEXT.md is 2 statements behind (written at p7)
 ```
 
-Without a report, status says nothing about one. `hooks/stale-check.sh` prints the same notice after `gaggle commit`, `checkout`, `merge`, `cherry-pick` and `pull`:
+Without a report, status says nothing about one. `hooks/stale-check.sh` prints the same notice after `plot commit`, `checkout`, `merge`, `cherry-pick` and `pull`:
 
 ```
 The report CONTEXT.md is 2 statements behind (written at p7)
@@ -73,4 +73,4 @@ A report is behind once a non-chore node is added to the path or the head moves 
 
 The notice is for the person, not a task for you: your own work does not depend on the report. At a natural stop, such as the end of the session or before the readable copy is regenerated, tell the person how far behind it is and offer to update it. Do not update it after every node.
 
-The gaggle Claude Code plugin registers the hook as a PostToolUse hook on Bash. It reads the tool call from standard input and stays quiet for other commands and in projects without `.gaggle/`. Where a project uses gaggle but the `gaggle` binary is missing, it says so instead of checking.
+The Plot Claude Code plugin registers the hook as a PostToolUse hook on Bash. It reads the tool call from standard input and stays quiet for other commands and in projects without `.plot/`. Where a project uses Plot but the `plot` binary is missing, it says so instead of checking.

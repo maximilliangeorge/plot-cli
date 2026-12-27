@@ -23,7 +23,7 @@ The first two checks are judged by a second agent, so they measure agreement bet
 
 ## Where things go
 
-Run folders live in `~/.gaggle-bench/retrofit/` (or `$GAGGLE_BENCH_DIR`), one per run: the copy, the plan, each check's result, `scorecard.md`, `review.md` and `verdict.json`. A run refuses a folder inside this repository.
+Run folders live in `~/.plot-bench/retrofit/` (or `$PLOT_BENCH_DIR`), one per run: the copy, the plan, each check's result, `scorecard.md`, `review.md` and `verdict.json`. A run refuses a folder inside this repository.
 
 This repository and its context history are public. Nothing about a project you run this on belongs in either: no name, path, doc text or result. The project's docs do go to the model provider, as in any session in that project.
 

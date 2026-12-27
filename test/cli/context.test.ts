@@ -1,10 +1,10 @@
 import { expect, test } from "bun:test";
 import { resolve } from "node:path";
-import { GIT_ENV, gaggleProject, type Project } from "../helpers";
+import { GIT_ENV, plotProject, type Project } from "../helpers";
 
 // main: r1 → m1 → m2(chore) → m3 (supersedes m1); idea branches from r1: i1 → i2
 function twoDirections(): { p: Project; ids: Record<string, string> } {
-  const p = gaggleProject();
+  const p = plotProject();
   const ids: Record<string, string> = {};
   ids.r1 = p.commit("Root idea", "--body", "Why we start here.", "--label", "base");
   ids.m1 = p.commit("Main says yes", "--body", "Long reasoning for yes.");
@@ -82,7 +82,7 @@ test("show prints nodes in full, from any branch", () => {
 });
 
 test("grep takes -i and \\| as agents type them for the usual grep", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   p.commit("Pull never moves a local pointer");
   p.commit("Refunds go to the card", "--body", "Cash is not kept.\nNothing else.");
   p.commit("Names are at most 40 characters");
@@ -116,7 +116,7 @@ test("diff lists statements on one side but not the other", () => {
 });
 
 test("refs lists nodes that reference a file", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   p.write("spec.txt", "s\n");
   p.codeCommit();
   p.commit("no ref");
@@ -127,7 +127,7 @@ test("refs lists nodes that reference a file", () => {
 });
 
 test("cherry-pick copies a node from another branch and says when document edits were left behind", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   p.commit("root");
   p.ok(["branch", "other"]);
   p.doc("o.md", "from other\n");
@@ -137,7 +137,7 @@ test("cherry-pick copies a node from another branch and says when document edits
   expect(out.from).toBe(src);
   expect(out.documentsNotCopied).toEqual(["o.md"]);
   expect(out.warnings[0]).toContain("not copied");
-  expect(p.exists(".gaggle/files/o.md")).toBe(false);
+  expect(p.exists(".plot/files/o.md")).toBe(false);
   const copy = p.ok(["show", out.node.id]).nodes[0];
   expect([copy.statement, copy.body, copy.from, copy.refs[0].target]).toEqual(["Good idea from other", "Details.", src, "README.md"]);
   expect(copy.labels).toEqual(["theirs"]);
@@ -145,7 +145,7 @@ test("cherry-pick copies a node from another branch and says when document edits
 });
 
 test("an undecided statement is still undecided after a cherry-pick", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   p.commit("root");
   p.ok(["branch", "other"]);
   const src = p.commit("Drift is listed by file", "--label", "open", "--label", "drift");
@@ -157,9 +157,9 @@ test("an undecided statement is still undecided after a cherry-pick", () => {
 });
 
 test("a cherry-picked statement about a convention is found by its label, with a warning that the file was left behind", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   p.doc("conventions.md", "One fact per statement.\n");
-  p.commit("Add gaggle's default conventions", "--chore");
+  p.commit("Add plot's default conventions", "--chore");
   p.ok(["branch", "other"]);
   p.doc("conventions.md", "Several facts per statement.\n");
   const src = p.commit("A statement may hold several facts", "--label", "conventions");
@@ -172,14 +172,14 @@ test("a cherry-picked statement about a convention is found by its label, with a
 });
 
 test("output longer than a pipe's buffer reaches a slow reader whole", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   // Several nodes make the length, since Linux takes at most 128 KiB in one argument.
   const bodies = ["a", "b", "c", "d"].map((c) => c.repeat(60_000));
   const ids = bodies.map((body, i) => p.commit(`Long node ${i + 1}`, "--body", body));
   const main = resolve(import.meta.dir, "../../src/main.ts");
   const r = Bun.spawnSync(["sh", "-c", `bun "${main}" show ${ids.join(" ")} --json | (sleep 1; cat)`], {
     cwd: p.dir,
-    env: { ...process.env, ...GIT_ENV, GAGGLE_NO_UPDATE_CHECK: "1" },
+    env: { ...process.env, ...GIT_ENV, PLOT_NO_UPDATE_CHECK: "1" },
   });
   // A pipe holds 64 KiB by default on Linux and macOS.
   expect(r.stdout.length).toBeGreaterThan(3 * 64 * 1024);
@@ -187,7 +187,7 @@ test("output longer than a pipe's buffer reaches a slow reader whole", () => {
 });
 
 test("context and log can be narrowed to labels, or leave labels out", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   const a = p.commit("The architecture", "--label", "design");
   const b = p.commit("A value in a config file", "--label", "detail");
   const c = p.commit("An open question", "--label", "open", "--label", "design");
@@ -202,7 +202,7 @@ test("context and log can be narrowed to labels, or leave labels out", () => {
 });
 
 test("commands that do not load references leave them out instead of showing none", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   p.commit("Rests on the readme", "--ref", "README.md");
   expect("refs" in p.ok(["log"]).nodes[0]).toBe(false);
   expect("refs" in p.ok(["context", "--brief"]).nodes[0]).toBe(false);

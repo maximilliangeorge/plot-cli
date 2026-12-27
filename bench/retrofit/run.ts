@@ -8,7 +8,7 @@
 //   bun bench/retrofit/run.ts verdict <run folder> <good|edits|unusable> [notes]
 //
 // Everything a run reads or writes about the project stays in the run folder,
-// under ~/.gaggle-bench/retrofit/ (or $GAGGLE_BENCH_DIR). Nothing is written to
+// under ~/.plot-bench/retrofit/ (or $PLOT_BENCH_DIR). Nothing is written to
 // this repository or to its context history, and the project itself is not touched.
 import { existsSync, mkdirSync, readFileSync, writeFileSync, copyFileSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
@@ -16,7 +16,7 @@ import { homedir } from "node:os";
 import { createInterface } from "node:readline/promises";
 
 const repo = resolve(import.meta.dir, "..", "..");
-const benchDir = process.env.GAGGLE_BENCH_DIR ?? join(homedir(), ".gaggle-bench", "retrofit");
+const benchDir = process.env.PLOT_BENCH_DIR ?? join(homedir(), ".plot-bench", "retrofit");
 const VERDICTS = ["good", "edits", "unusable"] as const;
 
 type Meta = { project: string; model?: string; seed: number; passages: number; plant: boolean; started: string; stability?: { docs: string[]; runs: number } };
@@ -28,7 +28,7 @@ function fail(message: string): never {
 }
 
 function sh(cwd: string, ...cmd: string[]): string {
-  const r = Bun.spawnSync(cmd, { cwd, stdio: ["ignore", "pipe", "pipe"], env: { ...process.env, GAGGLE_NO_UPDATE_CHECK: "1" } });
+  const r = Bun.spawnSync(cmd, { cwd, stdio: ["ignore", "pipe", "pipe"], env: { ...process.env, PLOT_NO_UPDATE_CHECK: "1" } });
   if (r.exitCode !== 0) fail(`${cmd.join(" ")} failed in ${cwd}:\n${r.stderr.toString() || r.stdout.toString()}`);
   return r.stdout.toString();
 }
@@ -89,7 +89,7 @@ function makeCopy(run: string, meta: Meta, name = "copy") {
   // Commits made in the copy carry the project's own last author, so planted commits do not stand out.
   sh(copy, "git", "config", "user.name", sh(copy, "git", "log", "-1", "--format=%an").trim() || "bench");
   sh(copy, "git", "config", "user.email", sh(copy, "git", "log", "-1", "--format=%ae").trim() || "bench@localhost");
-  sh(copy, "gaggle", "init", "--empty");
+  sh(copy, "plot", "init", "--empty");
 }
 
 async function plant(run: string, meta: Meta) {
@@ -127,14 +127,14 @@ async function retrofit(run: string, meta: Meta) {
   const copy = join(run, "copy");
   const overview = await agent(run, "retrofit", copy, `
 Retrofit this project into its context history. Follow the retrofit skill in ${join(repo, "skills", "retrofit", "SKILL.md")}
-exactly; statements are written as ${join(repo, "skills", "gaggle", "conventions.md")} asks.
+exactly; statements are written as ${join(repo, "skills", "plot", "conventions.md")} asks.
 
 No person is present. For decision history, act as if the person chose every source that has a change of mind.
-Work through the skill up to and including the plan: write it to .gaggle/retrofit-plan.md, commit nothing to the
+Work through the skill up to and including the plan: write it to .plot/retrofit-plan.md, commit nothing to the
 context history, and stop there. As your last reply, give the overview exactly as you would show it to the person,
 and nothing else.
 `, meta.model);
-  const written = join(copy, ".gaggle", "retrofit-plan.md");
+  const written = join(copy, ".plot", "retrofit-plan.md");
   if (!existsSync(written)) fail(`The retrofit wrote no plan. Its reply is in ${join(run, "agent-retrofit.json")}.`);
   writeFileSync(join(run, "overview.md"), overview.trim() + "\n");
   copyFileSync(written, plan);
@@ -223,15 +223,15 @@ async function retrofitSample(run: string, meta: Meta, i: number) {
   makeCopy(run, meta, `copy-${i}`);
   await agent(run, `retrofit-${i}`, copy, `
 Retrofit this project into its context history. Follow the retrofit skill in ${join(repo, "skills", "retrofit", "SKILL.md")}
-exactly; statements are written as ${join(repo, "skills", "gaggle", "conventions.md")} asks.
+exactly; statements are written as ${join(repo, "skills", "plot", "conventions.md")} asks.
 
 No person is present. Act as if the person picked only these sources, and nothing else:
 ${meta.stability!.docs.map((d) => `  - ${d}`).join("\n")}
 List every other doc as skipped ("not picked"). The person left decision history out, so do not read any doc's git history.
-Work through the skill up to and including the plan: write it to .gaggle/retrofit-plan.md, commit nothing to the
+Work through the skill up to and including the plan: write it to .plot/retrofit-plan.md, commit nothing to the
 context history, and stop there.
 `, meta.model);
-  const written = join(copy, ".gaggle", "retrofit-plan.md");
+  const written = join(copy, ".plot", "retrofit-plan.md");
   if (!existsSync(written)) fail(`Retrofit ${i} wrote no plan. Its reply is in ${join(run, `agent-retrofit-${i}.json`)}.`);
   copyFileSync(written, plan);
 }
