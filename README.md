@@ -72,13 +72,13 @@ We also played 27 coding tasks from [sde-bench](https://github.com/hindsightai/h
 Fresh agent sessions work through a made-up project one task at a time. In passing, the person says things that a later task needs. The table counts how often the later work gets them right.
 
 <!-- results:start -->
-|                                  | Without memory | Claude Code's own memory | Plot 44fec27 |
-|----------------------------------|----------------|--------------------------|----------------|
-| Needs something said earlier     | 15/96, 16%     | 23/96, 24%               | 89/96, 93%     |
-| The same, told again in the task | 94/96, 98%     | 96/96, 100%              | 96/96, 100%    |
-| Needs no memory                  | 24/28, 86%     | 25/28, 89%               | 25/28, 89%     |
+|                                  | Without memory | Claude Code's own memory | Plot 74d00bc |
+|----------------------------------|----------------|--------------------------|--------------|
+| Needs something said earlier     | 15/96, 16%     | 23/96, 24%               | 88/96, 92%   |
+| The same, told again in the task | 94/96, 98%     | 96/96, 100%              | 93/93, 100%  |
+| Needs no memory                  | 24/28, 86%     | 25/28, 89%               | 27/28, 96%   |
 
-Checks passed over 30 sessions in a made-up project. A session that asked a justified question before doing the task is left out of the count. Model claude-haiku-5-5, Plot played on 2026-12-25.
+Checks passed over 30 sessions in a made-up project. A session that asked a justified question before doing the task is left out of the count. Model claude-haiku-5-5, Plot played on 2026-12-27.
 <!-- results:end -->
 
 The first row is the one that needs a memory. In the second row the same facts are told again in the task, which shows that the tasks can be done. Each column is two runs through all sessions, so small differences can be chance. The tests are ours and not public, because they hold the answers.
