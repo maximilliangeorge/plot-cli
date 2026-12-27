@@ -1,0 +1,10 @@
+parent fdecf2695023ecc7480e48b0c27a1588d4c002ef723ab164b802e546ae3721ae
+supersedes 2099d6403061f058d038ae45d90da217d037ee3b6f0fc991de6d66a8a816bee4
+documents 7997ccc41dd2d8a9a78e9bf5449e39d7a9ac59997ecc9b62da706dd4a701bdcb
+code feat/rename-plot b6f649c5e34afd7e85113afe6800ea142cef61a2
+author claude with Maximillian
+date 2026-12-26T15:41:54Z
+
+The tool is called Plot and its command is plot; it was called gaggle until 2026-12-26
+
+Maximillian decided the name and the command on 2026-12-26. The design and the spec now use the new name throughout; the decision records in adr/ are left as written.

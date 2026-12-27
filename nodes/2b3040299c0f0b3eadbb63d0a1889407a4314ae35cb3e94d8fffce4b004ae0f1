@@ -1,0 +1,9 @@
+parent d2b61b0f4be4b7ad6a93f97c761024946ea70f11f9690659d5babe5a74fe6825
+documents 7997ccc41dd2d8a9a78e9bf5449e39d7a9ac59997ecc9b62da706dd4a701bdcb
+code feat/rename-plot b6f649c5e34afd7e85113afe6800ea142cef61a2
+author claude with Maximillian
+date 2026-12-26T15:41:55Z
+
+The repository is github.com/maximilliangeorge/plot-cli and the package name is @plothq/cli
+
+Maximillian decided both on 2026-12-26. The repository was renamed on GitHub, which redirects the old address. @plothq/cli is on npm as a placeholder; the tool is still installed by install.sh.

@@ -1,0 +1,9 @@
+parent 75938bb0b50647649d3c754b0e5a3cfaeffc75fffc77ecfd29dea8ca47336573
+documents 7997ccc41dd2d8a9a78e9bf5449e39d7a9ac59997ecc9b62da706dd4a701bdcb
+code feat/rename-plot b6f649c5e34afd7e85113afe6800ea142cef61a2
+author claude with Maximillian
+date 2026-12-26T15:41:54Z
+
+A project's context history lives in .git/plot/ and each worktree's .plot/, and travels on a git branch named plot
+
+Maximillian chose the folder name .plot on 2026-12-26. The digest of storage (450e) and the nodes under it still give the old names, .git/gaggle/, .gaggle/ and the gaggle branch.

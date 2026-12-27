@@ -1,0 +1,10 @@
+parent 0e91dc51460e5d5324a4c876f4b8efbcc6465167dccfb888ed47d4126a4697cb
+documents bfdbb040d1d336e24e93fcd4dc38b00ba93a46852ad9ed3e2b76cb1668baca18
+code feat/rename-plot b6f649c5e34afd7e85113afe6800ea142cef61a2
+label conventions
+author claude with Maximillian
+date 2026-12-26T15:41:38Z
+
+The project's conventions name the tool Plot and its command plot
+
+Only the name changed, with the rename of 2026-12-26 that Maximillian decided; no rule changed. Before, the file said gaggle throughout.

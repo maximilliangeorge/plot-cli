@@ -1,0 +1,10 @@
+parent bf5d350bd8aeb92a022039f2ef049ac3ef13c90da1764f7b01ff62ff87376a9a
+documents 7997ccc41dd2d8a9a78e9bf5449e39d7a9ac59997ecc9b62da706dd4a701bdcb
+code feat/rename-plot b6f649c5e34afd7e85113afe6800ea142cef61a2
+label open
+author claude with Maximillian
+date 2026-12-26T15:41:55Z
+
+docs/, the digests and the statements from before 2026-12-26 still call the tool gaggle
+
+docs/ is generated and is rewritten by bun run docs before a push of main. The digests of storage, install, commands, setup and vocabulary state old names in their lines or bodies and were not rewritten here.

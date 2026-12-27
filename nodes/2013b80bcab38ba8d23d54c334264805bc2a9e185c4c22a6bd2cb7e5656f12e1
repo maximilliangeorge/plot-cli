@@ -1,0 +1,10 @@
+parent b59383f77028c1ce9521fd675b2914c8a2268ac7f4c63ca5c71bceed97ac882d
+documents 7997ccc41dd2d8a9a78e9bf5449e39d7a9ac59997ecc9b62da706dd4a701bdcb
+code feat/rename-plot b6f649c5e34afd7e85113afe6800ea142cef61a2
+ref src/kind/git.ts b6f649c5e34afd7e85113afe6800ea142cef61a2
+author claude with Maximillian
+date 2026-12-26T15:41:54Z
+
+The first plot command in a project from before the rename moves .git/gaggle/ to .git/plot/ and that worktree's .gaggle/ to .plot/
+
+Maximillian asked for the move to be automatic. The store moves once; each worktree's folder moves when plot first runs in it, and only when the project has a store. The local record of the last push moves with it. Tests: test/cli/old-name.test.ts.

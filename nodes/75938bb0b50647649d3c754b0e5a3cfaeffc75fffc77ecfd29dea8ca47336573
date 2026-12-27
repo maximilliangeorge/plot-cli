@@ -1,0 +1,10 @@
+parent 8ac3d42bef9948d7ee75ea32e39d10bb265955cac34e62a5969b1d4b7d3b4e6c
+supersedes b00611ea5d475f55e09fa72c13b532c0605c5e6f1afeab99c0ec7df14da04bd4
+documents 7997ccc41dd2d8a9a78e9bf5449e39d7a9ac59997ecc9b62da706dd4a701bdcb
+code feat/rename-plot b6f649c5e34afd7e85113afe6800ea142cef61a2
+author claude with Maximillian
+date 2026-12-26T15:41:54Z
+
+Agents say "the context history" and "a Plot branch" to the person, since "the graph" alone left a person guessing
+
+Restates b006 with the tool's new name.

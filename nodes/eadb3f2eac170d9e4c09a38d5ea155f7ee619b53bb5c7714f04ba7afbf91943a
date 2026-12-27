@@ -1,0 +1,10 @@
+parent 0b4cb5eedd0dee31981a28e2c5d268bc62ac2a7b345682253be851c3d2c582b5
+supersedes bf5d350bd8aeb92a022039f2ef049ac3ef13c90da1764f7b01ff62ff87376a9a
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code main 74d00bc787bd2fd21c596b5b8d1ebc15c08d7ae3
+author claude with Maximillian
+date 2026-12-27T15:25:53Z
+
+Under the name Plot the tool does as well on its own benchmark as gaggle 0.1.3 did
+
+A full run of release/0.2.0 on 2026-12-27, compared with the last full run of main. The rename brought no visible loss. Small differences can be chance, and the two runs did not use the same version of Claude Code. The sums are in README.md, as with every release.

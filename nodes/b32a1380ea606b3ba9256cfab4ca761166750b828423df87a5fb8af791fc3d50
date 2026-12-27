@@ -1,0 +1,10 @@
+parent 2013b80bcab38ba8d23d54c334264805bc2a9e185c4c22a6bd2cb7e5656f12e1
+documents 7997ccc41dd2d8a9a78e9bf5449e39d7a9ac59997ecc9b62da706dd4a701bdcb
+code feat/rename-plot b6f649c5e34afd7e85113afe6800ea142cef61a2
+ref src/kind/git.ts b6f649c5e34afd7e85113afe6800ea142cef61a2
+author claude with Maximillian
+date 2026-12-26T15:41:55Z
+
+plot pull reads a remote's gaggle branch when the remote has no plot branch, and plot push writes plot and leaves the old branch
+
+My choice, not asked for: deleting a branch on a remote is left to the person. A machine still on the old tool keeps reading the old branch and does not see what a renamed one pushes.

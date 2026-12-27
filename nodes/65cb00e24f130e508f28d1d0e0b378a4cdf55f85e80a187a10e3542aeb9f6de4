@@ -1,0 +1,10 @@
+parent 2b3040299c0f0b3eadbb63d0a1889407a4314ae35cb3e94d8fffce4b004ae0f1
+documents 7997ccc41dd2d8a9a78e9bf5449e39d7a9ac59997ecc9b62da706dd4a701bdcb
+code feat/rename-plot b6f649c5e34afd7e85113afe6800ea142cef61a2
+ref LICENSE b6f649c5e34afd7e85113afe6800ea142cef61a2
+author claude with Maximillian
+date 2026-12-26T15:41:55Z
+
+Plot is licensed under the Mozilla Public License 2.0
+
+Maximillian chose it on 2026-12-26 over Apache 2.0 and MIT: open source and free to use, with changes to Plot's own files published.

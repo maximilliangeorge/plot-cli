@@ -1,0 +1,10 @@
+parent 65cb00e24f130e508f28d1d0e0b378a4cdf55f85e80a187a10e3542aeb9f6de4
+documents 7997ccc41dd2d8a9a78e9bf5449e39d7a9ac59997ecc9b62da706dd4a701bdcb
+code feat/rename-plot b6f649c5e34afd7e85113afe6800ea142cef61a2
+label open
+author claude with Maximillian
+date 2026-12-26T15:41:55Z
+
+The rename should change nothing in the benchmark: the skills' rules are the same with another name
+
+Not measured. The benchmark repository still calls the tool gaggle and would need the new command, folder and variable names first. A full run costs money and needs Maximillian's yes.

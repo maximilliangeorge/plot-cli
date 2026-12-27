@@ -1,0 +1,10 @@
+parent bc60fb137632d0be9913659bee0b0682fb017a0c58c079827f83e23e0c5125fa
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code main 74d00bc787bd2fd21c596b5b8d1ebc15c08d7ae3
+ref package.json 74d00bc787bd2fd21c596b5b8d1ebc15c08d7ae3
+author claude with Maximillian
+date 2026-12-27T15:25:53Z
+
+Plot 0.2.0 is the first release under the new name
+
+Maximillian agreed to the release on 2026-12-27. The number goes up in its middle part because the command, the plugin and the folder names change for everyone who has the tool installed.
