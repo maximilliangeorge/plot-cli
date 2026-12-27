@@ -94,9 +94,9 @@ export function serializeNode(n: NodeData): string {
     if (r.pin === undefined) h.push(`ref ${r.target}`);
     else h.push(`ref ${r.target} ${r.pin}${r.dirty ? " dirty" : ""}`);
   }
-  // A line of its own, so a gaggle from before it existed still reads the ref.
+  // A line of its own, so a plot from before it existed still reads the ref.
   for (const r of n.refs) if (r.content) h.push(`content ${r.content} ${r.target}`);
-  // Lines of their own, which a gaggle from before corpora skips.
+  // Lines of their own, which a plot from before corpora skips.
   for (const c of n.corpora) h.push(`corpus ${c}`);
   if (n.digest !== undefined) h.push(n.digest === TOP ? "digest" : `digest ${n.digest}`);
   for (const t of n.takes) h.push(`takes ${t}`);
@@ -272,10 +272,10 @@ export class Graph {
   // Resolves a node prefix (or full ID) to a node ID.
   resolveNode(prefix: string): string {
     const p = prefix.toLowerCase();
-    if (!/^[0-9a-f]+$/.test(p)) refuse(`no node or branch named ${prefix}`, "gaggle branch");
-    if (p.length < MIN_PREFIX) refuse(`node IDs need at least ${MIN_PREFIX} characters: ${prefix}`, "gaggle log --all (to see the IDs)");
+    if (!/^[0-9a-f]+$/.test(p)) refuse(`no node or branch named ${prefix}`, "plot branch");
+    if (p.length < MIN_PREFIX) refuse(`node IDs need at least ${MIN_PREFIX} characters: ${prefix}`, "plot log --all (to see the IDs)");
     const matches = this.allIds().filter((id) => id.startsWith(p));
-    if (matches.length === 0) refuse(`no node or branch named ${prefix}`, "gaggle log --all");
+    if (matches.length === 0) refuse(`no node or branch named ${prefix}`, "plot log --all");
     if (matches.length > 1) {
       refuse(`${prefix} is ambiguous: ${matches.map((m) => this.short(m)).join(", ")}`, "use more characters of the ID");
     }
@@ -287,7 +287,7 @@ export class Graph {
     if (!name.trim()) refuse("the name of a node or branch is empty", "give a node ID or a branch name, or leave out the option it was meant for");
     const tip = this.store.getBranch(name);
     if (tip !== undefined) {
-      if (tip === "") refuse(`branch ${name} has no nodes yet`, `gaggle commit -m "<statement>"`);
+      if (tip === "") refuse(`branch ${name} has no nodes yet`, `plot commit -m "<statement>"`);
       return { id: tip, branch: name };
     }
     return { id: this.resolveNode(name) };

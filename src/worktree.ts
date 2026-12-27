@@ -17,16 +17,16 @@ export type MergeState = {
 };
 
 // Tells a person browsing the worktree folder where the graph is.
-const README = `# gaggle
+const README = `# Plot
 
-This folder belongs to gaggle, which keeps this project's context history: a graph of the reasoning behind it.
+This folder belongs to Plot, which keeps this project's context history: a graph of the reasoning behind it.
 
 The nodes are not stored here. They are in the repository's shared git folder
-(\`.git/gaggle/\`), which every worktree sees. To read them, run in the project:
+(\`.git/plot/\`), which every worktree sees. To read them, run in the project:
 
-    gaggle log          one line per node, newest first
-    gaggle context      every statement on the path, with its body
-    gaggle show <node>  one node in full
+    plot log          one line per node, newest first
+    plot context      every statement on the path, with its body
+    plot show <node>  one node in full
 
 What is here:
 
@@ -34,7 +34,7 @@ What is here:
 - \`files/\`: working documents, such as the design or a report. It is empty until
   one is written.
 
-git does not see this folder. gaggle writes this file and replaces any edits to it.
+git does not see this folder. Plot writes this file and replaces any edits to it.
 `;
 
 export class Worktree {
@@ -70,7 +70,7 @@ export class Worktree {
     writeAtomic(file, README);
   }
 
-  // Sets up a worktree that has never used gaggle: on `main` (or the first
+  // Sets up a worktree that has never used plot: on `main` (or the first
   // branch), with that branch's documents.
   create(): void {
     mkdirSync(this.filesDir, { recursive: true });

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>gaggle dashboard: three looks</title>
+<title>plot dashboard: three looks</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=JetBrains+Mono:wght@400;500;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
@@ -212,14 +212,14 @@
 <section class="look a" data-look="a" aria-label="Look 1: Workbench">
   <nav class="index" aria-label="Statements">
     <div class="top">
-      <span class="name">gaggle</span>
+      <span class="name">plot</span>
       <div class="find"><input type="search" value="store" aria-label="Find a word in a statement or its body"><kbd>/</kbd></div>
-      <div class="scope" role="group" aria-label="Which gaggle branches to search">
+      <div class="scope" role="group" aria-label="Which plot branches to search">
         <button type="button" aria-pressed="false">main</button>
         <button type="button" aria-pressed="false">plain-folders</button>
         <button type="button" aria-pressed="true">All</button>
       </div>
-      <p class="count">14 statements on 2 gaggle branches</p>
+      <p class="count">14 statements on 2 plot branches</p>
     </div>
     <ol class="list" data-list></ol>
   </nav>
@@ -237,12 +237,12 @@
   </article>
 
   <aside class="facts" aria-label="About this node">
-    <div class="cmd"><span>gaggle show 9cb8</span><button type="button">Copy</button></div>
+    <div class="cmd"><span>plot show 9cb8</span><button type="button">Copy</button></div>
 
     <h2>In this body</h2>
     <p class="toc"><a href="#">Alternatives dropped</a><a href="#">What follows</a></p>
 
-    <h2>Gaggle branches</h2>
+    <h2>Plot branches</h2>
     <p>On <span class="dark">main</span> and <span class="dark">plain-folders</span>. Made before they split at <span class="id">6846</span>; neither has replaced it.</p>
 
     <h2>Rests on</h2>
@@ -250,7 +250,7 @@
     <p><span class="ok"></span>Unchanged since code commit <span class="id">a2ef05d</span>. 3 statements rest on it.</p>
 
     <h2>Replaced</h2>
-    <p><s>The store's git branch is checked out at <code>.gaggle/</code>.</s> <span class="id">3fa1</span></p>
+    <p><s>The store's git branch is checked out at <code>.plot/</code>.</s> <span class="id">3fa1</span></p>
 
     <h2>Code then</h2>
     <p>main at <span class="id">a2ef05d</span></p>
@@ -266,14 +266,14 @@
 <!-- ================= B ================= -->
 <section class="look b" data-look="b" aria-label="Look 2: Sheets" hidden>
   <nav class="index" aria-label="Statements">
-    <span class="name">gaggle</span>
+    <span class="name">plot</span>
     <input class="find" type="search" value="store" aria-label="Find a word in a statement or its body">
-    <div class="scope" role="group" aria-label="Which gaggle branches to search">
+    <div class="scope" role="group" aria-label="Which plot branches to search">
       <button type="button" aria-pressed="false">main</button>
       <button type="button" aria-pressed="false">plain-folders</button>
       <button type="button" aria-pressed="true">All</button>
     </div>
-    <p class="count">14 statements on 2 gaggle branches</p>
+    <p class="count">14 statements on 2 plot branches</p>
     <ol class="list" data-list></ol>
   </nav>
 
@@ -289,8 +289,8 @@
       <div class="body" data-body></div>
       <dl class="facts">
         <div><dt>Rests on</dt><dd><a href="#">docs/adr/0002-store-on-a-dedicated-git-branch.md</a> as it was at code commit <span class="id">a2ef05d</span>; unchanged since. 3 statements rest on it.</dd></div>
-        <div><dt>Gaggle branches</dt><dd>On main and plain-folders: made before they split at <span class="id">6846</span>, and neither has replaced it.</dd></div>
-        <div><dt>Replaced</dt><dd><s>The store's git branch is checked out at <code>.gaggle/</code>.</s> <span class="id">3fa1</span></dd></div>
+        <div><dt>Plot branches</dt><dd>On main and plain-folders: made before they split at <span class="id">6846</span>, and neither has replaced it.</dd></div>
+        <div><dt>Replaced</dt><dd><s>The store's git branch is checked out at <code>.plot/</code>.</s> <span class="id">3fa1</span></dd></div>
         <div><dt>Code then</dt><dd>main at <span class="id">a2ef05d</span></dd></div>
         <div><dt>Labels</dt><dd>None</dd></div>
         <div><dt>Documents</dt><dd>No working documents saved with it</dd></div>
@@ -307,7 +307,7 @@
       </div>
       <dl class="facts">
         <div><dt>Rests on</dt><dd><a href="#">docs/adr/0002-store-on-a-dedicated-git-branch.md</a>; unchanged since.</dd></div>
-        <div><dt>Gaggle branches</dt><dd>On main and plain-folders.</dd></div>
+        <div><dt>Plot branches</dt><dd>On main and plain-folders.</dd></div>
       </dl>
     </article>
   </div>
@@ -316,14 +316,14 @@
 <!-- ================= C ================= -->
 <section class="look c" data-look="c" aria-label="Look 3: Log" hidden>
   <div class="prompt">
-    <span class="sigil">$</span><span>gaggle grep</span>
+    <span class="sigil">$</span><span>plot grep</span>
     <input type="search" value="store" aria-label="Find a word in a statement or its body">
-    <span role="group" aria-label="Which gaggle branches to search">
+    <span role="group" aria-label="Which plot branches to search">
       <button type="button" aria-pressed="false">main</button>
       <button type="button" aria-pressed="false">plain-folders</button>
       <button type="button" aria-pressed="true">--all</button>
     </span>
-    <span class="tally">14 statements, 2 gaggle branches</span>
+    <span class="tally">14 statements, 2 plot branches</span>
   </div>
 
   <nav class="log" aria-label="Statements"><ol data-log></ol></nav>
@@ -336,7 +336,7 @@
       <dl class="kv">
         <dt>branches</dt><dd>main, plain-folders <span class="soft">(made before the split at 6846)</span></dd>
         <dt>rests on</dt><dd><a href="#">docs/adr/0002-store-on-a-dedicated-git-branch.md</a> <span class="soft">@ a2ef05d, unchanged</span></dd>
-        <dt>replaced</dt><dd><s>The store's git branch is checked out at .gaggle/.</s> <span class="soft">3fa1</span></dd>
+        <dt>replaced</dt><dd><s>The store's git branch is checked out at .plot/.</s> <span class="soft">3fa1</span></dd>
         <dt>code then</dt><dd>main @ a2ef05d</dd>
         <dt>labels</dt><dd class="soft">none</dd>
         <dt>documents</dt><dd class="soft">none saved with it</dd>
@@ -347,8 +347,8 @@
   <div class="keys">
     <span><kbd>j</kbd> <kbd>k</kbd> move</span>
     <span><kbd>/</kbd> find</span>
-    <span><kbd>b</kbd> gaggle branch</span>
-    <span><kbd>y</kbd> copy <kbd>gaggle show 9cb8</kbd></span>
+    <span><kbd>b</kbd> plot branch</span>
+    <span><kbd>y</kbd> copy <kbd>plot show 9cb8</kbd></span>
     <span class="state">main at 3200, no drift</span>
   </div>
 </section>
@@ -364,24 +364,24 @@
     { id: '9cb8', lines: 19, picked: true, st: 'In a git project the <mark>store</mark> is saved on its own git branch that shares no history with the code.' },
     { id: '804a', lines: 1, next: true, st: 'Nodes never appear in code pull requests; a node links to code by recording the project\'s commit hash and branch.', hit: '…adr/0002-<mark>store</mark>-on-a-dedicated…' },
     { id: '97a2', lines: 1, st: 'A <mark>store</mark> fully separate from the project\'s repository is kept as the choice outside git or on opt-out.', gone: 'Replaced on plain-folders' },
-    { id: '9d17', lines: 3, other: 'only on plain-folders', st: 'In a plain folder the <mark>store</mark> sits in <code>.gaggle/store/</code>, beside the working documents.' },
+    { id: '9d17', lines: 3, other: 'only on plain-folders', st: 'In a plain folder the <mark>store</mark> sits in <code>.plot/store/</code>, beside the working documents.' },
     { gap: '5 more, made apart' },
   ];
 
   const body = {
     intro: [
       'The graph must not change when the code branch is switched, yet should still clone and push with the project. A branch of its own, sharing no history with the code, gives both.',
-      'The graph itself sits in the repository\'s shared git folder, `.git/gaggle/`, which every worktree sees. Each worktree has its own `.gaggle/` folder holding only its head and its working documents. Saving writes the graph onto the branch with git\'s low-level commands, without checking the branch out. After a clone, the tool fetches the branch and unpacks it into `.git/gaggle/`.',
+      'The graph itself sits in the repository\'s shared git folder, `.git/plot/`, which every worktree sees. Each worktree has its own `.plot/` folder holding only its head and its working documents. Saving writes the graph onto the branch with git\'s low-level commands, without checking the branch out. After a clone, the tool fetches the branch and unpacks it into `.git/plot/`.',
     ],
     sections: [
       ['Alternatives dropped', [
         'Committed on the code branches. A code checkout swaps the <mark>store</mark>, so nodes made on one code branch vanish on another and the head can point at a node that is not on disk.',
-        'The branch checked out at `.gaggle/`. This was the first version. Git checks a branch out in only one worktree at a time, so a second worktree could not have the graph.',
+        'The branch checked out at `.plot/`. This was the first version. Git checks a branch out in only one worktree at a time, so a second worktree could not have the graph.',
         'Ignored by the project\'s repository, fully separate. Kept as the choice outside git or on opt-out. Not the default, because the graph is then not cloned or backed up with the project.',
       ]],
       ['What follows', [
         'Nodes never appear in code pull requests.',
-        'The graph reaches the remote through `gaggle push` and comes back through `gaggle pull`. There is no separate local save.',
+        'The graph reaches the remote through `plot push` and comes back through `plot pull`. There is no separate local save.',
         'All worktrees of a repository share one graph with no syncing step.',
       ]],
     ],

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>gaggle dashboard options</title>
+<title>plot dashboard options</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
@@ -127,11 +127,11 @@
 <!-- ================= A ================= -->
 <div class="intro">
   <h2>Option A: read the path</h2>
-  <p>One column, newest first, the way <code>gaggle log</code> runs. Pick a statement to see why it was agreed, what it replaced and which files it rests on. Best for “what did we decide about this, and why?”</p>
+  <p>One column, newest first, the way <code>plot log</code> runs. Pick a statement to see why it was agreed, what it replaced and which files it rests on. Best for “what did we decide about this, and why?”</p>
 </div>
 <section class="mock" aria-label="Mockup A">
   <div class="bar">
-    <span class="name">gaggle</span>
+    <span class="name">plot</span>
     <span class="where">on <b>main</b> at <span class="id">fd52</span></span>
     <input class="find" type="search" placeholder="Find a statement" aria-label="Find a statement">
   </div>
@@ -139,15 +139,15 @@
   <div class="split">
     <ol class="path">
       <li class="day">Today</li>
-      <li class="node is-open"><span class="id">fd52</span><span class="st">The line in a project's CLAUDE.md is assumed to be enough to make an agent open the gaggle graph, so there is no session-start hook; subject to test. <span class="tag-open">not agreed yet</span></span></li>
+      <li class="node is-open"><span class="id">fd52</span><span class="st">The line in a project's CLAUDE.md is assumed to be enough to make an agent open the plot graph, so there is no session-start hook; subject to test. <span class="tag-open">not agreed yet</span></span></li>
       <li class="node is-open"><span class="id">23c0</span><span class="st">How drift is compared for a reference that records its content is not designed. <span class="tag-open">not agreed yet</span></span></li>
-      <li class="node"><span class="id">2099</span><span class="st">The tool is called gaggle; it was a working name until 2026-12-09.</span></li>
+      <li class="node"><span class="id">2099</span><span class="st">The tool is called plot; it was a working name until 2026-12-09.</span></li>
       <li class="node is-picked"><span class="id">2e7a</span><span class="st">Agents write the nodes: an agent commits without asking and names each node it made in its reply; a project's own instructions win.</span>
         <div class="was"><span class="id">51ac</span> replaced<br><s>An agent proposes each node and waits for the person to approve it.</s></div></li>
       <li class="node"><span class="id">43d8</span><span class="st">The person green-lights every node by reading the agent's reply: no objection counts as approval.</span></li>
       <li class="day">Tuesday 8 December</li>
       <li class="node"><span class="id">7749</span><span class="st">Superseding is set when the node is made, with <code>--supersedes</code>; the tool never infers it from wording.</span></li>
-      <li class="node"><span class="id">e959</span><span class="st">No staging step: <code>gaggle commit</code> saves every changed working document.</span>
+      <li class="node"><span class="id">e959</span><span class="st">No staging step: <code>plot commit</code> saves every changed working document.</span>
         <span class="more">Replaced 1 earlier statement</span></li>
       <li class="rest">169 earlier statements</li>
     </ol>
@@ -158,14 +158,14 @@
       <p class="why">Asking before every node stalled sessions. A wrong node costs one superseding node, so the person corrects after the fact.</p>
       <h4>Rests on</h4>
       <div class="ref"><a href="#">docs/design.md</a><span>unchanged since</span></div>
-      <div class="ref"><a href="#">skills/gaggle/SKILL.md</a><span>unchanged since</span></div>
+      <div class="ref"><a href="#">skills/plot/SKILL.md</a><span>unchanged since</span></div>
       <h4>Made</h4>
       <dl class="facts">
         <dt>By</dt><dd>claude with Maximillian</dd>
         <dt>When</dt><dd>Today 13:00</dd>
         <dt>Code</dt><dd>main at <span class="id">a2ef05d</span></dd>
       </dl>
-      <div class="cmd"><code>gaggle show 2e7a</code><button type="button">Copy</button></div>
+      <div class="cmd"><code>plot show 2e7a</code><button type="button">Copy</button></div>
     </aside>
   </div>
 </section>
@@ -177,7 +177,7 @@
 </div>
 <section class="mock" aria-label="Mockup B">
   <div class="bar">
-    <span class="name">gaggle</span>
+    <span class="name">plot</span>
     <span class="where">on <b>main</b> at <span class="id">fd52</span></span>
     <div class="tabs" style="margin-left:auto">
       <button type="button" aria-pressed="true">Needs you</button>
@@ -190,12 +190,12 @@
         <h3>Not agreed yet <small>2 statements</small></h3>
         <div class="item">
           <span class="id">fd52</span>
-          <p class="st">The line in a project's CLAUDE.md is assumed to be enough to make an agent open the gaggle graph, so there is no session-start hook; subject to test.</p>
+          <p class="st">The line in a project's CLAUDE.md is assumed to be enough to make an agent open the plot graph, so there is no session-start hook; subject to test.</p>
         </div>
         <div class="item">
           <span class="id">23c0</span>
           <p class="st">How drift is compared for a reference that records its content is not designed.</p>
-          <div class="cmd"><code>gaggle commit -m "…" --supersedes 23c0</code><button type="button">Copy</button></div>
+          <div class="cmd"><code>plot commit -m "…" --supersedes 23c0</code><button type="button">Copy</button></div>
         </div>
       </div>
       <div class="band">
@@ -213,7 +213,7 @@
         </div>
         <div class="turn">
           <div><span>Was <span class="id">c40e</span></span><p><s>Changed working documents are staged before a commit.</s></p></div>
-          <div><span>Now <span class="id">e959</span></span><p>No staging step: <code>gaggle commit</code> saves every changed working document.</p></div>
+          <div><span>Now <span class="id">e959</span></span><p>No staging step: <code>plot commit</code> saves every changed working document.</p></div>
         </div>
       </div>
     </div>
@@ -225,7 +225,7 @@
         <li><a href="#">GLOSSARY.md</a><b>18</b><i style="width:15%"></i></li>
         <li><a href="#">docs/spec.md</a><b>14</b><i style="width:11.5%"></i></li>
         <li><a href="#">CLAUDE.md</a><b>12</b><i style="width:10%"></i></li>
-        <li><a href="#">skills/gaggle/SKILL.md</a><b>5</b><i style="width:4%"></i></li>
+        <li><a href="#">skills/plot/SKILL.md</a><b>5</b><i style="width:4%"></i></li>
         <li><a href="#">docs/adr/0001-plain-file-store…</a><b>5</b><i style="width:4%"></i></li>
       </ul>
     </div>
@@ -234,12 +234,12 @@
 
 <!-- ================= C ================= -->
 <div class="intro">
-  <h2>Option C: compare gaggle branches</h2>
-  <p>A map of where lines of thinking split and joined, with the statements each side added since. Best once there is more than one gaggle branch; with only <code>main</code> it is a straight line.</p>
+  <h2>Option C: compare plot branches</h2>
+  <p>A map of where lines of thinking split and joined, with the statements each side added since. Best once there is more than one plot branch; with only <code>main</code> it is a straight line.</p>
 </div>
 <section class="mock" aria-label="Mockup C">
   <div class="bar">
-    <span class="name">gaggle</span>
+    <span class="name">plot</span>
     <span class="where">comparing <b>main</b> with <b>plain-folders</b></span>
     <input class="find" type="search" placeholder="Find a statement" aria-label="Find a statement">
   </div>
@@ -275,19 +275,19 @@
       <h3>Only on main <small>5 statements</small></h3>
       <ul>
         <li><span class="id">b46b</span><span>Everything that differs between a git project and a plain folder sits behind one interface.</span></li>
-        <li><span class="id">29ce</span><span>In a git project the graph lives in the repository's shared git folder, <code>.git/gaggle/</code>.</span></li>
-        <li><span class="id">2dca</span><span>Each worktree's <code>.gaggle/</code> holds only its head and working documents.</span></li>
+        <li><span class="id">29ce</span><span>In a git project the graph lives in the repository's shared git folder, <code>.git/plot/</code>.</span></li>
+        <li><span class="id">2dca</span><span>Each worktree's <code>.plot/</code> holds only its head and working documents.</span></li>
       </ul>
       <p class="shared">2 more</p>
     </div>
     <div class="side other">
       <h3>Only on plain-folders <small>3 statements</small></h3>
       <ul>
-        <li><span class="id">9d17</span><span>In a plain folder the graph lives in <code>.gaggle/store/</code>, beside the working documents.</span></li>
+        <li><span class="id">9d17</span><span>In a plain folder the graph lives in <code>.plot/store/</code>, beside the working documents.</span></li>
         <li><span class="id">e2b0</span><span>A plain folder has one head; there are no worktrees to share with.</span></li>
-        <li><span class="id">a5f3</span><span>A plain folder is shared by copying <code>.gaggle/</code>; <code>push</code> refuses with that hint.</span></li>
+        <li><span class="id">a5f3</span><span>A plain folder is shared by copying <code>.plot/</code>; <code>push</code> refuses with that hint.</span></li>
       </ul>
-      <div class="cmd"><code>gaggle merge plain-folders</code><button type="button">Copy</button></div>
+      <div class="cmd"><code>plot merge plain-folders</code><button type="button">Copy</button></div>
     </div>
   </div>
   <p class="shared">The dashboard lists both sides and does not judge which statements conflict; that stays with whoever merges.</p>

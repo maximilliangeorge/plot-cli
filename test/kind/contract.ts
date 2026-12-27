@@ -33,10 +33,10 @@ export function projectKindContract(name: string, make: () => KindFixture) {
       store.create();
       expect(f.kind().storeDir).toBe(a.storeDir);
       expect(new Store(f.kind().storeDir).exists()).toBe(true);
-      expect(a.worktreeDir.endsWith(".gaggle")).toBe(true);
+      expect(a.worktreeDir.endsWith(".plot")).toBe(true);
     });
 
-    test("hides the worktree's .gaggle/ from the project", () => {
+    test("hides the worktree's .plot/ from the project", () => {
       const f = make();
       const k = f.kind();
       k.hideWorktreeDir();

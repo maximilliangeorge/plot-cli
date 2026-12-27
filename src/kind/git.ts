@@ -1,14 +1,17 @@
 // The git project kind. The graph lives in the repository's shared git folder
-// (.git/gaggle/), and travels on a dedicated `gaggle` branch that is written
+// (.git/plot/), and travels on a dedicated `plot` branch that is written
 // with git's low-level commands and never checked out.
 import { createHash } from "node:crypto";
-import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync } from "node:fs";
 import { dirname, isAbsolute, join, resolve } from "node:path";
 import { Refusal } from "../errors";
 import { listFiles, sha256 } from "../store";
 import type { CodeState, DriftInfo, GraphFiles, Pin, ProjectKind } from "./types";
 
-const GRAPH_REF = "refs/heads/gaggle";
+const GRAPH_REF = "refs/heads/plot";
+// What the tool and its branch were called before the rename.
+const OLD_NAME = "gaggle";
+const OLD_GRAPH_REF = `refs/heads/${OLD_NAME}`;
 
 type GitResult = { code: number; out: string; err: string; raw: Buffer };
 
@@ -60,8 +63,30 @@ export class GitKind implements ProjectKind {
   constructor(readonly root: string) {
     const common = gitOk(root, ["rev-parse", "--git-common-dir"]).trim();
     this.commonDir = isAbsolute(common) ? common : resolve(root, common);
-    this.storeDir = join(this.commonDir, "gaggle");
-    this.worktreeDir = join(root, ".gaggle");
+    this.storeDir = join(this.commonDir, "plot");
+    this.worktreeDir = join(root, ".plot");
+    this.adoptOldName();
+  }
+
+  // The tool was called gaggle until 2026-12-26. A project from before keeps
+  // its context history under that name: move it over the first time plot
+  // runs there, the shared store once and each worktree's folder by itself.
+  private adoptOldName(): void {
+    const oldStore = join(this.commonDir, OLD_NAME);
+    if (existsSync(oldStore) && !existsSync(this.storeDir)) {
+      renameSync(oldStore, this.storeDir);
+      // The last push, so that what is already pushed still counts as pushed.
+      const pushed = git(this.root, ["rev-parse", "--verify", "-q", OLD_GRAPH_REF]);
+      if (pushed.code === 0 && !this.refExists(GRAPH_REF)) {
+        gitOk(this.root, ["update-ref", GRAPH_REF, pushed.out.trim()]);
+        git(this.root, ["update-ref", "-d", OLD_GRAPH_REF]);
+      }
+    }
+    const oldDir = join(this.root, `.${OLD_NAME}`);
+    if (existsSync(oldDir) && !existsSync(this.worktreeDir) && existsSync(this.storeDir)) {
+      renameSync(oldDir, this.worktreeDir);
+      this.hideWorktreeDir();
+    }
   }
 
   // The git worktree containing cwd, or null outside git.
@@ -75,10 +100,10 @@ export class GitKind implements ProjectKind {
     // info/exclude lives in the shared git folder, so it covers every worktree.
     const exclude = join(this.commonDir, "info", "exclude");
     const current = existsSync(exclude) ? readFileSync(exclude, "utf8") : "";
-    if (current.split("\n").some((l) => l.trim() === ".gaggle/" || l.trim() === "/.gaggle/")) return;
+    if (current.split("\n").some((l) => l.trim() === ".plot/" || l.trim() === "/.plot/")) return;
     mkdirSync(dirname(exclude), { recursive: true });
     const sep = current === "" || current.endsWith("\n") ? "" : "\n";
-    appendFileSync(exclude, `${sep}.gaggle/\n`);
+    appendFileSync(exclude, `${sep}.plot/\n`);
   }
 
   private headCommit(): string | null {
@@ -198,20 +223,26 @@ export class GitKind implements ProjectKind {
   }
 
   private trackingRef(remote: string) {
-    return `refs/remotes/${remote}/gaggle`;
+    return `refs/remotes/${remote}/plot`;
   }
 
   private refExists(ref: string): boolean {
     return git(this.root, ["rev-parse", "--verify", "-q", ref]).code === 0;
   }
 
-  // Fetches the remote's gaggle branch into a remote-tracking ref.
+  // Fetches the remote's plot branch into a remote-tracking ref.
   // Returns false when the remote has no graph.
   private fetch(remote: string): boolean {
     const ls = git(this.root, ["ls-remote", remote, GRAPH_REF]);
     if (ls.code !== 0) throw new Refusal(`could not reach remote ${remote}: ${ls.err.trim()}`, "git remote -v (check the remote and your access)");
-    if (ls.out.trim() === "") return false;
-    const r = git(this.root, ["fetch", "-q", "--no-tags", remote, `+${GRAPH_REF}:${this.trackingRef(remote)}`]);
+    let theirs = GRAPH_REF;
+    if (ls.out.trim() === "") {
+      // A remote last pushed to before the rename still has the old branch.
+      // The next push writes the new one, and the old one is left as it is.
+      if (git(this.root, ["ls-remote", remote, OLD_GRAPH_REF]).out.trim() === "") return false;
+      theirs = OLD_GRAPH_REF;
+    }
+    const r = git(this.root, ["fetch", "-q", "--no-tags", remote, `+${theirs}:${this.trackingRef(remote)}`]);
     if (r.code !== 0) throw new Refusal(`could not fetch the context history from ${remote}: ${r.err.trim()}`, `git fetch ${remote} (to see the full error)`);
     return true;
   }
@@ -241,7 +272,7 @@ export class GitKind implements ProjectKind {
       if (missing.length > 0) {
         throw new Refusal(
           `${remote} has ${missing.length} node${missing.length === 1 ? "" : "s"} this context history does not`,
-          `gaggle pull ${remote}`,
+          `plot pull ${remote}`,
         );
       }
     }
@@ -261,17 +292,17 @@ export class GitKind implements ProjectKind {
     gitOk(this.root, ["update-ref", GRAPH_REF, commit]);
     const r = git(this.root, ["push", "-q", remote, `${GRAPH_REF}:${GRAPH_REF}`]);
     if (r.code !== 0) {
-      throw new Refusal(`${remote} rejected the push: ${r.err.trim()}`, `gaggle pull ${remote}`);
+      throw new Refusal(`${remote} rejected the push: ${r.err.trim()}`, `plot pull ${remote}`);
     }
     gitOk(this.root, ["update-ref", tracking, commit]);
     return stay;
   }
 
   pushedNodeIds(): Set<string> | null {
-    // Nodes on the local gaggle branch (the last push) or on any remote's
-    // gaggle branch as last fetched.
+    // Nodes on the local plot branch (the last push) or on any remote's
+    // plot branch as last fetched.
     const refs = [GRAPH_REF];
-    const r = git(this.root, ["for-each-ref", "--format=%(refname)", "refs/remotes/*/gaggle"]);
+    const r = git(this.root, ["for-each-ref", "--format=%(refname)", "refs/remotes/*/plot"]);
     refs.push(...r.out.split("\n").filter(Boolean));
     const present = refs.filter((ref) => this.refExists(ref));
     if (present.length === 0) return null;

@@ -1,10 +1,10 @@
 import { expect, test } from "bun:test";
 import { mkdirSync, readdirSync, readFileSync, realpathSync } from "node:fs";
 import { join } from "node:path";
-import { gaggleProject } from "../helpers";
+import { plotProject } from "../helpers";
 
 test("commit makes a node on the head, moves the branch on and prints the ID", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   const a = p.commit("First");
   const out = p.ok(["commit", "-m", "Second"]);
   expect(out.node.parents).toEqual([a]);
@@ -15,7 +15,7 @@ test("commit makes a node on the head, moves the branch on and prints the ID", (
 });
 
 test("a statement alone is a node; documents need no staging", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   const a = p.ok(["commit", "-m", "Decision only"]);
   expect(a.documents).toEqual([]);
   p.doc("plan.md", "v1\n");
@@ -30,7 +30,7 @@ test("a statement alone is a node; documents need no staging", () => {
 });
 
 test("a commit needs a one-line statement", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   expect(p.run(["commit"]).json.ok).toBe(false);
   const r = p.run(["commit", "-m", "two\nlines"]);
   expect(r.code).toBe(1);
@@ -38,7 +38,7 @@ test("a commit needs a one-line statement", () => {
 });
 
 test("body, labels and author are kept on the node", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   const id = p.commit("With body", "--body", "Because of this.\n\nAnd that.", "--label", "idea", "--author", "claude with Max");
   const n = p.ok(["show", id]).nodes[0];
   expect(n.body).toBe("Because of this.\n\nAnd that.");
@@ -47,16 +47,16 @@ test("body, labels and author are kept on the node", () => {
   expect(n.date).toBe("2026-12-05T10:00:00Z");
 });
 
-test("author falls back from --author to GAGGLE_AUTHOR to git's user.name", () => {
-  const p = gaggleProject();
+test("author falls back from --author to PLOT_AUTHOR to git's user.name", () => {
+  const p = plotProject();
   expect(p.ok(["show", p.commit("env")]).nodes[0].author).toBe("test agent");
   p.git("config", "user.name", "Git Person");
-  const id = p.ok(["commit", "-m", "git"], { env: { GAGGLE_AUTHOR: "" } }).node.id;
+  const id = p.ok(["commit", "-m", "git"], { env: { PLOT_AUTHOR: "" } }).node.id;
   expect(p.ok(["show", id]).nodes[0].author).toBe("Git Person");
 });
 
 test("references to files are pinned to the code commit; a dirty file is marked and a copy of what was read is kept", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   p.write("src/a.ts", "one\n");
   const commit = p.codeCommit();
   const clean = p.ok(["commit", "-m", "Rests on a.ts", "--ref", "src/a.ts", "--ref", "https://example.com/x"]);
@@ -77,7 +77,7 @@ test("references to files are pinned to the code commit; a dirty file is marked 
 });
 
 test("a reference is given relative to the current folder", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   p.write("src/a.ts", "x\n");
   p.codeCommit();
   const out = p.ok(["commit", "-m", "from inside src", "--ref", "a.ts"], { cwd: join(p.dir, "src") });
@@ -86,14 +86,14 @@ test("a reference is given relative to the current folder", () => {
 });
 
 test("each node records the code branch and commit", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   const commit = p.git("rev-parse", "HEAD").trim();
   const id = p.commit("Here");
   expect(p.ok(["show", id]).nodes[0].code).toEqual({ branch: "main", commit });
 });
 
 test("superseding is explicit and drops the replaced node from the context", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   const a = p.commit("Use approach A");
   p.commit("Something else");
   // The wording alone never supersedes anything.
@@ -105,7 +105,7 @@ test("superseding is explicit and drops the replaced node from the context", () 
 });
 
 test("chores stay out of the context but their document edits apply", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   p.doc("plan.md", "teh plan\n");
   p.commit("Write the plan");
   p.doc("plan.md", "the plan\n");
@@ -119,21 +119,21 @@ test("chores stay out of the context but their document edits apply", () => {
 });
 
 test("commit is refused when the head is not the tip of a branch", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   const a = p.commit("one");
   p.commit("two");
   p.ok(["checkout", a]);
   const r = p.run(["commit", "-m", "three"]);
   expect(r.code).toBe(1);
-  expect(r.json.error.hint).toBe("gaggle branch <name>");
+  expect(r.json.error.hint).toBe("plot branch <name>");
   p.ok(["branch", "other"]);
   expect(p.ok(["commit", "-m", "three"]).branch).toBe("other");
 });
 
 test("nodes never change and IDs are content hashes printed as short unique prefixes", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   const id = p.commit("Stable");
-  const dir = join(p.dir, ".git/gaggle/nodes");
+  const dir = join(p.dir, ".git/plot/nodes");
   const [file] = readdirSync(dir);
   expect(file!.startsWith(id)).toBe(true);
   expect(id.length).toBeGreaterThanOrEqual(4);
@@ -149,7 +149,7 @@ test("nodes never change and IDs are content hashes printed as short unique pref
 });
 
 test("a reference to a file git does not track says so, and names no commit as holding it", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   p.write("proto/a.html", "one\n");
   let out = p.ok(["commit", "-m", "The prototype exists", "--ref", "proto/a.html"]);
   expect(out.node.refs[0]).toMatchObject({ target: "proto/a.html", dirty: true });
@@ -164,7 +164,7 @@ test("a reference to a file git does not track says so, and names no commit as h
 });
 
 test("a long statement draws a notice and is still recorded", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   expect(p.ok(["commit", "-m", "x".repeat(160)]).warnings).toEqual([]);
   const long = p.ok(["commit", "-m", "x".repeat(161)]);
   expect(long.warnings[0]).toContain("161 characters");
@@ -173,7 +173,7 @@ test("a long statement draws a notice and is still recorded", () => {
 });
 
 test("a commit lists the open statements, newest first, unless it supersedes one or is a chore", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   expect(p.ok(["commit", "-m", "Nothing open yet"]).open).toBe(null);
   const ids: string[] = [];
   for (let i = 0; i < 6; i++) ids.push(p.commit(`Proposal ${i}`, "--label", "open"));
@@ -189,7 +189,7 @@ test("a commit lists the open statements, newest first, unless it supersedes one
 
   const text = p.ok(["commit", "-m", "Another result"], { text: true });
   expect(text).toContain("Open: 7 statements not agreed yet, newest first:");
-  expect(text).toContain("  and 2 more (gaggle context --label open --brief)");
+  expect(text).toContain("  and 2 more (plot context --label open --brief)");
   expect(text).toContain("--supersedes <node>");
   // A chore says nothing, and neither does a node that settles an open statement.
   expect(p.ok(["commit", "--chore", "-m", "tidy"]).open).toBe(null);
@@ -197,7 +197,7 @@ test("a commit lists the open statements, newest first, unless it supersedes one
 });
 
 test("a commit lists the live statements resting on the same file, and infers nothing", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   p.write("config.json", "{}\n");
   p.write("other.txt", "x\n");
   p.codeCommit();
@@ -225,7 +225,7 @@ test("a commit lists the live statements resting on the same file, and infers no
   const many = p.ok(["commit", "-m", "One more", "--ref", "config.json"]);
   expect([many.alsoResting[0].statements, many.alsoResting[0].nodes]).toEqual([6, []]);
   const manyText = p.ok(["commit", "-m", "And another", "--ref", "config.json"], { text: true });
-  expect(manyText).toContain("Also resting on config.json: 7 statements (gaggle refs config.json)");
+  expect(manyText).toContain("Also resting on config.json: 7 statements (plot refs config.json)");
   expect(manyText).not.toContain("--supersedes");
   // A chore, and a node with no reference in common, list nothing.
   expect(p.ok(["commit", "--chore", "-m", "tidy", "--ref", "config.json"]).alsoResting).toEqual([]);
@@ -233,8 +233,8 @@ test("a commit lists the live statements resting on the same file, and infers no
 });
 
 test("status and commit name the project whose graph they use, from a subfolder too", () => {
-  const p = gaggleProject();
-  const other = gaggleProject();
+  const p = plotProject();
+  const other = plotProject();
   const root = realpathSync(p.dir);
   mkdirSync(join(p.dir, "sub"));
   const sub = { cwd: join(p.dir, "sub") };
@@ -248,7 +248,7 @@ test("status and commit name the project whose graph they use, from a subfolder 
 });
 
 test("an open statement does not replace an agreed one, unless the person reopened it", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   const rule = p.commit("The overview has two columns");
   const question = p.commit("Whether the overview has a footer is not settled", "--label", "open");
   const open = ["commit", "-m", "The overview's two columns do not fit a small window", "--label", "open"];
@@ -277,7 +277,7 @@ test("an open statement does not replace an agreed one, unless the person reopen
 });
 
 test("--reopen needs words, a decision to reopen and a person", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   const rule = p.commit("The overview has two columns");
   const question = p.commit("Whether the overview has a footer is not settled", "--label", "open");
   const open = ["commit", "-m", "How many columns the overview has is not settled", "--label", "open"];
@@ -291,13 +291,13 @@ test("--reopen needs words, a decision to reopen and a person", () => {
   expect(reason([...open, "--supersedes", question, "--reopen", "leave it open"])).toContain("goes with");
   expect(reason(["commit", "-m", "One column", "--supersedes", rule, "--reopen", "one"])).toContain("goes with");
   const reopen = [...open, "--supersedes", rule, "--reopen", "leave it open"];
-  expect(reason(reopen, { GAGGLE_AUTHOR: "claude (unattended)" })).toContain("only a person");
+  expect(reason(reopen, { PLOT_AUTHOR: "claude (unattended)" })).toContain("only a person");
   expect(reason([...reopen, "--author", "claude (unattended)"])).toContain("only a person");
   expect(p.ok(reopen).node.supersedes).toEqual([rule]);
 });
 
 test("a merge node that is open replaces an agreed statement of either side only when reopened", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   p.commit("Start");
   p.ok(["branch", "side"]);
   const theirs = p.commit("The overview has one column");
@@ -312,7 +312,7 @@ test("a merge node that is open replaces an agreed statement of either side only
 });
 
 test("an empty name, or the folder of a branch, is refused with a next step and makes no node", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   const id = p.commit("Two columns");
   p.ok(["branch", "feat/a"]);
   const empty = p.run(["commit", "-m", "Three columns", "--supersedes", ""]);
@@ -328,7 +328,7 @@ test("an empty name, or the folder of a branch, is refused with a next step and 
 });
 
 test("a commit lists the statements that read alike, without the ones it supersedes, and infers nothing", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   const old = p.commit("Variable names end with '_m'");
   p.commit("Function names start with 'x_'");
   p.commit("The office is closed on the first Monday of the month");

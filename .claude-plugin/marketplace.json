@@ -1,14 +1,14 @@
 {
-  "name": "gaggle",
+  "name": "plot",
   "owner": {
     "name": "Maximillian George"
   },
-  "description": "gaggle: a context history kept as a git-style graph of reasoning, with its agent skills and hooks.",
+  "description": "Plot: a context history kept as a git-style graph of reasoning, with its agent skills and hooks.",
   "plugins": [
     {
-      "name": "gaggle",
+      "name": "plot",
       "source": "./",
-      "description": "Skills and hooks for gaggle, a context history kept as a git-style graph of reasoning."
+      "description": "Skills and hooks for Plot, a context history kept as a git-style graph of reasoning."
     }
   ]
 }

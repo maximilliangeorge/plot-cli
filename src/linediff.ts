@@ -1,5 +1,5 @@
 // A line diff of two texts, for working documents (git is not asked, since
-// the documents are gaggle's own).
+// the documents are plot's own).
 export type DiffLine = { op: " " | "+" | "-"; text: string };
 
 const lines = (s: string) => {

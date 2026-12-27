@@ -234,7 +234,7 @@ export async function init(cwd: string, env: Record<string, string | undefined>,
           summary,
           branch: wt.branch() ?? null,
           store: store.dir,
-          hint: ask ? undefined : `started from ${remote}'s context history; run gaggle init --empty in a fresh clone to start a new one instead`,
+          hint: ask ? undefined : `started from ${remote}'s context history; run plot init --empty in a fresh clone to start a new one instead`,
         };
       }
     }
@@ -289,7 +289,7 @@ export function pull(app: App, remoteArg: string | undefined) {
   const remote = remoteArg ?? app.kind.defaultRemote();
   if (!remote) refuse("this project has no remote", "git remote add origin <url>");
   const files = app.kind.fetchGraph(remote);
-  if (!files) refuse(`${remote} has no context history`, `gaggle push ${remote}`);
+  if (!files) refuse(`${remote} has no context history`, `plot push ${remote}`);
   const summary = importGraph(app, remote, files);
   // A worktree on a branch that was fast-forwarded follows it if it has no edits.
   const branch = app.wt.branch();
@@ -400,8 +400,8 @@ type NewNode = {
 };
 
 function checkStatement(s: string | undefined): string {
-  if (s === undefined || s.trim() === "") refuse("a node needs a statement", `gaggle commit -m "<statement>"`);
-  if (s.includes("\n")) refuse("the statement must be one line; put the rest in --body", `gaggle commit -m "<statement>" --body "<more>"`);
+  if (s === undefined || s.trim() === "") refuse("a node needs a statement", `plot commit -m "<statement>"`);
+  if (s.includes("\n")) refuse("the statement must be one line; put the rest in --body", `plot commit -m "<statement>" --body "<more>"`);
   return s.trim();
 }
 
@@ -423,7 +423,7 @@ function makeNode(app: App, n: NewNode, documents: DocList | "head", parents2: s
     else {
       refuse(
         head ? `the head (${graph.short(head)}) is not the tip of a branch` : "the head is not on a branch",
-        "gaggle branch <name>",
+        "plot branch <name>",
       );
     }
   }
@@ -456,7 +456,7 @@ function makeNode(app: App, n: NewNode, documents: DocList | "head", parents2: s
     const tip = store.getBranch(branch!);
     warnings.push(
       `${branch} moved to ${tip ? graph.short(tip) : "another node"} while you worked; your node ${graph.short(node.id)} is saved but sits off the branch. ` +
-        `Run gaggle branch <name> to keep going from it, then gaggle merge ${branch} to bring the two together.`,
+        `Run plot branch <name> to keep going from it, then plot merge ${branch} to bring the two together.`,
     );
   }
   return { node, branch: moved ? branch! : null, onBranch: moved, changes, warnings };
@@ -472,7 +472,7 @@ function resolveRefs(app: App, inputs: string[], warnings: string[]): Ref[] {
       // A working document: git does not hold it, so the reference keeps the
       // version this node saves, and drift is checked against that.
       const read = app.readFile(path);
-      if (!read) refuse(`${path} is a folder of working documents, or a document too large to pin`, "reference one document, as in --ref .gaggle/files/design.md");
+      if (!read) refuse(`${path} is a folder of working documents, or a document too large to pin`, "reference one document, as in --ref .plot/files/design.md");
       return { target: path, pin: pin.pin, content: app.store.putObject(read) };
     }
     if (!app.fileExists(path)) {
@@ -533,10 +533,10 @@ function corpusLines(app: App, o: CommitOpts, supersedes: string[], parents: str
   const digest = o.digest ? TOP : o["digest-of"] !== undefined ? corpusName(o["digest-of"]) : undefined;
   if (digest !== undefined && o.chore) refuse("a digest is a statement, not a chore", "leave out --chore");
   if (o.take?.length && (digest === undefined || digest === TOP)) {
-    refuse("only the digest of a corpus takes nodes", `gaggle commit --digest-of <corpus> --take <node> -m "<statement>"`);
+    refuse("only the digest of a corpus takes nodes", `plot commit --digest-of <corpus> --take <node> -m "<statement>"`);
   }
   if (o.confirm !== undefined && (digest !== undefined || corpora.length)) {
-    refuse("--confirm makes a chore of its own", `gaggle commit --confirm ${o.confirm} -m "<statement>"`);
+    refuse("--confirm makes a chore of its own", `plot commit --confirm ${o.confirm} -m "<statement>"`);
   }
   if (digest === undefined && !corpora.length && o.confirm === undefined) return {};
 
@@ -547,12 +547,12 @@ function corpusLines(app: App, o: CommitOpts, supersedes: string[], parents: str
   const before = g.corpora(ours);
 
   const takes = [...new Set((o.take ?? []).map((t) => g.resolve(t).id))];
-  for (const t of takes) if (!seen.has(t)) refuse(`${g.short(t)} is not on this path, so a digest here cannot take it`, "gaggle log");
+  for (const t of takes) if (!seen.has(t)) refuse(`${g.short(t)} is not on this path, so a digest here cannot take it`, "plot log");
   let confirms: string | undefined;
   if (o.confirm !== undefined) {
     confirms = g.resolve(o.confirm).id;
     if (!before.digests.some((d) => d.node.id === confirms)) {
-      refuse(`${g.short(confirms)} is not a current digest on this path`, "gaggle corpus");
+      refuse(`${g.short(confirms)} is not a current digest on this path`, "plot corpus");
     }
   }
 
@@ -736,7 +736,7 @@ export function commit(app: App, o: CommitOpts) {
         const d = gone[0]!;
         refuse(
           `${g.short(d.node.id)} is the digest of ${d.of}: superseding it with a plain statement would bring back ${back.length === 1 ? "1 node" : `${back.length} nodes`} under it`,
-          `gaggle corpus ${d.of}, then supersede the node that changed; if none of them changed, add --unfold`,
+          `plot corpus ${d.of}, then supersede the node that changed; if none of them changed, add --unfold`,
         );
       }
     }
@@ -744,7 +744,7 @@ export function commit(app: App, o: CommitOpts) {
     refuse("--unfold goes with a plain statement that supersedes a digest", "leave out --unfold");
   }
   if (merge) {
-    if (app.wt.head() !== merge.ours) refuse("the head moved during the merge", "gaggle merge --abort");
+    if (app.wt.head() !== merge.ours) refuse("the head moved during the merge", "plot merge --abort");
     const kept = new Set((o.keep ?? []).map((k) => app.graph.resolve(k).id));
     const open = merge.toSettle.filter((id) => !kept.has(id) && !supersedes.includes(id));
     if (open.length > 0 && !o["keep-rest"]) {
@@ -756,7 +756,7 @@ export function commit(app: App, o: CommitOpts) {
     }
     extraParents.push(merge.theirs);
   } else if (o.keep?.length || o["keep-rest"]) {
-    refuse("--keep and --keep-rest only apply while merging", "gaggle merge <branch>");
+    refuse("--keep and --keep-rest only apply while merging", "plot merge <branch>");
   }
   const lines = corpusLines(app, o, supersedes, [...(app.wt.head() ? [app.wt.head()!] : []), ...extraParents], warnings);
   if (merge && !lines.digest && !lines.corpora?.length) {
@@ -889,10 +889,10 @@ export function branchList(app: App) {
 
 export function branchCreate(app: App, name: string, at: string | undefined) {
   checkBranchName(name);
-  if (app.store.hasBranch(name)) refuse(`branch ${name} already exists`, `gaggle checkout ${name}`);
+  if (app.store.hasBranch(name)) refuse(`branch ${name} already exists`, `plot checkout ${name}`);
   const head = app.wt.head();
   const id = at ? app.graph.resolve(at).id : head;
-  if (!app.store.casBranch(name, undefined, id ?? "")) refuse(`branch ${name} already exists`, `gaggle checkout ${name}`);
+  if (!app.store.casBranch(name, undefined, id ?? "")) refuse(`branch ${name} already exists`, `plot checkout ${name}`);
   // A branch made at the head takes the head along, so the next commit lands on it.
   const switched = id === head && !app.wt.mergeState();
   if (switched) app.wt.setHead(head, name);
@@ -900,8 +900,8 @@ export function branchCreate(app: App, name: string, at: string | undefined) {
 }
 
 export function branchDelete(app: App, name: string) {
-  if (app.store.getBranch(name) === undefined) refuse(`no branch named ${name}`, "gaggle branch");
-  if (app.wt.branch() === name) refuse(`cannot delete ${name}: this worktree is on it`, "gaggle checkout <other branch>");
+  if (app.store.getBranch(name) === undefined) refuse(`no branch named ${name}`, "plot branch");
+  if (app.wt.branch() === name) refuse(`cannot delete ${name}: this worktree is on it`, "plot checkout <other branch>");
   const tip = app.store.getBranch(name) || undefined;
   app.store.deleteBranch(name);
   return { type: "branch-delete" as const, name, tip: tip ? app.graph.short(tip) : null };
@@ -910,9 +910,9 @@ export function branchDelete(app: App, name: string) {
 export function branchRename(app: App, from: string, to: string) {
   checkBranchName(to);
   const tip = app.store.getBranch(from);
-  if (tip === undefined) refuse(`no branch named ${from}`, "gaggle branch");
+  if (tip === undefined) refuse(`no branch named ${from}`, "plot branch");
   if (app.store.hasBranch(to) || !app.store.casBranch(to, undefined, tip)) {
-    refuse(`branch ${to} already exists`, "pick another name, or gaggle branch -d " + to);
+    refuse(`branch ${to} already exists`, "pick another name, or plot branch -d " + to);
   }
   app.store.deleteBranch(from);
   if (app.wt.branch() === from) app.wt.setHead(app.wt.head(), to);
@@ -949,17 +949,17 @@ export function merge(app: App, target: string | undefined, o: { abort?: boolean
   const { graph, wt } = app;
   if (o.abort) {
     const state = wt.mergeState();
-    if (!state) refuse("no merge in progress", "gaggle status");
+    if (!state) refuse("no merge in progress", "plot status");
     wt.endMerge();
     wt.swap(app.headDocs());
     return { type: "merge-abort" as const, theirs: state.theirsName };
   }
-  if (!target) refuse("name the branch to merge", "gaggle merge <branch>");
+  if (!target) refuse("name the branch to merge", "plot merge <branch>");
   app.requireNoMerge("start another merge");
   app.requireClean("merge");
   const head = wt.head();
-  if (!head) refuse("there is nothing to merge into yet", `gaggle commit -m "<statement>"`);
-  if (!wt.branch()) refuse("the head is not on a branch, so a merge could not move one", "gaggle branch <name>");
+  if (!head) refuse("there is nothing to merge into yet", `plot commit -m "<statement>"`);
+  if (!wt.branch()) refuse("the head is not on a branch, so a merge could not move one", "plot branch <name>");
   const other = graph.resolve(target);
   const theirsName = other.branch ?? graph.short(other.id);
   if (graph.ancestors(head).has(other.id)) {
@@ -972,7 +972,7 @@ export function merge(app: App, target: string | undefined, o: { abort?: boolean
     const before = app.headDocs();
     const after = graph.docList(graph.node(other.id));
     if (!app.store.casBranch(branch, head, other.id)) {
-      refuse(`${branch} has moved on since this worktree's head`, `gaggle checkout ${branch}`);
+      refuse(`${branch} has moved on since this worktree's head`, `plot checkout ${branch}`);
     }
     wt.setHead(other.id, branch);
     wt.swap(after);
@@ -1047,7 +1047,7 @@ export function context(
 ) {
   const { nodes, label } = app.scope(target, o.all);
   const known = app.graph.corpora(nodes);
-  for (const u of o.unfold ?? []) if (!known.names.includes(known.renamed.get(u) ?? u)) refuse(`no corpus named ${u} on ${label}`, "gaggle corpus");
+  for (const u of o.unfold ?? []) if (!known.names.includes(known.renamed.get(u) ?? u)) refuse(`no corpus named ${u} on ${label}`, "plot corpus");
   const corp = app.graph.corpora(nodes, o.unfold);
   // A corpus shows as its digest's one line; the body is one `show` away.
   const ctx = byLabel(app.graph.context(nodes), o).filter((n) => !corp.hidden.has(n.id));
@@ -1055,7 +1055,7 @@ export function context(
   if (o.expand) {
     const id = app.graph.resolve(o.expand).id;
     const i = nodes.findIndex((n) => n.id === id);
-    if (i === -1) refuse(`${o.expand} is not on the path of ${label}`, "gaggle log");
+    if (i === -1) refuse(`${o.expand} is not on the path of ${label}`, "plot log");
     const kept = new Set(nodes.slice(i).map((n) => n.id));
     expandFrom = ctx.findIndex((n) => kept.has(n.id));
     if (expandFrom === -1) expandFrom = ctx.length;
@@ -1100,7 +1100,7 @@ export function log(app: App, target: string | undefined, o: LogOpts) {
 export function show(app: App, targets: string[]) {
   if (targets.length === 0) {
     const h = app.wt.head();
-    if (!h) refuse("there are no nodes yet", `gaggle commit -m "<statement>"`);
+    if (!h) refuse("there are no nodes yet", `plot commit -m "<statement>"`);
     targets = [h];
   }
   const sup = app.graph.supersededBy(app.graph.all());
@@ -1138,7 +1138,7 @@ export function corpus(app: App, name: string | undefined) {
   }
   const asked = name;
   name = corp.renamed.get(name) ?? name;
-  if (!corp.names.includes(name)) refuse(`no corpus named ${name} on ${label}`, "gaggle corpus");
+  if (!corp.names.includes(name)) refuse(`no corpus named ${name} on ${label}`, "plot corpus");
   return {
     type: "corpus" as const,
     name,
@@ -1149,12 +1149,12 @@ export function corpus(app: App, name: string | undefined) {
 }
 
 export function grep(app: App, text: string | undefined, target: string | undefined, o: ScopeOpts) {
-  if (!text) refuse("give the text to search for", "gaggle grep <text>");
+  if (!text) refuse("give the text to search for", "plot grep <text>");
   const { nodes, label } = app.scope(target, o.all);
   const sup = app.graph.supersededBy(nodes);
   // `a\|b` is either one, as in grep; anything else is plain text.
   const needles = text.toLowerCase().split("\\|").filter(Boolean);
-  if (!needles.length) refuse("give the text to search for", "gaggle grep <text>");
+  if (!needles.length) refuse("give the text to search for", "plot grep <text>");
   const matches = (s: string) => needles.some((x) => s.toLowerCase().includes(x));
   const hits = nodes.filter((n) => matches(n.statement) || matches(n.body));
   return {
@@ -1171,7 +1171,7 @@ export function grep(app: App, text: string | undefined, target: string | undefi
 // How a working document changed between the version saved at one node and
 // the version saved at another (the head by default).
 export function docDiff(app: App, doc: string, a: string | undefined, b: string | undefined) {
-  if (!a) refuse("name the node to compare from", "gaggle diff --doc <document> <node> [node]");
+  if (!a) refuse("name the node to compare from", "plot diff --doc <document> <node> [node]");
   const at = (name: string) => {
     const r = app.graph.resolve(name);
     return { name: r.branch ?? app.graph.short(r.id), docs: app.graph.docList(app.graph.node(r.id)) };
@@ -1181,14 +1181,14 @@ export function docDiff(app: App, doc: string, a: string | undefined, b: string 
   const text = (docs: DocList) => (docs.has(doc) ? app.store.getObject(docs.get(doc)!).toString("utf8") : null);
   const was = text(from.docs);
   const now = text(to.docs);
-  if (was === null && now === null) refuse(`no working document ${doc} at ${from.name} or ${to.name}`, "name it by its path inside .gaggle/files/, as in design.md");
+  if (was === null && now === null) refuse(`no working document ${doc} at ${from.name} or ${to.name}`, "name it by its path inside .plot/files/, as in design.md");
   return { type: "docdiff" as const, doc, a: from.name, b: to.name, gone: now === null, lines: hunks(lineDiff(was ?? "", now ?? "")) };
 }
 
 export function diff(app: App, a: string | undefined, b: string | undefined) {
-  if (!a) refuse("name two branches or nodes", "gaggle diff <a> <b>");
+  if (!a) refuse("name two branches or nodes", "plot diff <a> <b>");
   const ra = app.graph.resolve(a);
-  const rb = b ? app.graph.resolve(b) : { id: app.wt.head() ?? refuse("there are no nodes yet", `gaggle commit -m "<statement>"`), branch: app.wt.branch() };
+  const rb = b ? app.graph.resolve(b) : { id: app.wt.head() ?? refuse("there are no nodes yet", `plot commit -m "<statement>"`), branch: app.wt.branch() };
   const nameA = ra.branch ?? app.graph.short(ra.id);
   const nameB = rb.branch ?? app.graph.short(rb.id);
   return {
@@ -1199,7 +1199,7 @@ export function diff(app: App, a: string | undefined, b: string | undefined) {
 }
 
 export function refs(app: App, file: string | undefined, target: string | undefined, o: ScopeOpts) {
-  if (!file) refuse("name a file or URL", "gaggle refs <file>");
+  if (!file) refuse("name a file or URL", "plot refs <file>");
   const wanted = isUrl(file) ? file : app.projectPath(file);
   const { nodes, label } = app.scope(target, o.all);
   const sup = app.graph.supersededBy(nodes);
@@ -1251,7 +1251,7 @@ function driftEntries(app: App, nodes: Node[], docs?: DocList): DriftEntry[] {
       if (!d) continue;
       const doc = app.docPath(r.target);
       const docKey = `${r.target} ${r.content}`;
-      if (doc !== undefined && !docDiffs.has(docKey)) docDiffs.set(docKey, `gaggle diff --doc ${doc} ${app.graph.short(n.id)}`);
+      if (doc !== undefined && !docDiffs.has(docKey)) docDiffs.set(docKey, `plot diff --doc ${doc} ${app.graph.short(n.id)}`);
       out.push({
         node: app.graph.short(n.id),
         statement: n.statement,

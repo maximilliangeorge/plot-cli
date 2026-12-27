@@ -1,5 +1,5 @@
 // The project-kind seam: every difference between a git project and a plain
-// folder sits behind this interface. The rest of gaggle never asks which kind
+// folder sits behind this interface. The rest of plot never asks which kind
 // of project it is in.
 
 export type CodeState = { branch: string | null; commit: string };
@@ -25,7 +25,7 @@ export interface ProjectKind {
   // This worktree's own folder: head and working documents.
   readonly worktreeDir: string;
 
-  // Keeps the worktree's .gaggle/ out of the project's own tracking.
+  // Keeps the worktree's .plot/ out of the project's own tracking.
   hideWorktreeDir(): void;
 
   // The current code branch and commit, if the project has one.

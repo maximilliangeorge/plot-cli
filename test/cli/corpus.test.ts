@@ -1,11 +1,11 @@
 import { expect, test } from "bun:test";
-import { gaggleProject, sh, type Project } from "../helpers";
+import { plotProject, sh, type Project } from "../helpers";
 
 const statements = (out: any) => out.nodes.map((n: any) => n.statement);
 
 // Four naked nodes, then a digest of sync that takes the two about syncing.
 function withSync(): { p: Project; ids: Record<string, string> } {
-  const p = gaggleProject();
+  const p = plotProject();
   const ids: Record<string, string> = {};
   ids.root = p.commit("Root idea");
   ids.s1 = p.commit("Push writes one git branch", "--body", "Why one branch.");
@@ -16,7 +16,7 @@ function withSync(): { p: Project; ids: Record<string, string> } {
 }
 
 test("a path whose nodes name no corpus prints its context as before", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   p.commit("Root idea", "--body", "Why.");
   p.commit("Second idea");
   const ctx = p.ok(["context"]);
@@ -86,7 +86,7 @@ test("--unfold opens one corpus and leaves the others folded", () => {
 });
 
 test("a node in two corpora stays shown until both are digested", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   p.commit("Root idea");
   const both = p.commit("The graph is pushed as plain files", "--corpus", "sync", "--corpus", "storage");
   p.commit("Syncing in one line", "--digest-of", "sync");
@@ -189,7 +189,7 @@ test("a change at the bottom is reported at every level, and --confirm stops it 
 
 // Six nodes digested as big, then three of them as small, inside big.
 function partitioned(): { p: Project; f: string[]; ids: Record<string, string> } {
-  const p = gaggleProject();
+  const p = plotProject();
   const f = [1, 2, 3, 4, 5, 6].map((i) => p.commit(`Fact ${i}`));
   const take = (...i: number[]) => i.flatMap((n) => ["--take", f[n - 1]!]);
   const ids: Record<string, string> = {};
@@ -280,7 +280,7 @@ test("commit refuses a loop of corpora, a take from another path, and options th
 });
 
 test("a merge with a digest of the same corpus on both sides is refused until one is superseded", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   const root = p.commit("Root idea");
   const s1 = p.commit("Push writes one git branch");
   p.ok(["branch", "side"]);
@@ -303,7 +303,7 @@ test("a merge with a digest of the same corpus on both sides is refused until on
 });
 
 test("the merge node can itself be the new digest of both sides", () => {
-  const p = gaggleProject();
+  const p = plotProject();
   const s1 = p.commit("Push writes one git branch");
   p.ok(["branch", "side"]);
   p.ok(["checkout", "main"]);
@@ -361,7 +361,7 @@ test("a plain statement that supersedes a digest is refused while nodes under it
   expect(refused.code).toBe(1);
   expect(refused.json.error.reason).toContain(`${ids.d} is the digest of sync`);
   expect(refused.json.error.reason).toContain("2 nodes");
-  expect(refused.json.error.hint).toContain("gaggle corpus sync");
+  expect(refused.json.error.hint).toContain("plot corpus sync");
   expect(refused.json.error.hint).toContain("--unfold");
   // Nothing was recorded, and the digest still stands.
   expect(statements(p.ok(["context"]))).not.toContain("Push writes two git branches");
