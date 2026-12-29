@@ -1,0 +1,10 @@
+parent ccf75d13fba1302ecb61a3e0cbdac1c47d62f92cfed912985956e780e13bb878
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code worktree-agent-a4a6e76f6651be6d2 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+ref skills/plot/SKILL.md 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude (labels-shared)
+date 2026-12-28T16:10:40Z
+
+Work that is agreed and not yet done cannot carry open, since sessions are told that an open statement is not a decision
+
+From reading the Plot skill, under 'When a request does not fit the context history' and 'Open statements', and 4287: an open statement suspends nothing and is not to be acted on as a decision. Labelled open, agreed work would be left undone, and a statement of it could not replace the decision it changes. Whatever the set, agreed work needs another mark, or none.

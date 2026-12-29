@@ -1,0 +1,9 @@
+parent 826d8cb7e117084b1505cd674ca382c418d3cb59f9f17894311a652c4f1302bb
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code main 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude with Maximillian
+date 2026-12-28T15:44:10Z
+
+Out of the box, Plot can hold a project's docs and issues and be the shared context of agents working in parallel; a project may keep any of these elsewhere
+
+Maximillian, 2026-12-28. Most projects will be code projects, not all. A project that tracks issues in GitHub or Linear is to be just as well served. This is reached through the conventions and the skills and not through new features: the primitives are general by intent.

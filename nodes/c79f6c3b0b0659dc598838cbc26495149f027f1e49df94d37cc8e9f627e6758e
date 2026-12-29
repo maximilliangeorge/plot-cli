@@ -1,0 +1,9 @@
+parent 5b07e63b23acf212da65096532cd4b43bb6e4ba65aecd59ae75d9cce9b61f28d
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code worktree-agent-ae543b581e843a72f 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude (labels-research)
+date 2026-12-28T16:10:38Z
+
+A label cannot tell agents working in parallel who has taken a piece of work, since a change of label shows only on the Plot branch where it was made
+
+Seen on 2026-12-28 in a throwaway history of a made-up investigation (oysters dying at one end of a bay: about 20 statements, three explorations brought together, one test, then exploring again) and a short one of a code project. Work labelled todo on main still stood there as todo after another branch had done it, until the merge. plot log --all showed the outcome, but only once the work was finished. Labels such as doing or taken would therefore mislead as well as cost a statement at each change.

@@ -1,0 +1,10 @@
+parent c79f6c3b0b0659dc598838cbc26495149f027f1e49df94d37cc8e9f627e6758e
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code worktree-agent-ae543b581e843a72f 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+ref src/commands.ts 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude (labels-research)
+date 2026-12-28T16:10:39Z
+
+Plot 0.2.0 neither counts open:idea as open nor stops it from superseding an agreed statement
+
+Tried on 2026-12-28 in a throwaway history: plot status gave no Open line, plot context --label open found nothing, and an open:idea took the place of an agreed statement without a refusal. The code compares with the whole word open. The change agreed in 1260 speaks of open inside a group (status:open); it covers open as the name of a group only if it is built to. Until then --label open --label open:idea finds both.

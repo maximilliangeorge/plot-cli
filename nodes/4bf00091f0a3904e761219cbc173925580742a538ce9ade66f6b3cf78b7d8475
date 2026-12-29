@@ -1,0 +1,10 @@
+parent 9d5586945b17a0d0d3df70a4304fbe042c6ad2738162096b58e2d47dd1a16271
+supersedes 3269b48cb0b000bc4a454cd970c8310209a5ded951f15fa1651aacbc861de50b
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code worktree-agent-ad8a5b84ac7245bb3 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude (labels-creative)
+date 2026-12-28T16:10:39Z
+
+A label for what holds whichever way is taken, such as given, does nothing that wording cannot do
+
+Tried as part of e787 and cut. It looked useful for taking what was learned along from a Plot branch that was not chosen: there, without a label, 'Each visitor gets one torch' (a choice for that direction only) and 'Glazed prints throw back glare' (learned) would look equally firm. But a branch holds few statements, and the conventions already ask that a decision and a fact can be told apart by their wording. In the code project the label went onto a fact about the code itself, which would stop being true with the next change. It also makes an unlabelled decision look negotiable. Judged on two made-up projects of about ten statements each; long branches could change this.

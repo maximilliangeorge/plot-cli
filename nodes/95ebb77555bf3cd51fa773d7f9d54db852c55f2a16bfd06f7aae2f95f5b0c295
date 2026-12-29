@@ -1,0 +1,9 @@
+parent 765d4d3ae780fb196666ad587cde2377bd86762108fce471caa253f4d22f08de
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code main 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude with Maximillian
+date 2026-12-29T13:22:41Z
+
+Plot 0.2.0 can already hold, take and dismiss a node that no branch reaches, but takes four commands to make one and never shows it in status
+
+Tried 2026-12-29 in a scratch project, with a twig made by hand: a branch, one commit, back to main, the branch's name deleted. plot cherry-pick took such a node onto main, with a from line. A chore on main that supersedes it dismissed it. plot merge accepts a node in place of a branch name. Missing for twigs: one command that commits beside the branch; a count in plot status; and cherry-pick left out what the twig superseded, so the statement it was meant to replace stayed beside it in the context.

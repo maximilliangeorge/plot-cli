@@ -1,0 +1,9 @@
+parent 80d6993bed1abafcf4be40523cb1f940497217411200f03e9b62f71a0ef6cb42
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code main 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude with Maximillian
+date 2026-12-29T13:34:09Z
+
+A document edit that is unsaved when a twig is made by hand is saved with the twig and gone from the branch
+
+Seen 2026-12-29 in the same scratch project: plot branch, plot commit, plot checkout back, plot branch -d. The commit saves every changed working document, and the checkout swaps the branch's versions back in. What the commit flag of 70c2 does with unsaved edits is not decided.

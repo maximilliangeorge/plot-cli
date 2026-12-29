@@ -1,0 +1,9 @@
+parent 48df022460d4a154447532456382acabd3f2333f425d5564b5638de6aac64673
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code main 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude with Maximillian
+date 2026-12-28T15:55:56Z
+
+The default labels are chosen by a first real exploration: three agents each design a set on a Plot branch of their own, unseen by the others, before one is settled
+
+Agreed by Maximillian on 2026-12-28, to run once the other outstanding questions are cleared. It tries out exploring and consolidating (0f9c) on a question that needs an answer anyway.

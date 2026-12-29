@@ -1,0 +1,9 @@
+parent a4c66d041b4a2a14c45478810b1b89c4f3948be9f08754db348945198331d388
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code main 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude with Maximillian
+date 2026-12-29T13:44:53Z
+
+The flag that makes a twig is plot commit --twig
+
+Agreed by Maximillian on 2026-12-29, for 70c2, which left the flag without a name. Not built.

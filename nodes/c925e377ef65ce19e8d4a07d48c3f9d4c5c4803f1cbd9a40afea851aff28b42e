@@ -1,0 +1,11 @@
+parent 606ed9bd1035c5f221a522f64c7e096a494d8904071ed09183b17eab29c2be84
+documents 5fd34b5394b0074c0cf334fd28a72d535ca4c1eb9aa82a0dd599bfa35aee1f9c
+code feat/twigs 80c395a4f1683a23383ec29f351b7b7f78316eca
+author claude with Maximillian
+date 2026-12-29T14:13:27Z
+
+The Claude Code plugin contains the gaggle program, and the shell's `gaggle` is a link to the plugin's copy.
+
+Discussed 2026-12-23, not agreed as a whole. The program bundles into one script of about 108 KB that runs on Node or Bun once five Bun calls are replaced; tried with stand-ins for them in a throwaway repository, not with the test suite. A plugin's bin folder is on the agent's path in Claude Code. A command such as gaggle link would make the links, and the session-start hook would keep them on the installed version, since each version gets a folder of its own. install.sh would stay for machines without Claude Code. With it belong a format number in the store (4d7b) and a notice about an outdated CLAUDE.md section (1f58). Known limits: Node or Bun is needed, and claude.ai and Cowork do not install a plugin that has a bin folder.
+
+The same statement as 893d, which stood on main with the label open until 2026-12-29; its references are on that node.

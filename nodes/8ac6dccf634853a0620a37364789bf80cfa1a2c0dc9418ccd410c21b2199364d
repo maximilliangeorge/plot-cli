@@ -1,0 +1,9 @@
+parent 706f3636f108f14c748f11db4e1c26faf85a72375a2dd31ee3e10a0798be6ddd
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code main 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude with Maximillian
+date 2026-12-28T15:44:10Z
+
+Setup asks where a project keeps its tasks, and about every other choice that may override Plot's defaults
+
+Decided by Maximillian on 2026-12-28, against a proposal to ask nothing and follow whatever the project's instructions name. Not built: the setup skill today copies the default conventions unasked and asks only about the readable copy. Which questions these are is not settled.

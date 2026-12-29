@@ -1,0 +1,9 @@
+parent 6522f5d0aa00030be83bb462a5285c61d8612c9575ce47468206c283b2ee9e53
+documents 5fd34b5394b0074c0cf334fd28a72d535ca4c1eb9aa82a0dd599bfa35aee1f9c
+code feat/twigs 80c395a4f1683a23383ec29f351b7b7f78316eca
+author claude with Maximillian
+date 2026-12-29T13:59:32Z
+
+The skills, the default conventions, the session-start notice and the readme keep an unsettled statement off main: alone on a twig made with plot commit --twig, or on a Plot branch
+
+Written on feat/twigs (80c395a), for 0da2. The Plot skill's section on open statements is now on unsettled statements: a twig is taken by plot merge and dismissed by a chore that supersedes it, or by a merge whose statement says why (ddee, 06d4); a gap nobody disputes and a decision the person takes back are plain statements (623a). The merge skill says how a pending branch is dropped (0ee7). The retrofit skill records an open question as a plain statement. design.md and spec.md follow, and the vocabulary's digest has the terms unsettled, twig and pending (8e65).

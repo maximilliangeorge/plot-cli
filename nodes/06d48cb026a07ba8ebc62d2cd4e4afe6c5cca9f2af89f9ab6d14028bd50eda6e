@@ -1,0 +1,9 @@
+parent ddeecdf20632a09af90e1768bec3b951def311a2e683a0d4fa7fb937071821ea
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code main 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude with Maximillian
+date 2026-12-29T13:30:24Z
+
+A twig is dismissed by a merge that replaces its statement, as a dropped branch is, or by a chore on the branch that supersedes it
+
+Agreed by Maximillian on 2026-12-29: both are allowed, to see which is used. The chore is the lighter way asked for in 765d and works in 0.2.0. The merge is the way of 0ee7 and leaves a statement of why.

@@ -1,0 +1,9 @@
+parent f373c0af4cd44f1128a3736ef9ac32c0f526d62cab45d9184c3397ea302606d2
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code main 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude with Maximillian
+date 2026-12-29T13:30:24Z
+
+A twig is made by a flag on plot commit that saves the node and leaves the branch where it is
+
+Agreed by Maximillian on 2026-12-29, for 765d. Not built, and the flag has no name yet. Today it takes four commands: a branch, a commit, back again, and deleting the branch's name (95eb). Not walked through yet with two worktrees and after a clone.

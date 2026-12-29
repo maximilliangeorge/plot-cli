@@ -1,0 +1,9 @@
+parent d164af6aa3940f2b8fea4bf2d14dbeea2cdbbff6fdd9efab2cbcb7069742aac3
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code main 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude with Maximillian
+date 2026-12-29T13:44:53Z
+
+A twig made with plot commit --twig takes no document edits: they stay unsaved in the worktree and go into the next ordinary commit
+
+Agreed by Maximillian on 2026-12-29, after f58e: made by hand, a twig took the edits along and they were gone from the branch. An unsettled statement that needs a document edit belongs on a branch (0da2). Not built.

@@ -1,0 +1,10 @@
+parent d7c2433ef3514e3ea4a7a5369ddc78243b0b669d29e245935bf90594fb43c199
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code worktree-agent-a4a6e76f6651be6d2 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+ref src/render.ts 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude (labels-shared)
+date 2026-12-28T16:10:39Z
+
+The lists that plot merge and plot diff print show no labels, so at a merge an idea, a piece of work and a finding look the same
+
+Tried 2026-12-28 on Plot 0.2.0 in a scratch project: statements labelled todo, open and for:stage were listed bare, and so are the statements a commit lists as being about the same thing. It holds whichever labels are chosen, and it touches the very moment they are meant to help with, when explorations are brought together (b6f9). Until the lists show labels, plot context <branch> --brief beside the merge does.

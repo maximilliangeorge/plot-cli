@@ -1,0 +1,9 @@
+parent fe4d2637448c2be5bd3742feee5f6bc1aacb7fb5d01be6e43539c0de811dfbd9
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code worktree-agent-a4a6e76f6651be6d2 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude (labels-shared)
+date 2026-12-28T16:10:40Z
+
+A label does not reserve a piece of work: two sessions that both claim it both succeed, and both claims stand
+
+Tried 2026-12-28 on Plot 0.2.0 in a scratch project: two sessions superseded the same statement one after the other, each with its own name on it. The second got only a remark that a statement with the same words exists. On separate Plot branches neither sees the other. So work is divided before the hands split up, by whoever divides it, and not claimed afterwards.

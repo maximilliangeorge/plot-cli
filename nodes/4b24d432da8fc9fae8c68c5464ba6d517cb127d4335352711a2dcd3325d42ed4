@@ -1,0 +1,9 @@
+parent 70c29bdd514a3dbebda40552d05914408105f965fd4f647a44ce9f60455e4fbe
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code main 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude with Maximillian
+date 2026-12-29T13:30:24Z
+
+plot status counts the twigs that hang from the head's path and that no node on the path supersedes
+
+Agreed by Maximillian on 2026-12-29. Not built: status says nothing of them today, and only plot log --all shows them. Together with the count of pending branches this takes the place of the count of statements labelled open (2d62).

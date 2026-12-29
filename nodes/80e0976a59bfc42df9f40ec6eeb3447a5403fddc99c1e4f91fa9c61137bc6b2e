@@ -1,0 +1,9 @@
+parent 7299017905b9448afee539938137570b0e8cb8062d142ceadd4a4fcd0de6501e
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code feat/no-refusal 2f12e04714c9609cdeadd09e5a9ccd0489970357
+author claude with Maximillian
+date 2026-12-29T14:52:23Z
+
+A full benchmark run without the refusal showed no session replacing a decision with a statement labelled open, so the run says the refusal was not needed there and nothing more
+
+Read 2026-12-29 for 43b7, which stays as it is: every commit of both lines was read, and the only two that superseded with the label open replaced an earlier open statement of the same thing. The cheap moments before it never reached the case either. The checks that came out differently from main were about a recorded fact left unused (ce92), not about replaced decisions. The numbers are in the benchmark's own context history.

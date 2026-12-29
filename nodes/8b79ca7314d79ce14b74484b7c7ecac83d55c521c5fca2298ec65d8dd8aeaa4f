@@ -1,0 +1,11 @@
+parent 4130f5a16c8783fd320c046953d6d93b7220d4e0d41dcfa3b76ef44b130bb96a
+documents 5fd34b5394b0074c0cf334fd28a72d535ca4c1eb9aa82a0dd599bfa35aee1f9c
+code feat/twigs 80c395a4f1683a23383ec29f351b7b7f78316eca
+ref src/commands.ts 80c395a4f1683a23383ec29f351b7b7f78316eca
+ref src/render.ts 80c395a4f1683a23383ec29f351b7b7f78316eca
+author claude with Maximillian
+date 2026-12-29T13:59:32Z
+
+plot status prints a line for the labels in use, one for the twigs with their nodes and one for the branches not merged into main, in place of the count of open statements
+
+Built on feat/twigs (80c395a), for 2d62, 4b24 and 948c. A twig counts where the first node on the way back that a branch reaches is on the head's path, and not when a node on the path supersedes it. A branch is pending while the branch called main does not hold its tip; without a branch of that name nothing is listed. In JSON: labels, twigs, pending.

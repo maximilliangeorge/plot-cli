@@ -1,0 +1,10 @@
+parent 3050c463059181a1ff9257cb96dc5ce4ccd04cf8ec87c9027d560005f446d026
+supersedes e31aa62e4502784eddce4cc19f0a0c4bccf6b03de5e682beabd293fa60bccfcf
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code main 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude with Maximillian
+date 2026-12-29T13:09:48Z
+
+A twig is a branch with no name that holds one unsettled statement
+
+Named by Maximillian on 2026-12-29. No word of its own is needed for a branch having no name. Not built: today a commit is refused where it would leave a node that no branch reaches. Not settled: how a twig is made, how it is merged into main or dismissed, and how it fares with two worktrees and after a clone.

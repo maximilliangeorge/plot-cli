@@ -1,0 +1,9 @@
+parent 6c37dc29f822682c3f192d88e1e6aeaea72a1aff4060d3fbb701362e8ff16d5d
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code worktree-agent-ae543b581e843a72f 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude (labels-research)
+date 2026-12-28T16:10:38Z
+
+The label of a superseded statement can still be searched, so ideas that were left behind can be listed when people explore again
+
+Seen on 2026-12-28 in a throwaway history of a made-up investigation (oysters dying at one end of a bay: about 20 statements, three explorations brought together, one test, then exploring again) and a short one of a code project. plot log --all --label open:idea listed every idea ever had, each with what replaced it. One had been left without a test when the question was settled; it was the first place to look when the settled answer failed. The label open alone cannot give this list, since it covers questions, doubts and problems too.

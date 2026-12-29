@@ -1,0 +1,10 @@
+parent 5d1980f1227161a36b9ae65cdfdf76dcccce24336f4453a09bd48f3e4affae43
+documents cb87294eff053988c4e595f30b4bb28aa12036c5bb9039cf8d8ad1f388cbb7a5
+code feat/twigs 27f79dff3fdc6b157d29bf9e62be4a97378d2442
+label conventions
+author claude with Maximillian
+date 2026-12-29T14:14:29Z
+
+What the person says is not decided is recorded as a plain statement that says so
+
+Added to the Plot skill, the default conventions, this project's conventions and the session-start notice on feat/twigs (git commit after 80c395a), for 623a. Seen in a first try of the twig version on the benchmark: sessions recorded nothing of such a remark and told the person that there was no decision to state, since the rewritten rules no longer named a question among what is recorded. On main the label open covered it.

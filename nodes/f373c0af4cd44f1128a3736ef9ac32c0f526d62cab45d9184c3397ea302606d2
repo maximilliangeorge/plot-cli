@@ -1,0 +1,10 @@
+parent 95ebb77555bf3cd51fa773d7f9d54db852c55f2a16bfd06f7aae2f95f5b0c295
+supersedes f33dce369051ed33cbe04e046428bd63ce636b194133b79acf065d93d4c83875
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code main 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude with Maximillian
+date 2026-12-29T13:30:24Z
+
+A twig is a node that no branch reaches
+
+Agreed by Maximillian on 2026-12-29. A twig is named by where it sits and carries no mark of its own. It is the place for one unsettled statement that belongs on no named branch (0da2). A node left off its branch when two agents commit at once, and the end of a branch whose name was deleted, are twigs as well: nobody merged them either. Counted the same day: the benchmark's context history has no such node and this one has two ends, left from a digest trial, so a mark to tell them apart was not worth having. Not in the vocabulary corpus's digest yet.

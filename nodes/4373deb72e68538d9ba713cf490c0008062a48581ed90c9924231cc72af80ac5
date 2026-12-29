@@ -1,0 +1,12 @@
+parent 717a8cef909584d6932cb5a48e0dcd167ffe10323664d8927c977fe1e95f6d5c
+supersedes d666d2759fd5059c31f4260734d8f61c97c6e8d7a46ac63d65b20eceaba7c911
+documents 5fd34b5394b0074c0cf334fd28a72d535ca4c1eb9aa82a0dd599bfa35aee1f9c
+code feat/twigs 80c395a4f1683a23383ec29f351b7b7f78316eca
+author claude with Maximillian
+date 2026-12-29T14:13:23Z
+
+A second restate pass, which checks only what changed after the marker of the first, has not been tried
+
+The first pass was tried by hand 2026-12-23 with a fresh agent and left its marker as 3a07 describes. The step in the merge skill that settles two different conventions files was tried and worked; its last small rewording was not tried again.
+
+The same statement as d666, which carried the label open until 2026-12-29; its references are on that node.

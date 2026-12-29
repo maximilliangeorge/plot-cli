@@ -1,0 +1,9 @@
+parent 9e9a191e96f01c2e4a2c0828ec588f1da3dd64af2be447ea2cc5ab98d0d859ba
+documents 5fd34b5394b0074c0cf334fd28a72d535ca4c1eb9aa82a0dd599bfa35aee1f9c
+code feat/twigs 80c395a4f1683a23383ec29f351b7b7f78316eca
+author claude with Maximillian
+date 2026-12-29T14:13:42Z
+
+Of the 21 statements that carried the label open, 16 are plain statements, 4 are twigs and 0f9c keeps the label
+
+Sorted 2026-12-29 on the Plot branch feat/twigs, as Maximillian asked, by 0da2 and 623a. Plain, since each states a gap or a finding that nobody disputes: 1f58, 4d7b, 72ce, 02cd, 01f7, 70c4, ec44, 689f, ce92, be38, d666, 870e, 21f1, 5b66, bc60, 43b7; each is superseded by a node with the same statement and body and no label. Twigs, since each is a proposal that is not agreed: the dashboard sketch (3200, now 2ff9), the program inside the plugin (893d, now c925), a label for the kind of a statement (48df, now bbbd) and what comes along when explorations are brought together (b6f9, now 02a5); a chore on the branch supersedes each original. 0f9c says branching and merging are untested in real use, which looks outdated since feature branches were merged, so it waits for Maximillian. The copies carry no references; the originals keep them. No wording was changed, so the old name of the tool stays where it stood.

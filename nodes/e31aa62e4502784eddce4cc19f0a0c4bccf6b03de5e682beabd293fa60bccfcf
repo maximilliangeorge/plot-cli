@@ -1,0 +1,10 @@
+parent 9491943230aa4b68e75a4756cefd8a7b0333ed342b62e6964c7de9f3e4988c33
+supersedes c67f8530c4027bfa92046b15f1f7fd8d8df70aaad449dee98cdd47ce3b95a79f
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code main 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude with Maximillian
+date 2026-12-29T13:05:29Z
+
+A twig is a branch without a name that holds one node, for a statement that is not agreed and belongs on no named branch
+
+Named by Maximillian on 2026-12-29, who liked the design of nameless branches. Reworded the same day in Plot's fixed terms, at his request. Not built: today a commit is refused where it would leave a node that no branch reaches. Not settled: how a twig is made, how its statement is taken into main or dismissed, and how it fares with two worktrees and after a clone. The term is not in the vocabulary corpus's digest yet.

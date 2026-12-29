@@ -1,0 +1,9 @@
+parent 9451978a55940ea4363435c536306c2a764749dd3daad2ae33a4c8c1766aa623
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code feat/twigs 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude with Maximillian
+date 2026-12-29T13:51:35Z
+
+The twig version is expected to make no check worse, with unsettled statements kept on twigs and the refusal, --reopen and the list of open statements after a commit taken out
+
+Written before measuring, as the local rules ask. Built on the git branch feat/twigs: plot commit --twig (d164, c1c1), plot status counts twigs (4b24, 948c), pending branches and each label in use (2d62), and the skills and default conventions keep an unsettled statement off main (0da2).

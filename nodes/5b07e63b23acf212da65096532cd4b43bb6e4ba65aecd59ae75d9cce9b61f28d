@@ -1,0 +1,9 @@
+parent dab5522ab48347e414c2541d34b49976a390524a3875b05d7de4540d596d3b17
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code worktree-agent-ae543b581e843a72f 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude (labels-research)
+date 2026-12-28T16:10:38Z
+
+Agreed work that is not done yet and a thing taken as true without a check are both agreed, so a label under open misstates them
+
+Sessions do not build on an open statement (4287), and one cannot replace an agreed one (d0e3). Work marked open would look like work nobody decided on, and an assumption marked open like one nobody may go by. A set that puts every loose end in one group with open runs into this.

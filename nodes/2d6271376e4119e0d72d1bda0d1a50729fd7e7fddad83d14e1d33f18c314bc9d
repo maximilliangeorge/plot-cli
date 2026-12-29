@@ -1,0 +1,9 @@
+parent 9daeb4acf2fd6f807dc74fdb4b4f78a6e29aaaa699d15af1d0061386e548f662
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code main 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude with Maximillian
+date 2026-12-29T13:03:20Z
+
+The tool attaches no meaning to any label a project uses, and plot status counts each label in use
+
+Maximillian, 2026-12-29: the core is to be simple, hackable and without opinions, worked out from a few bare principles; what a label means is said in the project's conventions, which then serve as plain reminders. This takes the place of the two changes named in 1260's body, which would have taught the tool that open inside a group counts as open. Not built: 7bb2 still describes the tool, which counts open, lists open statements after a commit and refuses one that replaces an agreed statement. The mark tidy on a chore is bookkeeping and is not touched by this.

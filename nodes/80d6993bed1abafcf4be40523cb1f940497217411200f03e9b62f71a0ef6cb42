@@ -1,0 +1,9 @@
+parent 06d48cb026a07ba8ebc62d2cd4e4afe6c5cca9f2af89f9ab6d14028bd50eda6e
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code main 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude with Maximillian
+date 2026-12-29T13:34:09Z
+
+A twig made by hand in Plot 0.2.0 is seen from every worktree of the repository and travels with plot push, plot pull and plot init in a fresh clone
+
+Walked through 2026-12-29 in a scratch project with three worktrees, a bare remote and a clone, for 70c2, whose body said this was not done. Twigs were made by hand as in 95eb. Also seen: two twigs made from the same head do not clash, since neither moves a branch; a node left off its branch when two agents commit at once stays in the store when its worktree goes back to the branch, and nothing mentions it again, which the count of 4b24 would mend; a merge of a twig into a branch that has not moved moves the branch onto it with no merge statement, and otherwise asks for one (ddee); a twig hanging from a node that only a feature branch has is dismissed by a chore on that branch (06d4); a twig is dismissed on main by plot merge --no-ff and a statement that supersedes it (0ee7).

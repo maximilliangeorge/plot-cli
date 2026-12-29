@@ -1,0 +1,16 @@
+parent 4373deb72e68538d9ba713cf490c0008062a48581ed90c9924231cc72af80ac5
+supersedes 870e492a58141e8776a9522930a52b14602ec3ded38e323cc2efb3865f365262
+documents 5fd34b5394b0074c0cf334fd28a72d535ca4c1eb9aa82a0dd599bfa35aee1f9c
+code feat/twigs 80c395a4f1683a23383ec29f351b7b7f78316eca
+author claude with Maximillian
+date 2026-12-29T14:13:24Z
+
+A session's own doubt about a remark, or what the tool does with it, still ends up in the note, and now and then a later session does not follow the remark because of it
+
+What is left of the first self-improvement experiment (feat/plain-remarks), and the combined position of ccd3, 312f and 5173. Seen 2026-12-23: with an earlier version most later sessions did not follow such a remark (ccd3); since the conventions have a file of their own, and more so since sessions read the whole list, nearly all do. The few that did not quoted the note: it said that the tool has nothing to do with the matter.
+
+Suspected cause, not tested: 'Wording' in conventions.md says a body holds 'the reasoning, alternatives dropped, open doubts', which asks for the session's own doubt, though 'What the person tells you' says to leave such things out. The change to try: take 'open doubts' out of the rule for the body, and send a question of the session's own to the reply. What the person left undecided must stay open.
+
+The experiment changed no rule. Its baseline showed that many sessions never read the conventions, which was fixed first (4c23, a9e0). conventions.md is main's; the other side split off before it was added.
+
+The same statement as 870e, which carried the label open until 2026-12-29; its references are on that node.

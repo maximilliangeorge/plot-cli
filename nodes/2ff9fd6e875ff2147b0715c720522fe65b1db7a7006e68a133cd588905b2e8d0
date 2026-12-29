@@ -1,0 +1,11 @@
+parent 6798e3c731ec46cab0f4498866c88d8c9a634ef98ba0ab73f28cf5cfdf67901e
+documents 5fd34b5394b0074c0cf334fd28a72d535ca4c1eb9aa82a0dd599bfa35aee1f9c
+code feat/twigs 80c395a4f1683a23383ec29f351b7b7f78316eca
+author claude with Maximillian
+date 2026-12-29T14:13:26Z
+
+A read-only dashboard for exploring the gaggle graph is sketched in prototypes/dashboard/: a search-led index of statements beside a reader that shows one node whole; only the layout is accepted as a sketch, the rest is proposed.
+
+Sketched 2026-12-09. The person said the reader layout 'makes sense as a UX sketch' and that bodies may be much longer than in this graph, which ruled out opening a node inside the list. Branch handling, read-only behaviour and the open questions are listed in the README; none is agreed. The files are not committed to git yet, so the reference is to uncommitted files. Conflicts with no node.
+
+The same statement as 3200, which stood on main with the label open until 2026-12-29; its references are on that node.

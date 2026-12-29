@@ -1,0 +1,11 @@
+parent 3b6343ad349fc159196922961e16957f7fee2c0e111fdb5d72a260d6859cb7d4
+supersedes 175b54a8d9b4423943853b7e0a30102651ffedde058037b5f024ac5a4ba4ce39
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code main 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+label open
+author claude with Maximillian
+date 2026-12-28T15:55:56Z
+
+A label may name its group, as in status:todo or type:idea, and a label without a group stays a plain tag
+
+Maximillian's idea, 2026-12-28, since it may scale more neatly than one flat list. It takes the place of a proposal for four flat labels. Tried the same day on 0.2.0: such labels can be written, shown and filtered by their full name already. Asking for a whole group (--label status) finds nothing, and status:open is not taken for open: it is not counted, and may replace an agreed statement. Which groups and values the defaults name is left to the trial with three agents.

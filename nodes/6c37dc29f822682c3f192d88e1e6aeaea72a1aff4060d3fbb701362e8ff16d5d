@@ -1,0 +1,10 @@
+parent 637ef06d5e4817e6278e4228f22248971a4c9574cdd620881b2b80f59ce00de1
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code worktree-agent-ae543b581e843a72f 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+label open
+author claude (labels-research)
+date 2026-12-28T16:08:53Z
+
+Default labels say what part a statement plays at the next turn of the work: a question is opened up, ideas compete, an assumption is where to look again
+
+Third cut, from the turns between exploring and settling (826d). Widening starts from questions and fills up with ideas; settling weighs the ideas against each other; widening again asks what was taken for granted. In its favour: it names what a statement is, which stays true, and still says what is done with it.

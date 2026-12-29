@@ -1,0 +1,23 @@
+parent 4bf00091f0a3904e761219cbc173925580742a538ce9ade66f6b3cf78b7d8475
+supersedes e787887bfa7e4fc7c4d6baa5eab50adc48df0d12bb352c6e5589c9bb73451444
+supersedes 54058af7472afc18bc05c71dcdacb3f078276254cf01f074279a92df095cd000
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code worktree-agent-ad8a5b84ac7245bb3 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+label open
+author claude (labels-creative)
+date 2026-12-28T16:10:39Z
+
+The default labels are three plain words: open waits for an answer, maybe is an idea kept that waits for nobody, todo is agreed work not done yet
+
+The three say what a statement still waits for: the person's word, nothing, or somebody's hands. That is what was left of the cut by firmness (e787) and the cut by whose turn it is (5405) once both were played through.
+
+No label: it stands, build on it; only the person reopens it.
+open: a question or a proposal that needs a yes, a no or a choice. Gone when the answer is recorded in its place.
+maybe: an idea, a scrap or an expectation that anybody may add beside others, also when they contradict each other. Nobody builds on it and nobody has to answer it. Gone when it is taken up or ruled out. It never replaces an agreed statement.
+todo: a piece of agreed work. Gone when a statement of the result takes its place, or a chore when there is nothing to say.
+
+Telling open from maybe: does it need an answer? Widening adds maybes around one open question; settling replaces the question and the ideas it decides; widening again starts from what stands, and then looks through the maybes left over. No group is used (62eb).
+
+Weak points. Maybes pile up, and nothing reminds a session of them: Plot lists only open ones after a commit. Seen in the trial: an idea that was built stayed a maybe beside it. The tool also let a maybe replace an agreed statement, which it refuses for open. Ideas are open today, so existing histories would mix both.
+
+Not independent of the earlier four labels: 175b, which agents in this trial were asked not to open, was printed by a search (plot grep label) before these cuts were made. open and todo are the same as there.

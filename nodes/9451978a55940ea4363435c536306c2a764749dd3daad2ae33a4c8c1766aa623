@@ -1,0 +1,9 @@
+parent 3cd88109505c1007d25c4560231b066ea9a9f749fe78a0388a1272cf89282a0d
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code main 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude with Maximillian
+date 2026-12-29T13:44:53Z
+
+The refusal of an unagreed statement that replaces a decision is measured in two versions: main with only the refusal taken out, and the twig version once it is built
+
+Agreed by Maximillian on 2026-12-29, for 43b7, which stays open until the runs are read. The first shows what the refusal alone does; the second is what would ship, and there a doubt on a twig cannot replace anything on main. Expected of both: no check gets worse, and no session replaces a decision with a doubt of its own, counted by reading every commit that supersedes. The plan in full and its results are in the benchmark's own context history.

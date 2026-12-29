@@ -1,0 +1,16 @@
+parent 2cb1ba59c145780ba6eaec260cf065b9bd694d3a5ca9b0f30143be17a42a9305
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code worktree-agent-a4a6e76f6651be6d2 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+label open
+author claude (labels-shared)
+date 2026-12-28T16:10:55Z
+
+for:<who> marks a statement that one particular person, agent or team has to act on or hear
+
+Third of three proposals, and the only group: open, todo and for:<who>. The value is a name the project's hands go by; an agent on a Plot branch of its own goes by the branch's name, and a published history uses roles and not people's names.
+
+With open: only they can settle it, so the others do not guess. With todo: it is theirs, so the others leave it. With no other label: a decision or a finding that they need before they go on. Without for:, anyone may take it up. It names whose move it is, never what the statement is about, which is a corpus's work.
+
+Beside open and todo it goes when they go. On a plain statement it stays until that statement is replaced, and nothing shows whether it was heard: harmless, but the least tidy part.
+
+In the festival played through, food left 'The sockets give 16 A in all, and the ovens take 10 of them' for:stage on its own branch; stage found it with --all before settling its plans, and put a choice back to the coordinator. It works only when each hand asks for its own name with --all at the start and before finishing (fe4d), and nothing in Plot asks it to. In a project with one person and one agent at a time it comes down to for:<the person>: what only they can decide (5c74).

@@ -1,0 +1,10 @@
+parent 8ac6dccf634853a0620a37364789bf80cfa1a2c0dc9418ccd410c21b2199364d
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code main 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+label open
+author claude with Maximillian
+date 2026-12-28T15:44:10Z
+
+The default conventions name four labels, each telling what clears it: open a decision, todo the work, idea a choice between ideas, untested evidence
+
+Agreed by Maximillian on 2026-12-28: a default label todo, for what is agreed and not so yet, and that a small default set is thought through from expected needs. The four are a proposal. They mark what a statement is still waiting for and not what kind it is, since named kinds were turned down (9d0f), and the tool still enforces no list (4c68). Seen when counting: open is nearly the only label used in this context history and in the benchmark's, and it holds known problems, questions, untried expectations and ideas alike. Doubt: a label untested on something the person said could keep later sessions from following it, as notes with a session's own doubt did (870e), so it would never go on that.

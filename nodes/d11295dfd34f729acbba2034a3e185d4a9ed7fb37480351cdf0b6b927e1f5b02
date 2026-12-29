@@ -1,0 +1,12 @@
+parent 65758602da2591032dbe33e7387ff0213cdcf42a91dbdbbdb19487e712562867
+supersedes 72cee73a29aaf165f5cd41a5d75a6a9384049dff9f15a48f046a6de76db62ee2
+documents 5fd34b5394b0074c0cf334fd28a72d535ca4c1eb9aa82a0dd599bfa35aee1f9c
+code feat/twigs 80c395a4f1683a23383ec29f351b7b7f78316eca
+author claude with Maximillian
+date 2026-12-29T14:13:19Z
+
+A separate line of reasoning that only borrows digests as premises, without being a part of anything, is not designed.
+
+What is left open of cd0f, Max's first statement of the idea on 2026-12-17; the rest is settled by the nodes on corpora and digests made that day. 01b6 agreed that an upper level is the whole of which the lower are parts, and left this for later.
+
+The same statement as 72ce, which carried the label open until 2026-12-29; its references are on that node.

@@ -1,0 +1,10 @@
+parent f33dce369051ed33cbe04e046428bd63ce636b194133b79acf065d93d4c83875
+supersedes d2a2973bdaa1c35c1fac630046ae41bd440b9fab1d72dd2bc5e1fd7524042e30
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code main 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude with Maximillian
+date 2026-12-29T13:09:48Z
+
+An unsettled statement is kept off main: on a branch with the statements it belongs with, or by itself on a twig
+
+Agreed with Maximillian on 2026-12-29, in place of committing such statements to main with the label open. His reasons for the branch: several statements are sometimes unsettled together, and the merge is a good moment to write a digest, since they belong together. Reached by sorting the statements labelled open in this context history and in the benchmark's: few were unsettled, and of those some belonged together and some stood alone. Not built, and the skills and conventions still use open.

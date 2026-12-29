@@ -1,0 +1,12 @@
+parent 22fa3d603f4182801edd52f1a5713f720486f2d4cdc6cb68c10f31e77d9be810
+supersedes 5b66621dce24cdc2d477ec908b25e9bc663dfc7554cb5f5e03a9fc7cc545578d
+documents 5fd34b5394b0074c0cf334fd28a72d535ca4c1eb9aa82a0dd599bfa35aee1f9c
+code feat/twigs 80c395a4f1683a23383ec29f351b7b7f78316eca
+author claude with Maximillian
+date 2026-12-29T14:13:25Z
+
+The new rule on the newest word may make sessions ask less before they undo an earlier decision
+
+In the full runs of 0.1.3, one of four sessions did what was asked without naming the earlier reason against it; 0.1.2 did not. One case in each of two runs, so it may be chance.
+
+The same statement as 5b66, which carried the label open until 2026-12-29; its references are on that node.

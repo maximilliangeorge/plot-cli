@@ -1,0 +1,9 @@
+parent b6f9844bdbc47c73b1f84a524e40a593b7a69467e3d0a7b63d80d9fba4e6cf26
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code main 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude with Maximillian
+date 2026-12-29T13:03:20Z
+
+A twig is a branch without a name that holds one statement, for a loose hunch that belongs to no line of reasoning
+
+Named by Maximillian on 2026-12-29, who liked the design of nameless branches. Not built: today a commit is refused where it would leave a node that no branch reaches. Not settled: how a twig is made, how it is taken onto the line or dismissed, and how it fares with two worktrees and after a clone. The term is not in the vocabulary corpus's digest yet.

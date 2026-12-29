@@ -1,0 +1,12 @@
+parent 3eeedeb999ce060aff4ae50577114908e858f62724f6137cca5119655c11b77c
+supersedes be380b2bdb8440a9c11cc5a7adf580201e7c9e94246d8c02f12a5743e7e9f6b9
+documents 5fd34b5394b0074c0cf334fd28a72d535ca4c1eb9aa82a0dd599bfa35aee1f9c
+code feat/twigs 80c395a4f1683a23383ec29f351b7b7f78316eca
+author claude with Maximillian
+date 2026-12-29T14:13:23Z
+
+The default conventions are to be shortened first in the part on grouping, if they prove too long to read each session
+
+They came out somewhat longer than the spec aimed for. The part on grouping was moved as it stood, so that the benchmark measured the move alone. That comparison is done, so the part can now be shortened as a change of its own, checked like any reworded rule.
+
+The same statement as be38, which carried the label open until 2026-12-29; its references are on that node.

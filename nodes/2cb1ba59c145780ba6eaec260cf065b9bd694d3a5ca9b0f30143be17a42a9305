@@ -1,0 +1,17 @@
+parent e2619dad68fe34dedb666eb1517c2908bb91ff7c3a0230fcea7fb506fb2c531e
+supersedes a5e38ce37e7c491f8c013a607e57d1e005648156c0ed2098b92b5aea887770b7
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code worktree-agent-a4a6e76f6651be6d2 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+label open
+author claude (labels-shared)
+date 2026-12-28T16:10:55Z
+
+todo marks what is agreed but not yet done, and only when it outlives the session
+
+Second of three proposals: open, todo and for:<who>. Work done in the same session never carries it. It goes away when the work is done, with a statement of how it turned out, without the label ('The school lends forty tables until Sunday noon' in place of 'The long table needs forty borrowed tables'), or with a chore when nothing came of it that a later session needs.
+
+It is not open, for the reason in 21e7. In a code project it covers a decision not built yet and a bug that is to be fixed; a bug nobody has agreed to fix is open. A project that keeps its tasks in GitHub or Linear leaves it out.
+
+Dropped for it: todo, doing and done (a5e3). Doing would be a claim (6596), and done is a statement with no label.
+
+Worded as a need ('needs forty tables') and not as the result ('forty tables are borrowed'), since some lists show no label (6d89).

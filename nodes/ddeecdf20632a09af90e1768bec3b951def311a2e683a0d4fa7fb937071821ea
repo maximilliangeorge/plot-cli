@@ -1,0 +1,9 @@
+parent 4b24d432da8fc9fae8c68c5464ba6d517cb127d4335352711a2dcd3325d42ed4
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code main 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude with Maximillian
+date 2026-12-29T13:30:24Z
+
+A twig is taken into a branch by a merge, and from then on a branch reaches it, so it is no longer a twig
+
+Agreed by Maximillian on 2026-12-29, over copying it with plot cherry-pick, which was tried first: the copy left out what the twig superseded, and the twig itself stayed hanging, so a rule of its own would have had to say when it counts as settled. Merging carries out what the twig supersedes and needs no such rule, also when several twigs are taken into one named branch. plot merge takes a node in place of a branch name in 0.2.0. Where the branch has not moved since the twig was made, the merge moves the branch onto it; otherwise it is two commands and a merge statement.

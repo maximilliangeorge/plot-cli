@@ -1,0 +1,10 @@
+parent 46a4c346e386b6ed407cdb208e44cc8f28b61dff295bd53106382caddbbac4cf
+supersedes 8ac6dccf634853a0620a37364789bf80cfa1a2c0dc9418ccd410c21b2199364d
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code main 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude with Maximillian
+date 2026-12-28T15:55:55Z
+
+Setup asks in turn where docs live, where tasks live, whether agents record freely, who works here, what is never recorded and when the history is pushed
+
+Maximillian, 2026-12-28: the list is about right, and docs come before tasks. These are the choices that may override Plot's defaults; he decided the same day that setup asks about all of them. The docs question includes who reads them outside Plot. Proposed with it and not objected to: setup reads the project first and suggests an answer to each, so that one yes takes them all. Not built.

@@ -1,0 +1,10 @@
+parent 8b79ca7314d79ce14b74484b7c7ecac83d55c521c5fca2298ec65d8dd8aeaa4f
+documents 5fd34b5394b0074c0cf334fd28a72d535ca4c1eb9aa82a0dd599bfa35aee1f9c
+code feat/twigs 80c395a4f1683a23383ec29f351b7b7f78316eca
+ref src/commands.ts 80c395a4f1683a23383ec29f351b7b7f78316eca
+author claude with Maximillian
+date 2026-12-29T13:59:32Z
+
+plot commit refuses nothing on account of a label, takes no --reopen and lists no open statements after a commit
+
+Built on feat/twigs (80c395a), for 2d62. The trial of taking out only the refusal is on feat/no-refusal (9451).

@@ -1,0 +1,10 @@
+parent b6f9844bdbc47c73b1f84a524e40a593b7a69467e3d0a7b63d80d9fba4e6cf26
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code worktree-agent-ae543b581e843a72f 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+label open
+author claude (labels-research)
+date 2026-12-28T16:08:53Z
+
+Default labels say where a statement comes from: from:seen, from:told or from:guess
+
+First cut, from what people do when they find things out: they keep apart what they saw, what somebody told them and what they think. In its favour: it is true for good, so a node that never changes can carry it. A scale of certainty (hunch, likely, sure) belongs to the same cut, and would need a new statement at each step. To be judged against two other cuts by playing them through.

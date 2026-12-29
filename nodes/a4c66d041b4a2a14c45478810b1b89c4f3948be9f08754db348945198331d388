@@ -1,0 +1,9 @@
+parent f58e66d26e405095ec07bcb9223129ceb2e2b4e0a5c3638df6c38fc416e3c358
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code main 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude with Maximillian
+date 2026-12-29T13:34:09Z
+
+plot log --all marks a statement as superseded when only a twig or a pending branch supersedes it
+
+Seen 2026-12-29 in the same scratch project. plot log and plot context on the branch itself show the statement as standing, so only the view of everything misleads.

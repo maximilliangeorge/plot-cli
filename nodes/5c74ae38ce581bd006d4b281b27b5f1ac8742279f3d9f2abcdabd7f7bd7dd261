@@ -1,0 +1,9 @@
+parent 21e79ceb350a7b050ed328b5da92cc736e9a2685ec45b58cd4fe2e70610fbcde
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code worktree-agent-a4a6e76f6651be6d2 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude (labels-shared)
+date 2026-12-28T16:10:40Z
+
+About two thirds of the 20 open statements on main wait for nobody: they are known gaps and things seen or untried
+
+My own reading, 2026-12-28, of the 20 listed on main at b6f9. About six wait for the person to choose (3200, 893d, 48df, b6f9, 01f7, be38). The rest name something that is so, or was not tried, and no one is asked to act. The count at session start does not tell the two apart, so it says little about what is held up.

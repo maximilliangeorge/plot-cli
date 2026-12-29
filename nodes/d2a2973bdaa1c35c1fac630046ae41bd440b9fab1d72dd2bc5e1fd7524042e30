@@ -1,0 +1,10 @@
+parent e31aa62e4502784eddce4cc19f0a0c4bccf6b03de5e682beabd293fa60bccfcf
+supersedes df6729b29c3cfde5841f10ab5fa3378fd664f5e2f346a35a727f03f6a82f37eb
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code main 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude with Maximillian
+date 2026-12-29T13:05:29Z
+
+A statement that is not agreed is kept off main: on a branch with the statements it belongs with, or by itself on a twig
+
+Agreed with Maximillian on 2026-12-29, in place of committing such statements to main with the label open. His reasons for the branch: several statements are sometimes open together, and the merge is a good moment to write a digest, since they belong together. Reached by sorting the statements labelled open in this context history and in the benchmark's: few were not agreed, and of those some belonged together and some stood alone. Not built, and the skills and conventions still use open.

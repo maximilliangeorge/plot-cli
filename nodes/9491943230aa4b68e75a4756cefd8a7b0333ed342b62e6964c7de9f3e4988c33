@@ -1,0 +1,9 @@
+parent 43b736e2e944a2bfeeb19aa887fa635df4d9dbeba5433ffacc22c50abdc5b72a
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code main 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude with Maximillian
+date 2026-12-29T13:03:21Z
+
+Three agents each designed default labels on a Plot branch of their own; all kept open and todo and differed on the rest, and no set was taken
+
+The trial agreed in 8e0f, run 2026-12-28 on the Plot branches labels-creative, labels-research and labels-shared, which keep their proposals and what they learned. Nothing was merged: the question of a default set was overtaken the next day by the decision that the tool attaches no meaning to labels. Two of the three met an earlier proposal in a search, so their agreement on open and todo is not independent. Each found that a label cannot show agents on other branches who has taken a piece of work.

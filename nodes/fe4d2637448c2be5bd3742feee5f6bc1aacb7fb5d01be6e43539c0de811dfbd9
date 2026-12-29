@@ -1,0 +1,9 @@
+parent 6d89454985cb1374ec3852f536c0c5cb1ae3e7cc6aa263c7bf5ab5558d896d7a
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code worktree-agent-a4a6e76f6651be6d2 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude (labels-shared)
+date 2026-12-28T16:10:39Z
+
+A label is seen on another Plot branch only by a session that asks with --all or names that branch
+
+Tried 2026-12-28 on Plot 0.2.0 in a scratch project with a git worktree and a Plot branch for each hand: plot context --label for:stage on the branch stage showed nothing, and with --all it showed what the branch food had left for it. Agents that work in parallel are on branches of their own, so whatever the labels are, a word to another hand needs that question as a habit. Plot status does not ask it.

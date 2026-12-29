@@ -1,0 +1,9 @@
+parent 822fc19f327c9c0ad4266c668ad372529bb5e963664b87e4161dcccdf0733e76
+supersedes b6f9844bdbc47c73b1f84a524e40a593b7a69467e3d0a7b63d80d9fba4e6cf26
+chore
+documents 5fd34b5394b0074c0cf334fd28a72d535ca4c1eb9aa82a0dd599bfa35aee1f9c
+code feat/twigs 80c395a4f1683a23383ec29f351b7b7f78316eca
+author claude with Maximillian
+date 2026-12-29T14:13:28Z
+
+b6f9 is kept as the twig 02a5, off the branch

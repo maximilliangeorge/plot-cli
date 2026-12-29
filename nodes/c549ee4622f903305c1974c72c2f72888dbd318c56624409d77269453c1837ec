@@ -1,0 +1,12 @@
+parent 70b00a1905ea5d3242399d9845edb6b48cc9d243359098481c30e49bf6efef92
+supersedes 70c46cef1b23d9e21ca415d5759dabd6fd98719bc7e16ba40a7b695d461ebc09
+documents 5fd34b5394b0074c0cf334fd28a72d535ca4c1eb9aa82a0dd599bfa35aee1f9c
+code feat/twigs 80c395a4f1683a23383ec29f351b7b7f78316eca
+author claude with Maximillian
+date 2026-12-29T14:13:21Z
+
+Drift marks in `context`, `show` and `refs` compare a working document with the head's saved version, also when asked about another gaggle branch.
+
+Only gaggle drift <branch> uses that branch's documents. Left so on 2026-12-21 to keep the change small; not agreed.
+
+The same statement as 70c4, which carried the label open until 2026-12-29; its references are on that node.

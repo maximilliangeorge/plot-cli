@@ -1,0 +1,10 @@
+parent 8e0fb84c179e5712f96cf9f5108313cb4af4f145a2d9aba3fd587a696a817fdb
+supersedes a699d109bd76537a5da55502deae200ef0ca713cce55f5f61b64c6938a2a6b34
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code main 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude with Maximillian
+date 2026-12-28T16:06:36Z
+
+A label may name its group, as in status:todo, and a label without a group stays a plain tag
+
+Agreed by Maximillian on 2026-12-28; it was his idea, since it may scale more neatly than one flat list. Two changes to the tool go with it, neither built: asking for a whole group (--label status) finds every label in it, and open inside a group counts as open does today. Tried on 0.2.0: such labels can already be written, shown and filtered by their full name. Which groups the defaults name is not settled.

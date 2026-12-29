@@ -1,0 +1,22 @@
+parent 82ff6621b726c155193e7581d9824da5649ca31773932b019a3c6d0a2e387b94
+supersedes 6654696016fdbb288e0189c850a04e8a0d292e4c8dfb52c9cf7943f2e024d7b0
+supersedes 637ef06d5e4817e6278e4228f22248971a4c9574cdd620881b2b80f59ce00de1
+supersedes 6c37dc29f822682c3f192d88e1e6aeaea72a1aff4060d3fbb701362e8ff16d5d
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code worktree-agent-ae543b581e843a72f 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+label open
+author claude (labels-research)
+date 2026-12-28T16:10:48Z
+
+The default labels are open, open:idea, assumed and todo, and a statement without a label holds and can be built on
+
+open: not settled, such as a question, a doubt or a problem that somebody still has to decide about. It goes when it is answered or decided.
+open:idea: one possible answer among others, such as an explanation, an option or a proposal. It goes when it is chosen or ruled out, or left behind when its question is settled.
+assumed: we go by it and nobody has checked it, also when it is the answer we settled on. It goes when somebody checks. Used only for what one would doubt first if things turn out wrong.
+todo: agreed work that is not done, worded as its result. It goes when the result replaces it.
+
+Exploring adds ideas; when explorations are brought together, findings (no label) come along and ideas compete; exploring again starts from what was assumed and from the ideas left behind (3340). In the investigation that was played through, the settled answer looked as solid as what had been counted, though nobody had tested it, and a test then broke it: that is what assumed is for.
+
+It is the third cut (6c37), made smaller. A label for questions was dropped, since 'is not known' in the wording says it already and nothing was done differently for it. The first cut (6654) was dropped because nearly every line would carry a label and the body names the source anyway; its one useful case, something told and not checked, became assumed. The second cut (637e) was the best rival: it says who can take something up, but it puts a question and the ideas that answer it under one label, so the ideas left behind cannot be listed, and an option that is looked into first and chosen later changes its label on the way.
+
+In doubt: people seldom notice what they assume, so the assumption that matters most may be the one nobody labels. open:idea needs the tool to treat open as a group as well (3580). Known shortcomings (8076) stay under open, where they pile up. The marks other skills use (backfill, conventions, tidy, restate) are untouched.

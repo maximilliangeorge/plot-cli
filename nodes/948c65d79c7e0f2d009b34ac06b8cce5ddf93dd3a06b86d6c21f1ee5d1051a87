@@ -1,0 +1,9 @@
+parent c1c15922cf55373c035c77b4f3e747a0072560092cc9be0d86114e5169844c7c
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code main 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude with Maximillian
+date 2026-12-29T13:44:53Z
+
+plot status counts each end that no branch reaches as one twig, however many nodes lead up to it
+
+Agreed by Maximillian on 2026-12-29, beside 4b24. A branch of three nodes whose name was deleted counts as one twig. Not built.

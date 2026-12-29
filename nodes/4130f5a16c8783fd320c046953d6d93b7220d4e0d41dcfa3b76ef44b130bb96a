@@ -1,0 +1,10 @@
+parent 8e6579c5a02eedab843eb968780e7534aef867a9816ae8e888d8b4d0c28056fd
+documents 5fd34b5394b0074c0cf334fd28a72d535ca4c1eb9aa82a0dd599bfa35aee1f9c
+code feat/twigs 80c395a4f1683a23383ec29f351b7b7f78316eca
+ref src/commands.ts 80c395a4f1683a23383ec29f351b7b7f78316eca
+author claude with Maximillian
+date 2026-12-29T13:59:31Z
+
+plot commit --twig is built on the git branch feat/twigs: the node is saved with the head as its parent, and the branch, the head and unsaved document edits stay
+
+Git commit 80c395a, for d164 and c1c1. It is refused while a merge is going on, with the digest options, and before the first node. It works from a detached head, since it needs no branch.

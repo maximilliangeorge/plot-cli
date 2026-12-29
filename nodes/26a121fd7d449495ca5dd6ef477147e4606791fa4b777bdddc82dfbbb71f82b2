@@ -1,0 +1,12 @@
+parent 221c39eaab83ffea1e0bf52d8b9f050b189ce9312671b889db2283402fa0140a
+supersedes bc60fb137632d0be9913659bee0b0682fb017a0c58c079827f83e23e0c5125fa
+documents 5fd34b5394b0074c0cf334fd28a72d535ca4c1eb9aa82a0dd599bfa35aee1f9c
+code feat/twigs 80c395a4f1683a23383ec29f351b7b7f78316eca
+author claude with Maximillian
+date 2026-12-29T14:13:25Z
+
+The digests and the statements from before 2026-12-26 still call the tool gaggle
+
+docs/ is written again from the context history with the release of 0.2.0 and copies the old name wherever a digest or an old statement has it. The digests of storage, install, commands, setup and vocabulary state old names in their lines or bodies.
+
+The same statement as bc60, which carried the label open until 2026-12-29; its references are on that node.

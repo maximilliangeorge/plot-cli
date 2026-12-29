@@ -1,0 +1,9 @@
+parent c46267451e7ece4130f15737ede284401ef01c431cdc93054c597769675c2505
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code worktree-agent-ad8a5b84ac7245bb3 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude (labels-creative)
+date 2026-12-28T16:10:39Z
+
+plot grep prints statements that were superseded, with their bodies, so an agent told not to read them meets them in an ordinary search
+
+Holds for any exploration that is to stay independent. Met on 2026-12-28 on Plot 0.2.0: plot grep label on this Plot branch printed 175b and a699 in full. A new Plot branch starts with everything on main's path, so agents cannot be kept apart from earlier ideas that were recorded there; branching from before those ideas would do it.

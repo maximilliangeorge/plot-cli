@@ -1,0 +1,12 @@
+parent c549ee4622f903305c1974c72c2f72888dbd318c56624409d77269453c1837ec
+supersedes ec441555b443d699f257f2374b8582721bb572b7ec08c5bf7798f8b89bdd58b6
+documents 5fd34b5394b0074c0cf334fd28a72d535ca4c1eb9aa82a0dd599bfa35aee1f9c
+code feat/twigs 80c395a4f1683a23383ec29f351b7b7f78316eca
+author claude with Maximillian
+date 2026-12-29T14:13:21Z
+
+Superseding a node that held several facts gives no reminder of the ones that still hold
+
+Seen in a benchmark run 2026-12-22: a session overturned a statement about the tool, and the person's fact in its body left the context with it. The same loss was seen in 9acd. Proposed, not agreed: commit --supersedes prints the old node in full.
+
+The same statement as ec44, which carried the label open until 2026-12-29; its references are on that node.

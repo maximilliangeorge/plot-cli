@@ -1,0 +1,12 @@
+parent 3824e05d6e6c03a20818adcfa7090474d9f41791ddbdb46ef0434c61c9c9cecc
+supersedes 01f77912226a3b03e62ab616aef9f0f9f04511bea271c3ac9638a73a9fb5dc26
+documents 5fd34b5394b0074c0cf334fd28a72d535ca4c1eb9aa82a0dd599bfa35aee1f9c
+code feat/twigs 80c395a4f1683a23383ec29f351b7b7f78316eca
+author claude with Maximillian
+date 2026-12-29T14:13:20Z
+
+A reference to a whole working document drifts at nearly every edit of that document, since it cannot name a part of it.
+
+Found 2026-12-21 on first real use: 8e75 references design.md, and this node's own edit to another section of design.md made 8e75 drift. A document edited in most sessions would keep every statement resting on it drifted. Not settled: reference a section, keep documents small, or accept it. Conflicts with nothing agreed; narrows 8e75.
+
+The same statement as 01f7, which carried the label open until 2026-12-29; its references are on that node.

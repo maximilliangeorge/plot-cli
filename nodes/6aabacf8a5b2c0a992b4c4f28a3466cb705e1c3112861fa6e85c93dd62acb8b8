@@ -1,0 +1,9 @@
+parent 621fa78611b3491b4a3f1ede2565fb49c9f376caf6a4150c3d9d24fe070bbc0f
+documents cb87294eff053988c4e595f30b4bb28aa12036c5bb9039cf8d8ad1f388cbb7a5
+code feat/twigs 27f79dff3fdc6b157d29bf9e62be4a97378d2442
+author claude with Maximillian
+date 2026-12-29T14:52:51Z
+
+In a full benchmark run the twig version did no worse than main, and its sessions put a finding that conflicts with a decision on a twig about twice in thirty sessions
+
+Read 2026-12-29 for d116, whose expectation held. The twigs were findings in files that went against something agreed; none was taken or dismissed in the run, so that part is untried. Before this run the version left out what the person said was not decided, mended in 621f. The numbers are in the benchmark's own context history.

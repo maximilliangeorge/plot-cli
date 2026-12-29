@@ -1,0 +1,12 @@
+parent 9ed326b21ffc7695916b351b7c66d80c154924de5e614ea5e6099b3ebfb6b167
+supersedes 689f2382191ca1141ed9d5f9d067e972bde09a0504b6b66233081736f37a10cf
+documents 5fd34b5394b0074c0cf334fd28a72d535ca4c1eb9aa82a0dd599bfa35aee1f9c
+code feat/twigs 80c395a4f1683a23383ec29f351b7b7f78316eca
+author claude with Maximillian
+date 2026-12-29T14:13:22Z
+
+Sessions seldom offer an older project a conventions file of its own
+
+Tried 2026-12-23 with a few fresh agents on a made-up project that had a context history and no conventions file: only a small part of them made the offer the gaggle skill asks for at the end of a task. Little is lost, since such a project follows the defaults, but it keeps following them as they change. Asking for setup again gives the project the file at once. No change is proposed.
+
+The same statement as 689f, which carried the label open until 2026-12-29; its references are on that node.

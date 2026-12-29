@@ -1,0 +1,10 @@
+parent a226979725ed8d67fc058368ddefae9f4fb1197ec3a80827d77444aa6939a00e
+documents 5fd34b5394b0074c0cf334fd28a72d535ca4c1eb9aa82a0dd599bfa35aee1f9c
+code feat/twigs 80c395a4f1683a23383ec29f351b7b7f78316eca
+label conventions
+author claude with Maximillian
+date 2026-12-29T13:59:32Z
+
+This project's conventions keep an unsettled statement off main, on a twig or a Plot branch, in place of the label open
+
+The same five changes as in Plot's defaults of 2026-12-29, for 0da2, on the Plot branch feat/twigs only until Maximillian merges it. The edit to conventions.md was saved with the digest 8e65 by mistake, not in a commit of its own as the file asks. The statements on main that carry the label open keep it; nothing was restated.

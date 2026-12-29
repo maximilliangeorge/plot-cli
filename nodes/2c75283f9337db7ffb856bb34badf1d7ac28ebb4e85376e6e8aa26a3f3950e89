@@ -1,0 +1,9 @@
+parent 5aba595059f00724ad2ee1ddf7cd66562512924212dcd1d94780fbb2c1a45905
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code worktree-agent-ad8a5b84ac7245bb3 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude (labels-creative)
+date 2026-12-28T16:10:24Z
+
+A label cannot tell agents working in parallel who has taken which work, since each sees only the labels on its own Plot branch
+
+Holds for any set. Played through: work finished on one branch still showed as todo on main until the merge. A label such as doing would be seen by nobody but the agent that wrote it. Who does what has to be said where work is handed out, or by the name of the branch.

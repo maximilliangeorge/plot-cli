@@ -1,0 +1,12 @@
+parent 93b6f3d2b0e0885ffba15d80ce3eda87157c70907b7a3041175fe3d26d4fccdf
+supersedes 4d7b6fe0083313a22d4b1f8cdb48f9a2dfca25978c82e5c56506b7d0901639a7
+documents 5fd34b5394b0074c0cf334fd28a72d535ca4c1eb9aa82a0dd599bfa35aee1f9c
+code feat/twigs 80c395a4f1683a23383ec29f351b7b7f78316eca
+author claude with Maximillian
+date 2026-12-29T14:13:19Z
+
+The store holds no format number, so an older gaggle reads a graph written by a newer one without noticing.
+
+Found 2026-12-16. parseNode skips header lines it does not know, which is why the `content` line (677d) is safe: an older gaggle reads the reference and compares drift from the pinned commit. Nodes are never rewritten, since a node's ID is the hash of its file, so no update can migrate old nodes; a format change has to be a new line that older versions skip. A change that is not of that kind would be misread silently, by an older gaggle on another machine after a pull, or on this one before an update. No such change exists yet.
+
+The same statement as 4d7b, which carried the label open until 2026-12-29; its references are on that node.

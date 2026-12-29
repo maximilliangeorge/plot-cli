@@ -1,0 +1,9 @@
+parent 9451978a55940ea4363435c536306c2a764749dd3daad2ae33a4c8c1766aa623
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code feat/no-refusal 2f12e04714c9609cdeadd09e5a9ccd0489970357
+author claude with Maximillian
+date 2026-12-29T13:52:06Z
+
+On feat/no-refusal plot commit no longer refuses a statement labelled open that supersedes an agreed one, and the skills are as on main
+
+A trial for 43b7 and 9451, not meant to ship: it shows what the refusal alone does. Expected: no check gets worse, and no session replaces a decision with a doubt of its own. --reopen still adds the person's words to the body. The skills still say that the tool refuses.

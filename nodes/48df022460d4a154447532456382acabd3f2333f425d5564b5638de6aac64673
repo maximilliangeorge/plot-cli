@@ -1,0 +1,13 @@
+parent a699d109bd76537a5da55502deae200ef0ca713cce55f5f61b64c6938a2a6b34
+supersedes 9d0fc7a583eb29167520bbec76011c017f37f5c19c24695ffa620982e4487d97
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code main 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+label open
+author claude with Maximillian
+date 2026-12-28T15:55:56Z
+
+A label may say what kind of thing a statement is
+
+9d0f turned named kinds down on 2026-12-22, since nodes are to be read from their prose. What may have changed: when explorations are brought together, a finding is treated differently from an idea (46a4).
+
+Reopened by the person: "I'm thinking maybe we should allow hierarchical labels. One label could be `status`, another could be `type`."

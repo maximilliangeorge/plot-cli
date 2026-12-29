@@ -1,0 +1,9 @@
+parent a89757015841112f511e09c097de8ae657d1694ec6bc4a40bc1f5d110c399748
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code main 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude with Maximillian
+date 2026-12-29T13:17:45Z
+
+A pending branch that is dropped is merged into main with each of its statements replaced by one that says what was tried and why it was dropped
+
+Agreed by Maximillian on 2026-12-29, over deleting the branch's name, renaming it under a prefix, or a closing mark on the branch: the last two would have the tool know a meaning, and the first loses the record and cannot dismiss a twig. So pending keeps one meaning, not merged into main (3050), and every pending branch ends in a merge. Tried on 0.2.0 in a scratch project: the branch kept its name and its statements, each shown as superseded by the statement on main. It needs plot merge --no-ff where main has not moved, since a plain merge then takes every statement. Maximillian: the statements about what was dropped will in time sit behind digests, out of the way on main. Not settled: a lighter way to dismiss a twig.

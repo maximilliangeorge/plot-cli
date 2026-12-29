@@ -1,0 +1,10 @@
+parent 65960ebeccf8914ed8acb054bdd02d2e0a971db0bcc156acccb40d0f33deb656
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code worktree-agent-a4a6e76f6651be6d2 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+ref src/commands.ts 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude (labels-shared)
+date 2026-12-28T16:10:40Z
+
+Of the labels for something not settled, only open keeps a statement from replacing an agreed one
+
+Tried 2026-12-28 on Plot 0.2.0 in a scratch project: a statement labelled idea superseded an agreed decision without a word, and the same with open was refused. A default for ideas or doubts that does not count as open gives that guard up.

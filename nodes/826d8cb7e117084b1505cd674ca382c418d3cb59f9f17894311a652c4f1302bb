@@ -1,0 +1,9 @@
+parent 951d50afc88f497aae6921ae88f2d8bd60698230e848aa632f87291fe0cec17d
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code main 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude with Maximillian
+date 2026-12-28T15:44:10Z
+
+Plot serves divergent and convergent work alike: exploring in parallel, settling on something, then exploring again
+
+Maximillian, 2026-12-28, calling this the core of what Plot is for, if it can be made to work. The picture is a double diamond: exploration, consolidation, new exploration. He named dividing up work between agents beside it. Not shown yet: 0f9c still says that branching and merging are untested in real use, and 3011 that the skill gives no rule for when to branch.

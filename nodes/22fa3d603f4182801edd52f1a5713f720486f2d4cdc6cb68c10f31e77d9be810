@@ -1,0 +1,12 @@
+parent aa34c62a49828bea3480243511c95a54d8cb4026e1d4f0dd6c1c845c37f2ba0d
+supersedes 21f123c8349e1876f30b9bdc718a1ea9e6f249a1675b150f8ba7864455759747
+documents 5fd34b5394b0074c0cf334fd28a72d535ca4c1eb9aa82a0dd599bfa35aee1f9c
+code feat/twigs 80c395a4f1683a23383ec29f351b7b7f78316eca
+author claude with Maximillian
+date 2026-12-29T14:13:24Z
+
+About three in ten test sessions on sde-bench never open the gaggle skill, though the session-start message tells them to, so rules that stand only there do not reach them
+
+Counted in the transcripts of 2026-12-24: 22 of 81 sessions with gaggle 82a9d06 and 24 of 81 with b84d6b9, Haiku 5.5. Two more opened it only after their edit. gaggle's own benchmark shows the same pattern in sessions that wrongly superseded a statement.
+
+The same statement as 21f1, which carried the label open until 2026-12-29; its references are on that node.
