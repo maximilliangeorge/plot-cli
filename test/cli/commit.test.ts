@@ -247,25 +247,15 @@ test("status and commit name the project whose graph they use, from a subfolder 
   expect(other.ok(["context", "--brief"]).nodes).toEqual([]);
 });
 
-test("an open statement does not replace an agreed one, unless the person reopened it", () => {
+test("an open statement replaces an agreed one, and --reopen adds the person's words", () => {
   const p = plotProject();
+  const first = p.commit("The overview has a header");
   const rule = p.commit("The overview has two columns");
-  const question = p.commit("Whether the overview has a footer is not settled", "--label", "open");
   const open = ["commit", "-m", "The overview's two columns do not fit a small window", "--label", "open"];
 
-  const r = p.run([...open, "--supersedes", rule]);
-  expect(r.code).not.toBe(0);
-  expect(r.json.error.reason).toContain(`${rule} "The overview has two columns"`);
-  expect(r.json.error.hint).toContain(`leave out --supersedes ${rule}`);
-  expect(r.json.error.hint.indexOf("leave out")).toBeLessThan(r.json.error.hint.indexOf("--reopen"));
-  expect(p.run([...open, "--supersedes", rule], { text: true }).stderr).toContain("try: leave out --supersedes");
-  // Beside an open one, only the agreed one is named. Nothing was committed.
-  const both = p.run([...open, "--supersedes", question, "--supersedes", rule]);
-  expect(both.json.error.reason).not.toContain(question);
-  expect(p.ok(["status"]).statements).toBe(2);
-
-  // An open statement still replaces an open one.
-  p.ok(["commit", "-m", "Whether the overview has a footer waits for the print layout", "--label", "open", "--supersedes", question]);
+  // Without --reopen nothing is refused: a trial of what the refusal alone does.
+  p.ok(["commit", "-m", "Whether the overview has a header is not settled", "--label", "open", "--supersedes", first]);
+  expect(p.ok(["context"]).nodes.map((n: any) => n.id)).not.toContain(first);
 
   // Reopened: the person's words are in the body, after the reasoning.
   const again = p.ok([...open, "--supersedes", rule, "--body", "Seen on a small screen.", "--reopen", " not sure about two, leave it open "]).node;
@@ -296,7 +286,7 @@ test("--reopen needs words, a decision to reopen and a person", () => {
   expect(p.ok(reopen).node.supersedes).toEqual([rule]);
 });
 
-test("a merge node that is open replaces an agreed statement of either side only when reopened", () => {
+test("a merge node that is open replaces an agreed statement of either side", () => {
   const p = plotProject();
   p.commit("Start");
   p.ok(["branch", "side"]);
@@ -304,11 +294,8 @@ test("a merge node that is open replaces an agreed statement of either side only
   p.ok(["checkout", "main"]);
   p.commit("The overview has two columns");
   p.ok(["merge", "side"]);
-  const node = ["commit", "-m", "How many columns the overview has is not settled", "--label", "open", "--keep-rest"];
-  expect(p.run([...node, "--supersedes", theirs]).json.error.reason).toContain(theirs);
-  // The merge is still going on, and is finished by keeping both.
-  p.ok(node);
-  expect(p.ok(["context"]).nodes.map((n: any) => n.id)).toContain(theirs);
+  p.ok(["commit", "-m", "How many columns the overview has is not settled", "--label", "open", "--keep-rest", "--supersedes", theirs]);
+  expect(p.ok(["context"]).nodes.map((n: any) => n.id)).not.toContain(theirs);
 });
 
 test("an empty name, or the folder of a branch, is refused with a next step and makes no node", () => {

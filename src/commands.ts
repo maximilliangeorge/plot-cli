@@ -684,14 +684,8 @@ function reopened(app: App, o: CommitOpts, supersedes: string[], paths: string[]
   const agreed = (o.label ?? []).includes(OPEN)
     ? supersedes.map((id) => g.node(id)).filter((n) => !n.labels.includes(OPEN) && !n.chore && !gone.has(n.id))
     : [];
-  if (o.reopen === undefined) {
-    if (!agreed.length) return undefined;
-    const ids = agreed.map((n) => g.short(n.id));
-    throw new Refusal(
-      `an open statement does not replace an agreed one: ${agreed.map((n) => `${g.short(n.id)} "${n.statement}"`).join("; ")}`,
-      `leave out --supersedes ${ids.join(" and ")} and name ${ids.length === 1 ? "it" : "them"} in --body, since a problem or a question about a decision leaves it standing; only when the person said in this session that the decision is open again, add --reopen "<their words>"`,
-    );
-  }
+  // Without --reopen nothing is checked: a trial of what the refusal alone does.
+  if (o.reopen === undefined) return undefined;
   const words = o.reopen.trim();
   if (!words) refuse("--reopen needs the words with which the person reopened the decision", `--reopen "<their words>"`);
   if (!agreed.length) refuse("--reopen goes with --label open and --supersedes on an agreed statement", "leave out --reopen");
