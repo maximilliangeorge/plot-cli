@@ -306,9 +306,6 @@ export function pull(app: App, remoteArg: string | undefined) {
   return { type: "pull" as const, ...summary, headMoved };
 }
 
-// Labels as the skills use them. The CLI only counts `open` statements.
-const OPEN = "open";
-
 // Working documents that are reports, with the statements added to the path
 // since each was written (null when its node cannot be found).
 function reports(app: App, path: Node[]) {
@@ -321,6 +318,58 @@ function reports(app: App, path: Node[]) {
     const covered = app.graph.ancestors(at);
     return { path: b.path, at: b.node, since: path.filter((n) => !n.chore && !covered.has(n.id)).length };
   });
+}
+
+function labelCounts(ctx: Node[]): Record<string, number> {
+  const m = new Map<string, number>();
+  for (const n of ctx) for (const l of n.labels) m.set(l, (m.get(l) ?? 0) + 1);
+  return Object.fromEntries([...m].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)));
+}
+
+// A twig is a node that no branch reaches. Each end counts once, however many
+// nodes lead up to it. Those that hang from this path: the first node on the
+// way back that a branch reaches is on the path, or the path holds the end
+// itself (a detached head). One that a node on the path supersedes is dismissed.
+function twigs(app: App, path: Node[], sup: Map<string, string>): Node[] {
+  const { graph, store } = app;
+  const reached = new Set<string>();
+  for (const b of store.branchNames()) {
+    const tip = store.getBranch(b);
+    if (tip && store.hasNode(tip)) for (const id of graph.ancestors(tip)) reached.add(id);
+  }
+  const all = graph.all();
+  const parents = new Set(all.flatMap((n) => n.parents));
+  const onPath = new Set(path.map((n) => n.id));
+  const hangs = (end: Node): boolean => {
+    const seen = new Set<string>();
+    const todo = [end.id];
+    while (todo.length) {
+      const id = todo.pop()!;
+      if (seen.has(id) || !store.hasNode(id)) continue;
+      seen.add(id);
+      if (onPath.has(id)) return true;
+      if (!reached.has(id)) todo.push(...graph.node(id).parents);
+    }
+    return false;
+  };
+  return all.filter((n) => !reached.has(n.id) && !parents.has(n.id) && !sup.has(n.id) && hangs(n));
+}
+
+// A branch is pending while main does not hold its tip. Named from main, or
+// from a branch that main holds; another pending branch lists only itself
+// aside. Without a branch called main nothing is pending.
+function pending(app: App, branch: string | undefined): string[] {
+  const { graph, store } = app;
+  const main = store.getBranch("main");
+  if (!main || !store.hasNode(main)) return [];
+  const held = graph.ancestors(main);
+  return store
+    .branchNames()
+    .filter((b) => {
+      const tip = store.getBranch(b);
+      return b !== "main" && tip && store.hasNode(tip) && !held.has(tip);
+    })
+    .sort();
 }
 
 export function status(app: App) {
@@ -359,7 +408,7 @@ export function status(app: App) {
     codeSince: since ? { commit: head!.code!.commit, commits: since } : null,
     drifted: drifted.length,
     driftedFiles: new Set(drifted.map((d) => d.target)).size,
-    // What `context` shows; open statements are counted on the whole path.
+    // What `context` shows.
     statements: ctx.filter((n) => !corp.hidden.has(n.id)).length,
     corpora:
       ctx.length || corp.names.length
@@ -371,7 +420,11 @@ export function status(app: App) {
             sinceTidy: app.graph.sinceTidy(path, naked),
           }
         : null,
-    open: ctx.filter((n) => n.labels.includes(OPEN)).length,
+    // Each label in use on the statements of the context, with how many carry it. The tool
+    // attaches no meaning to any of them.
+    labels: labelCounts(ctx),
+    twigs: twigs(app, path, sup).map((n) => view(app, n, { body: false, refs: false })),
+    pending: pending(app, branch),
     reports: reports(app, path),
     unpushed: pushed ? all.filter((id) => !pushed.has(id)).length : all.length,
     everPushed: pushed !== null,
@@ -412,12 +465,13 @@ function oneLine(flag: string, value: string): string {
 
 // Makes a node on top of the head and moves the branch on. When another
 // worktree moved the branch first, the node is kept and sits off the branch.
-function makeNode(app: App, n: NewNode, documents: DocList | "head", parents2: string[] = []) {
+// A twig is saved and nothing moves: the branch and the head stay where they are.
+function makeNode(app: App, n: NewNode, documents: DocList | "head", parents2: string[] = [], twig = false) {
   const { graph, store, wt } = app;
   const head = wt.head();
   let branch = wt.branch();
   if (branch && !store.hasBranch(branch)) branch = undefined;
-  if (!branch) {
+  if (!branch && !twig) {
     const tips = store.branchNames().filter((b) => (store.getBranch(b) || undefined) === head);
     if (tips.length === 1) branch = tips[0];
     else {
@@ -449,6 +503,7 @@ function makeNode(app: App, n: NewNode, documents: DocList | "head", parents2: s
     confirms: n.confirms,
   });
   const warnings: string[] = [];
+  if (twig) return { node, branch: null, onBranch: false, changes, warnings };
   const moved = store.casBranch(branch!, head ?? "", node.id);
   if (moved) wt.setHead(node.id, branch);
   else {
@@ -516,7 +571,7 @@ export type CommitOpts = {
   take?: string[];
   confirm?: string;
   unfold?: boolean;
-  reopen?: string;
+  twig?: boolean;
 };
 
 function corpusName(name: string): string {
@@ -656,51 +711,6 @@ function alike(app: App, node: Node, listed: Set<string>) {
     .map((x) => view(app, x.n, { body: false, refs: false }));
 }
 
-// A commit lists the open statements up to this many, newest first.
-const OPEN_LISTED = 5;
-
-// The open statements in the context, listed after a commit that superseded
-// none of them, so that a result recorded without closing its proposal is
-// seen; nothing is inferred from it.
-function openAfter(app: App, node: Node) {
-  const isOpen = (n: Node) => n.labels.includes(OPEN);
-  if (node.chore || node.supersedes.some((id) => isOpen(app.graph.node(id)))) return null;
-  const open = app.graph
-    .context(app.graph.path(node.id))
-    .filter((n) => n.id !== node.id && isOpen(n))
-    .reverse();
-  if (!open.length) return null;
-  return { statements: open.length, nodes: open.slice(0, OPEN_LISTED).map((n) => view(app, n, { body: false, refs: false })) };
-}
-
-// An open statement takes the place of an agreed one only when the person said
-// that the decision is open again. Agents that found a problem with a rule
-// superseded the rule itself, which dropped it from the context. Returns the
-// person's words, for the body. A chore, and a node that something on the path
-// has superseded already, are not in the context, so nothing is lost with them.
-function reopened(app: App, o: CommitOpts, supersedes: string[], paths: string[]): string | undefined {
-  const g = app.graph;
-  const gone = new Set(paths.flatMap((id) => g.path(id)).flatMap((n) => n.supersedes));
-  const agreed = (o.label ?? []).includes(OPEN)
-    ? supersedes.map((id) => g.node(id)).filter((n) => !n.labels.includes(OPEN) && !n.chore && !gone.has(n.id))
-    : [];
-  if (o.reopen === undefined) {
-    if (!agreed.length) return undefined;
-    const ids = agreed.map((n) => g.short(n.id));
-    throw new Refusal(
-      `an open statement does not replace an agreed one: ${agreed.map((n) => `${g.short(n.id)} "${n.statement}"`).join("; ")}`,
-      `leave out --supersedes ${ids.join(" and ")} and name ${ids.length === 1 ? "it" : "them"} in --body, since a problem or a question about a decision leaves it standing; only when the person said in this session that the decision is open again, add --reopen "<their words>"`,
-    );
-  }
-  const words = o.reopen.trim();
-  if (!words) refuse("--reopen needs the words with which the person reopened the decision", `--reopen "<their words>"`);
-  if (!agreed.length) refuse("--reopen goes with --label open and --supersedes on an agreed statement", "leave out --reopen");
-  if (/\(unattended\)/i.test(app.author(o.author))) {
-    refuse("only a person reopens a decision, and the author says that none is present", `leave out --reopen and --supersedes, and name ${agreed.map((n) => g.short(n.id)).join(" and ")} in --body`);
-  }
-  return words;
-}
-
 export function commit(app: App, o: CommitOpts) {
   const statement = checkStatement(o.message);
   const warnings: string[] = [];
@@ -711,6 +721,12 @@ export function commit(app: App, o: CommitOpts) {
   }
   const supersedes = [...new Set((o.supersedes ?? []).map((s) => app.graph.resolve(s).id))];
   const merge = app.wt.mergeState();
+  if (o.twig) {
+    // A twig is one statement beside the branch: it finishes no merge and is no part of the grouping.
+    if (merge) refuse("a twig cannot finish a merge", "leave out --twig, or plot merge --abort first");
+    if (o.digest || o["digest-of"] !== undefined || o.confirm !== undefined || o.corpus?.length) refuse("a twig is in no corpus and is no digest", "leave out --twig");
+    if (!app.wt.head()) refuse("a twig hangs from a node, and this context history has none yet", `plot commit -m "<statement>"`);
+  }
   const extraParents: string[] = [];
   // A plain statement that supersedes a current digest unfolds its corpus. It
   // is refused when that brings back nodes the statement does not also
@@ -773,13 +789,12 @@ export function commit(app: App, o: CommitOpts) {
       );
     }
   }
-  const words = reopened(app, o, supersedes, [...(app.wt.head() ? [app.wt.head()!] : []), ...extraParents]);
   const refs = resolveRefs(app, o.ref ?? [], warnings);
   const r = makeNode(
     app,
     {
       statement,
-      body: words === undefined ? o.body : [o.body?.trimEnd(), `Reopened by the person: "${words}"`].filter(Boolean).join("\n\n"),
+      body: o.body,
       refs,
       supersedes,
       chore: !!o.chore || lines.confirms !== undefined,
@@ -787,8 +802,9 @@ export function commit(app: App, o: CommitOpts) {
       author: o.author,
       ...lines,
     },
-    app.wt.save(),
+    o.twig ? "head" : app.wt.save(),
     extraParents,
+    !!o.twig,
   );
   if (merge) app.wt.endMerge();
   const resting = r.node.chore ? [] : alsoResting(app, r.node);
@@ -802,7 +818,7 @@ export function commit(app: App, o: CommitOpts) {
     documents: r.changes,
     alsoResting: resting,
     alike: !r.node.chore && r.node.digest === undefined ? alike(app, r.node, new Set(resting.flatMap((f) => f.nodes.map((n) => app.graph.resolve(n.id).id)))) : [],
-    open: openAfter(app, r.node),
+    twig: !!o.twig,
     warnings: [...warnings, ...r.warnings],
   };
 }

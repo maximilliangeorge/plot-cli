@@ -19,7 +19,7 @@ Plot was called gaggle until 26 December 2026. `gaggle update`, or the install l
 In a git repository, ask your agent to "set up Plot here" (the **setup** skill), or run `plot init` yourself. Then:
 
 ```
-plot status                          # branch, head, code, drift, context, open statements
+plot status                          # branch, head, code, drift, context, twigs, pending branches
 plot commit -m "Use one store per project" --body "Why…" --ref src/store.ts
 plot context --brief                 # the agreed statements on this branch
 plot branch idea && plot commit -m "Try two stores"
@@ -89,11 +89,11 @@ A Plot branch is separate from a git branch: switching one never moves the other
 
 ### Example 1: One line of reasoning
 
-The default. Every session records on the Plot branch `main`. Something not yet agreed is recorded as a statement with the label `open`, and a later node that supersedes it settles it.
+The default. Every session records on the Plot branch `main`. Something not yet agreed is kept beside the branch on a twig, a node that no branch reaches. `plot status` counts the twigs, and a merge takes one in.
 
 ```
-plot commit -m "Drift is listed by file" --label open
-plot context --label open --brief    # what is still not agreed
+plot commit --twig -m "Drift is listed by file"
+plot merge <node>                    # once it is agreed
 ```
 
 ### Example 2: No code

@@ -42,7 +42,7 @@ Nodes are committed naked. Do not name a corpus while working, and do not digest
    - **Point at what is left out, without giving it.** "Branches that were deleted or moved on both sides have rules of their own. [p5 p9]" tells a reader when to open the corpus.
    - **Keep the reason for each rejected direction.** "Why not X" is asked often, and without the reason it costs an unfold.
    - **Keep a decision and a fact apart,** in the line as well. For a decision, say who made it. State a fact without adding what the work does or doesn't do with it today, also when a node says so: that changes, and in a digest it reads like a rule.
-   - **Name what is open.** An open statement inside a folded corpus is still counted by `status`, but nobody reads it unless the digest says it is there.
+   - **Name what is not decided.** A statement of a gap or a question inside a folded corpus is read by nobody unless the digest says it is there.
 4. Commit it, naming each node it takes:
 
 ```
@@ -101,7 +101,7 @@ plot commit --chore --label tidy -m "Tidied: <n> nodes folded, <n> left at the t
 
 Tell the person in plain words what is now behind one line, what was renamed or partitioned and how much is still shown in full, so they can object.
 
-Done when `plot status` reports no stale digest, the marker is made, and you can say for every node still at the top since the last pass why it stays: the conventions keep it there (every session needs it, it is `open`, it is being worked on), or it fits no group yet.
+Done when `plot status` reports no stale digest, the marker is made, and you can say for every node still at the top since the last pass why it stays: the conventions keep it there (every session needs it, a twig or a pending branch would replace it, it is being worked on), or it fits no group yet.
 
 ## Partitioning a digest
 
