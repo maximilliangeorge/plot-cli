@@ -139,8 +139,9 @@ The node is saved and nothing moves: the branch, the head and unsaved document e
 - **Taken:** `plot merge <node>` on the branch that takes it. Where the branch has not moved since the twig was made, it moves onto the twig and that is all. Otherwise finish as the **merge** skill says. The merge carries out what the twig supersedes.
 - **Dismissed:** `plot commit --chore -m "<node> is dismissed" --supersedes <node>`. When the reason is worth keeping, use `plot merge <node> --no-ff` instead, and finish it with a statement that supersedes the twig and says what was considered and why it was dropped. A pending branch that is dropped ends this second way, with each of its statements replaced, so that every pending branch ends in a merge.
 
-Two things are not unsettled, and are plain statements on the branch:
+Three things are not unsettled, and are plain statements on the branch:
 
+- **What the person says is not decided:** "Whether the overview gets a footer is not decided". They told you so, and it is recorded like anything else they tell you: a later session has to know that the matter is open, and must not settle it for them. Never leave it out because there is no decision to state.
 - **A gap that nobody disputes:** "Nothing tells a project that its `CLAUDE.md` section is out of date".
 - **A decision the person takes back,** as in "I am no longer sure about the two columns, leave that undecided". Their newest word holds: commit "How many columns the overview has is not decided" and supersede the decision. Only what they said in this session counts. When you suggested it and they did not answer that, the decision stands.
 
