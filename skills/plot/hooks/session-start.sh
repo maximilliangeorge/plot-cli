@@ -98,7 +98,7 @@ if [ -f "$conventions" ]; then
   echo "- Follow every statement that covers what you make or answer, also when the task does not mention it. The list runs from old to new: where two cannot both hold, the later one does. What a statement replaced is still found with plot grep <word>."
   # Without this line, sessions on a tidied history left out rules that stand
   # alone at the top between digests, most often without a word about it.
-  echo "- Before you write or change a file, go through the list once more and note each statement that covers the file, one by one: those behind a digest you opened, and those that stand alone at the top, also where you see no use in the rule. Then follow each of them. What the person asks for in this conversation comes before a recorded statement: when they say that an earlier decision no longer holds, do what they ask and record it in that statement's place. When they only ask for something that goes against one, also if they repeat it themselves, ask first."
+  echo "- Before you write or change a file, go through the list once more and note each statement that covers the file, one by one: those behind a digest you opened, and those that stand alone at the top, also where you see no use in the rule. Then follow each of them."
   echo "- When your task changes something that a recorded decision covers, and the decision was never carried out there: if what is missing is small and easy to undo, carry it out in that part, say so, and ask whether to keep it. Otherwise finish the task and ask first. Never change something the person set after that decision: ask first."
 fi
 exit 0
