@@ -56,7 +56,7 @@ Every command looks only at the head's path. Reach wider on purpose:
 
 - `plot context <branch>` or `--all` for another branch or the whole graph.
 - `plot context --with <node>` to borrow one node from elsewhere.
-- A line such as `a1b2 [digest of sync, 22 nodes] …` stands for a whole part of the reasoning, a corpus. `plot show a1b2` gives the full account; `plot corpus sync` lists the statements behind it, and `plot context --unfold sync` shows the context with them in full. A digest among them stands for a part of that part: open it the same way. Open a corpus only when your task reaches into it. The **digest** skill writes these.
+- A line such as `a1b2 [digest of sync, 22 nodes] …` stands for a whole part of the reasoning, a corpus. `plot show a1b2` gives the full account; `plot corpus sync` lists the statements behind it, and `plot context --unfold sync` shows the context with them in full. A digest among them stands for a part of that part: open it the same way. Open a corpus whenever your task reaches into it, before you start the work: a digest's line says what the part comes to and leaves out most of what its statements ask for. When the line is about the kind of thing you are about to make or answer, read the statements (`plot corpus <name>`) and follow them like any others. Leave closed only what your task does not touch. The **digest** skill writes these.
 - `plot context --label <l>` for only the statements with a label, and `--without-label <l>` to leave a label out, when the path is long and your task needs one part of it.
 - `plot grep <text>`, `plot log --label <l> --author <a> --since <node>`, `plot show <node>…` for lookups.
 - `plot diff <a> <b>` to compare two branches; `plot refs <file>` for the decisions resting on a file.
