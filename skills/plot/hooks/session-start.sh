@@ -81,7 +81,7 @@ if [ -f "$conventions" ]; then
   fi
   # Without this line, sessions read the conventions and then only searched the
   # statements, and missed what they had no word for.
-  echo "Then read every statement: plot context --brief, not cut short or filtered. A search finds only what you already thought of, and what the person said earlier may bear on your task under another word."
+  echo "Then read every statement: plot context --brief, not cut short or filtered. A search finds only what you already thought of, and what the person said earlier may bear on your task under another word. A line marked [digest of <name>, <n> nodes] stands for that many statements and gives only what they come to. When such a line is about the kind of thing you are about to make or answer, read the statements behind it before you start (plot corpus <name>), and follow them like any others."
   # These stand in the skill as well. Many sessions never open it, whatever the
   # lines above say. Without the first four, a rule that the person changed was
   # recorded beside the old one as a conflict, and later sessions, finding that
@@ -96,6 +96,9 @@ if [ -f "$conventions" ]; then
   echo "- An exception for a time ends when its reason does. Then what held before holds again: supersede the exception."
   echo "- Before you finish, record what the person decided or told you anywhere in this conversation, also when their last message is only a thank-you: decisions, plans and orders with their figures, a new figure that a recorded rule depends on, and what they said is not decided yet, as a statement that says so. Word a rule by the work it is about (\"Reports open with a summary\"), not by who was told, so that every later session follows it."
   echo "- Follow every statement that covers what you make or answer, also when the task does not mention it. The list runs from old to new: where two cannot both hold, the later one does. What a statement replaced is still found with plot grep <word>."
+  # Without this line, sessions on a tidied history left out rules that stand
+  # alone at the top between digests, most often without a word about it.
+  echo "- Before you write or change a file, go through the list once more and note each statement that covers the file, one by one: those behind a digest you opened, and those that stand alone at the top, also where you see no use in the rule. Then follow each of them."
   echo "- When your task changes something that a recorded decision covers, and the decision was never carried out there: if what is missing is small and easy to undo, carry it out in that part, say so, and ask whether to keep it. Otherwise finish the task and ask first. Never change something the person set after that decision: ask first."
 fi
 exit 0
