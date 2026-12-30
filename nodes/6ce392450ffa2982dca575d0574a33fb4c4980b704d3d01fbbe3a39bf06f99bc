@@ -1,0 +1,10 @@
+parent 577d04c286aea4533166b1d7c693f75044861b574382a151f188f5d6b20ff052
+parent 9451978a55940ea4363435c536306c2a764749dd3daad2ae33a4c8c1766aa623
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code main 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude with Maximillian
+date 2026-12-30T14:39:40Z
+
+The two sides of main hold together: what was recorded on the PC about notes and unsigned pushes stands beside the Mac's statements on setup, labels and twigs
+
+Main had moved on the PC (ee1e, 577d) and on the Mac (33 statements up to 9451) since 951d. No statement of one side goes against one of the other: 577d says a note asked for by a person goes into the context history and not into an agent's own memory, while 706f lets a project keep its docs and issues elsewhere, which is about where those live and not about notes. The working documents and the conventions are the same on both sides. Maximillian asked for the merge on 2026-12-30.
