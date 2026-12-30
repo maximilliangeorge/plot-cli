@@ -77,7 +77,7 @@ The project's docs stay where they are and are not edited. Each node **reference
    - **Today's state only**, unless the person chose a source's history. Do not invent earlier nodes in order to supersede them. A rejected direction is a statement of its own: "Not a `report` command in the CLI; a report is written by a skill."
    - **History, for the sources the person chose.** Walk the source's diffs oldest first (`git log -p --reverse --follow -- <file>`). Where a commit changes what a statement says, the old wording and the new one are two versions in a **chain**, which ends in today's statement. A statement the doc dropped with no replacement ends its chain in a statement of the rejected direction ("Not X"). Take only what the doc said at some commit, never a step between two commits, and leave out changes of wording alone, and lists or counts that only grew. A statement that never changed has no chain.
    - **Agreeing histories:** a change of mind that several chosen sources show is one chain, listed under the source that shows it most fully, with the others in parentheses. Its nodes reference every one of them, and a version's body names the commit in each source where it changed.
-   - **Open questions** become statements of the question, labelled `open`.
+   - **Open questions** become plain statements of the question: "Who writes nodes is not decided".
    - **Vocabulary** a glossary fixes is a decision too, one node per term, so a term can be superseded on its own: "Call it a node, not an entry or a record."
    - **Inferred from code:** a decision no doc states but the code shows, such as "Built with TypeScript on Bun" from `bun.lock`, is proposed marked *inferred from code*. It references the file it was read from. Descriptions of the code ("`src/cli/` holds one file per command") are never proposed: the code already says it, and they go stale with the next refactor.
    - **Agreeing sources:** a decision stated in several places is one statement, listed under the source that states it most fully, with the others in parentheses. Its node references every one of them.
@@ -137,7 +137,7 @@ The project's docs stay where they are and are not edited. Each node **reference
    ```
    PLOT_AUTHOR="claude (retrofit)" plot commit -m "<statement>" \
      --body "<the reasoning the source gives, short>. From <file>, <section>." \
-     --ref <source file>… [--label open]
+     --ref <source file>…
    ```
 
    An inferred statement references the code file and says "Inferred from code; confirmed by <person>." in its body.
@@ -148,7 +148,7 @@ The project's docs stay where they are and are not edited. Each node **reference
 
 6. **Tell the person**, in a few lines:
    - how many nodes were committed, from how many sources;
-   - the open questions again, each with its node ID, and `plot log --label open` to find them later;
+   - the open questions again, each with its node ID;
    - how each contradiction was settled;
    - the undo line from step 1, saying it deletes the whole context history, the project's conventions with it, so setup is run again afterwards;
    - a suggestion: `plot push` when there is a remote.

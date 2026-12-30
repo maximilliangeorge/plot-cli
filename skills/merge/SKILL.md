@@ -11,6 +11,14 @@ A Plot merge is manual: the tool never combines documents and cannot see that tw
 
 If your branch has no nodes of its own since the other branch split off, `plot merge <branch>` moves your branch on to the other one's tip, swaps the working documents and makes no merge node: there is nothing on your side to weigh its statements against. It prints the statements taken. Tell the person which they are, and stop here. The other branch's conventions come along with its statements: when `conventions.md` is among the documents swapped, say so, say what changed in it (`plot diff --doc conventions.md <your old head>`), and read it again. `plot merge <branch> --no-ff` asks for the manual pass anyway.
 
+## A twig, and a branch that is dropped
+
+`plot merge` takes a node in place of a branch name, which is how a twig, a node that no branch reaches, is taken or dismissed.
+
+- **Taking a twig:** `plot merge <node>` on the branch that takes it. If the branch has not moved since the twig was made, it moves onto the twig and nothing more is needed. Otherwise finish with the steps below. What the twig supersedes is then superseded on the branch.
+- **Dismissing a twig, with the reason kept:** `plot merge <node> --no-ff`, then a merge statement that supersedes the twig and says what was considered and why it was dropped. Without a reason worth keeping, a chore on the branch that supersedes the twig is enough.
+- **Dropping a pending branch:** on `main`, `plot merge <branch> --no-ff`, then supersede each of its statements with one that says what was tried and why it was dropped. `--no-ff` is needed where `main` has not moved, since a plain merge would take every statement. The branch keeps its name as the record.
+
 ## Steps
 
 1. **Start.** On the receiving branch, with no unsaved document edits: `plot merge <branch>`. It prints:

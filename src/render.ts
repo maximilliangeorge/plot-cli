@@ -29,7 +29,7 @@ type Result =
 
 export type { Result };
 
-const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+const plural = (n: number, word: string, many = `${word}s`) => `${n} ${n === 1 ? word : many}`;
 
 const short = (pin: string) => (pin === "none" ? "none" : pin.slice(0, 7));
 
@@ -199,7 +199,16 @@ export function renderText(r: Result): string {
         const stale = c.stale.length ? `, ${c.stale.length} stale (${c.stale.join(", ")})` : "";
         lines.push(`Corpora: ${plural(c.digests, "digest")}${stale}; ${plural(c.naked, "naked node")}${growth}`);
       }
-      if (r.open) lines.push(`Open: ${plural(r.open, "statement")} not agreed yet (plot context --label open --brief)`);
+      const labels = Object.entries(r.labels);
+      if (labels.length) lines.push(`Labels: ${labels.map(([l, n]) => `${l} ${n}`).join(", ")}`);
+      if (r.twigs.length) {
+        const shown = r.twigs.slice(0, 8).map((n) => n.id);
+        lines.push(`Twigs: ${plural(r.twigs.length, "node")} that no branch reaches (plot show ${shown.join(" ")}${r.twigs.length > shown.length ? " …" : ""})`);
+      }
+      if (r.pending.length) {
+        const shown = r.pending.slice(0, 8);
+        lines.push(`Pending: ${plural(r.pending.length, "branch", "branches")} not merged into main (${shown.join(", ")}${r.pending.length > shown.length ? ", …" : ""})`);
+      }
       lines.push(
         r.everPushed
           ? `Push: ${r.unpushed} node${r.unpushed === 1 ? "" : "s"} not pushed`
@@ -209,7 +218,7 @@ export function renderText(r: Result): string {
     }
     case "commit":
     case "cherry-pick": {
-      const where = r.branch ?? "off-branch";
+      const where = r.type === "commit" && r.twig ? "twig" : (r.branch ?? "off-branch");
       const lines = [`[${where} ${r.node.id}] ${r.node.statement}`];
       if (r.type === "commit") {
         if (r.merged) lines.push(`Merged ${r.merged}.`);
@@ -222,15 +231,6 @@ export function renderText(r: Result): string {
         if (r.alike.length || r.alsoResting.some((f) => f.nodes.length)) {
           lines.push(
             `If one of these can no longer hold beside ${r.node.id}, supersede it: plot commit --chore -m "<node> is replaced by ${r.node.id}" --supersedes <node>`,
-          );
-        }
-        if (r.open) {
-          const more = r.open.statements - r.open.nodes.length;
-          lines.push(
-            `Open: ${r.open.statements} statement${r.open.statements === 1 ? "" : "s"} not agreed yet${r.open.statements > 1 ? ", newest first" : ""}:`,
-            ...r.open.nodes.map((n) => `  ${n.id} ${n.statement}`),
-            ...(more > 0 ? [`  and ${more} more (plot context --label open --brief)`] : []),
-            `If ${r.node.id} settles one of these, supersede it: plot commit --chore -m "<node> is settled by ${r.node.id}" --supersedes <node>`,
           );
         }
       } else lines.push(`  from ${r.from}`);

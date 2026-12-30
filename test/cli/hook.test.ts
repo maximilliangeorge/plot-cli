@@ -260,7 +260,7 @@ test("without a conventions file of its own, a project's session-start notice na
   expect(rules[1]).toContain("--supersedes");
   expect(rules[2]).toContain("both stand");
   expect(rules[3]).toContain("worked out");
-  expect(rules[4]).toContain("--label open");
+  expect(rules[4]).toContain("plot commit --twig");
   expect(rules[8]).toContain("never carried out");
   // Without this, a session undid what the person had just set, to fit an older decision.
   expect(rules[8]).toContain("Never change something the person set after that decision");

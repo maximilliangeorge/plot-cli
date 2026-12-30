@@ -172,30 +172,6 @@ test("a long statement draws a notice and is still recorded", () => {
   expect(p.ok(["log"]).nodes).toHaveLength(2);
 });
 
-test("a commit lists the open statements, newest first, unless it supersedes one or is a chore", () => {
-  const p = plotProject();
-  expect(p.ok(["commit", "-m", "Nothing open yet"]).open).toBe(null);
-  const ids: string[] = [];
-  for (let i = 0; i < 6; i++) ids.push(p.commit(`Proposal ${i}`, "--label", "open"));
-  const out = p.ok(["commit", "-m", "The first run passed"]);
-  expect(out.open.statements).toBe(6);
-  expect(out.open.nodes.map((n: any) => n.statement)).toEqual([5, 4, 3, 2, 1].map((i) => `Proposal ${i}`));
-  // Nothing was superseded for the agent.
-  expect(p.ok(["status"]).open).toBe(6);
-  // A new open statement is not listed among the ones it might settle.
-  const fresh = p.ok(["commit", "-m", "Proposal 6", "--label", "open"]);
-  expect(fresh.open.nodes.map((n: any) => n.id)).not.toContain(fresh.node.id);
-  expect(fresh.open.statements).toBe(6);
-
-  const text = p.ok(["commit", "-m", "Another result"], { text: true });
-  expect(text).toContain("Open: 7 statements not agreed yet, newest first:");
-  expect(text).toContain("  and 2 more (plot context --label open --brief)");
-  expect(text).toContain("--supersedes <node>");
-  // A chore says nothing, and neither does a node that settles an open statement.
-  expect(p.ok(["commit", "--chore", "-m", "tidy"]).open).toBe(null);
-  expect(p.ok(["commit", "-m", "Proposal 0 is agreed", "--supersedes", ids[0]!]).open).toBe(null);
-});
-
 test("a commit lists the live statements resting on the same file, and infers nothing", () => {
   const p = plotProject();
   p.write("config.json", "{}\n");
@@ -247,68 +223,66 @@ test("status and commit name the project whose graph they use, from a subfolder 
   expect(other.ok(["context", "--brief"]).nodes).toEqual([]);
 });
 
-test("an open statement does not replace an agreed one, unless the person reopened it", () => {
+test("no label has a meaning to the tool: a labelled statement supersedes any other, and a commit lists no labelled ones", () => {
   const p = plotProject();
   const rule = p.commit("The overview has two columns");
-  const question = p.commit("Whether the overview has a footer is not settled", "--label", "open");
-  const open = ["commit", "-m", "The overview's two columns do not fit a small window", "--label", "open"];
+  const out = p.ok(["commit", "-m", "The overview's two columns do not fit a small window", "--label", "open", "--supersedes", rule]);
+  expect(out.node.supersedes).toEqual([rule]);
+  expect(out.open).toBeUndefined();
+  expect(p.ok(["commit", "-m", "Next"], { text: true })).not.toContain("Open:");
+  expect(p.run(["commit", "-m", "x", "--reopen", "words"]).code).not.toBe(0);
+});
 
-  const r = p.run([...open, "--supersedes", rule]);
-  expect(r.code).not.toBe(0);
-  expect(r.json.error.reason).toContain(`${rule} "The overview has two columns"`);
-  expect(r.json.error.hint).toContain(`leave out --supersedes ${rule}`);
-  expect(r.json.error.hint.indexOf("leave out")).toBeLessThan(r.json.error.hint.indexOf("--reopen"));
-  expect(p.run([...open, "--supersedes", rule], { text: true }).stderr).toContain("try: leave out --supersedes");
-  // Beside an open one, only the agreed one is named. Nothing was committed.
-  const both = p.run([...open, "--supersedes", question, "--supersedes", rule]);
-  expect(both.json.error.reason).not.toContain(question);
-  expect(p.ok(["status"]).statements).toBe(2);
+test("--twig saves a node beside the branch: the branch, the head and unsaved document edits stay", () => {
+  const p = plotProject();
+  const rule = p.commit("The overview has two columns");
+  p.doc("notes.md", "a draft\n");
+  const out = p.ok(["commit", "--twig", "-m", "The overview might have three columns", "--supersedes", rule]);
+  expect([out.twig, out.branch, out.onBranch, out.documents]).toEqual([true, null, false, []]);
+  expect(p.ok(["commit", "--twig", "-m", "A second twig"], { text: true })).toContain("[twig ");
+  // Nothing moved, and what the twig supersedes still stands on the branch.
+  let s = p.ok(["status"]);
+  expect([s.branch, s.head.id, s.documents.length]).toEqual(["main", rule, 1]);
+  expect(p.ok(["context"]).nodes.map((n: any) => n.id)).toEqual([rule]);
+  expect(s.twigs.map((n: any) => n.statement).sort()).toEqual(["A second twig", "The overview might have three columns"]);
+  expect(p.ok(["status"], { text: true })).toContain("Twigs: 2 nodes that no branch reaches (plot show ");
+  // The edit goes into the next ordinary commit, and the twigs still hang from the path.
+  const next = p.ok(["commit", "-m", "The overview has a header"]);
+  expect(next.documents).toHaveLength(1);
+  expect(p.ok(["status"]).twigs).toHaveLength(2);
 
-  // An open statement still replaces an open one.
-  p.ok(["commit", "-m", "Whether the overview has a footer waits for the print layout", "--label", "open", "--supersedes", question]);
-
-  // Reopened: the person's words are in the body, after the reasoning.
-  const again = p.ok([...open, "--supersedes", rule, "--body", "Seen on a small screen.", "--reopen", " not sure about two, leave it open "]).node;
-  expect(again.body).toBe('Seen on a small screen.\n\nReopened by the person: "not sure about two, leave it open"');
+  // Taken by a merge: a branch reaches it, and what it supersedes is carried out.
+  p.ok(["merge", out.node.id]);
+  p.ok(["commit", "-m", "Three columns are taken", "--keep-rest"]);
+  s = p.ok(["status"]);
+  expect(s.twigs.map((n: any) => n.statement)).toEqual(["A second twig"]);
   expect(p.ok(["context"]).nodes.map((n: any) => n.id)).not.toContain(rule);
-
-  // It is out of the context now, so naming it once more loses nothing.
-  p.ok(["commit", "-m", "One column is tried", "--label", "open", "--supersedes", rule, "--supersedes", again.id]);
+  // Dismissed by a chore that supersedes it.
+  p.ok(["commit", "--chore", "-m", "The second twig is dismissed", "--supersedes", s.twigs[0].id]);
+  expect(p.ok(["status"]).twigs).toEqual([]);
+  expect(p.ok(["status"], { text: true })).not.toContain("Twigs:");
 });
 
-test("--reopen needs words, a decision to reopen and a person", () => {
+test("a twig counts once for each end, only where it hangs from the path, and needs a node to hang from", () => {
   const p = plotProject();
-  const rule = p.commit("The overview has two columns");
-  const question = p.commit("Whether the overview has a footer is not settled", "--label", "open");
-  const open = ["commit", "-m", "How many columns the overview has is not settled", "--label", "open"];
-  const reason = (args: string[], env = {}) => {
-    const r = p.run(args, { env });
-    expect(r.code).not.toBe(0);
-    return r.json.error.reason;
-  };
-  expect(reason([...open, "--supersedes", rule, "--reopen", " "])).toContain("needs the words");
-  expect(reason([...open, "--reopen", "leave it open"])).toContain("goes with");
-  expect(reason([...open, "--supersedes", question, "--reopen", "leave it open"])).toContain("goes with");
-  expect(reason(["commit", "-m", "One column", "--supersedes", rule, "--reopen", "one"])).toContain("goes with");
-  const reopen = [...open, "--supersedes", rule, "--reopen", "leave it open"];
-  expect(reason(reopen, { PLOT_AUTHOR: "claude (unattended)" })).toContain("only a person");
-  expect(reason([...reopen, "--author", "claude (unattended)"])).toContain("only a person");
-  expect(p.ok(reopen).node.supersedes).toEqual([rule]);
-});
-
-test("a merge node that is open replaces an agreed statement of either side only when reopened", () => {
-  const p = plotProject();
+  expect(p.run(["commit", "--twig", "-m", "Too early"]).json.error.reason).toContain("hangs from a node");
   p.commit("Start");
   p.ok(["branch", "side"]);
-  const theirs = p.commit("The overview has one column");
+  p.commit("Side one");
+  p.commit("Side two");
+  p.ok(["commit", "--twig", "-m", "Beside the side branch"]);
   p.ok(["checkout", "main"]);
-  p.commit("The overview has two columns");
-  p.ok(["merge", "side"]);
-  const node = ["commit", "-m", "How many columns the overview has is not settled", "--label", "open", "--keep-rest"];
-  expect(p.run([...node, "--supersedes", theirs]).json.error.reason).toContain(theirs);
-  // The merge is still going on, and is finished by keeping both.
-  p.ok(node);
-  expect(p.ok(["context"]).nodes.map((n: any) => n.id)).toContain(theirs);
+  // Main does not hold the node the twig hangs from. The side branch is pending.
+  let s = p.ok(["status"]);
+  expect([s.twigs, s.pending]).toEqual([[], ["side"]]);
+  expect(p.ok(["status"], { text: true })).toContain("Pending: 1 branch not merged into main (side)");
+  // A branch whose name is deleted leaves its end as a twig, however many nodes lead up to it: here
+  // the end is the twig already made from it, so it is still one, and it now hangs from Start.
+  p.ok(["branch", "-d", "side"]);
+  s = p.ok(["status"]);
+  expect([s.twigs.map((n: any) => n.statement), s.pending]).toEqual([["Beside the side branch"], []]);
+  // During a merge a twig is refused, and it is no part of the grouping.
+  expect(p.run(["commit", "--twig", "-m", "x", "--corpus", "sync"]).json.error.reason).toContain("no corpus");
 });
 
 test("an empty name, or the folder of a branch, is refused with a next step and makes no node", () => {

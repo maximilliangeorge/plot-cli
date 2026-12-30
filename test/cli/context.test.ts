@@ -152,7 +152,7 @@ test("an undecided statement is still undecided after a cherry-pick", () => {
   p.ok(["checkout", "main"]);
   const copy = p.ok(["cherry-pick", src]).node;
   expect(copy.labels).toEqual(["open", "drift"]);
-  expect(p.ok(["status"]).open).toBe(1);
+  expect(p.ok(["status"]).labels).toEqual({ drift: 1, open: 1 });
   expect(p.ok(["context", "--label", "open"]).nodes.map((n: any) => n.id)).toEqual([copy.id]);
 });
 

@@ -198,22 +198,22 @@ test("status says how many code commits were made since the head node", () => {
   expect(p.ok(["status"]).codeSince).toBe(null);
 });
 
-test("status counts the statements, the open ones, and names a report only where one exists", () => {
+test("status counts the statements and each label in use, and names a report only where one exists", () => {
   const p = plotProject();
   const one = p.commit("One");
   p.commit("One, revised", "--supersedes", one);
   p.commit("tidy", "--chore");
   const q = p.commit("A question nobody settled", "--label", "open");
   let s = p.ok(["status"]);
-  expect([s.statements, s.open, s.reports]).toEqual([2, 1, []]);
+  expect([s.statements, s.labels, s.reports]).toEqual([2, { open: 1 }, []]);
   let text = p.ok(["status"], { text: true });
   expect(text).toContain("Context: 2 statements\n");
   expect(text).not.toContain("Report:");
-  expect(text).toContain("Open: 1 statement not agreed yet (plot context --label open --brief)");
-  // Settling the question takes it out of the count.
+  expect(text).toContain("Labels: open 1\n");
+  // A label counts on the statements the context shows, and the tool attaches no meaning to it.
   const at = p.commit("The question is settled", "--supersedes", q);
-  expect(p.ok(["status"]).open).toBe(0);
-  expect(p.ok(["status"], { text: true })).not.toContain("Open:");
+  expect(p.ok(["status"]).labels).toEqual({});
+  expect(p.ok(["status"], { text: true })).not.toContain("Labels:");
 
   p.doc("CONTEXT.md", `<!-- report at ${at} -->\nWhat we agree on. [${at}]\n`);
   p.commit("Write the report", "--chore");

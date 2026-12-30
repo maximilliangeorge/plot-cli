@@ -12,7 +12,7 @@ description: Record and read reasoning in a project's context history, kept by P
 What the person says in the session, and what they wrote for their agents, wins over these skills and over the project's conventions. They wrote it in `CLAUDE.md`, `AGENTS.md` or whatever file your tool loads (`GEMINI.md`, `.cursor/rules/`), for the project or for all their projects. Before you record anything, go through those instructions for a rule on it, and follow it as written:
 
 - "Ask me before you record anything": show the statement and wait, though the conventions say to commit without asking.
-- "The label `open` marks what is agreed here": use it so, though these skills use it for what is not agreed, and tell them once what stops working (`plot status` counts those as undecided, and `plot commit` refuses such a statement when it supersedes one without the label).
+- "Record proposals on `main` with the label `idea`": do so, though these skills keep an unsettled statement off `main`, and tell them once what that changes (every session then reads such a statement in the context, beside what is agreed).
 - "Correct the old node": Plot cannot edit a node. Do the nearest thing it can, a node that supersedes it, and say so.
 
 ## Talking to the person
@@ -27,7 +27,7 @@ The person does not read Plot's output and may not know its terms. When you tell
 
 ## Starting a session
 
-1. `plot status`: branch, head, unsaved documents, code, drift, context, open statements, merge in progress. The Plot plugin prints it when a session starts; run it yourself if you do not see it.
+1. `plot status`: branch, head, unsaved documents, code, drift, context, the labels in use, twigs, pending branches, merge in progress. The Plot plugin prints it when a session starts; run it yourself if you do not see it.
 2. **The project's conventions:** read `.plot/files/conventions.md` in full. They say what to record, how a statement is worded and read, and when statements are grouped. Where the project has no such file, read the defaults instead: `conventions.md` in this skill's own folder. Follow them for the whole session.
 3. **The person's own rules for the context history.** Look them up, also when you have read the files already:
 
@@ -42,7 +42,8 @@ The person does not read Plot's output and may not know its terms. When you tell
    - **Drift:** run the **drift review** skill before relying on the drifted statements.
    - **A `Report:` line saying a report is behind:** nothing your work depends on. At a natural stop, tell the person that the summary written for readers is that many statements behind, and offer to update it (the **report** skill).
    - **"Corpora: … N stale":** a digest no longer covers its part of the reasoning. Run the **digest** skill before relying on that part. Naked nodes, which are in no part yet, are not for the start of a session: see "Finishing a task".
-   - **Open:** read them (`plot context --label open --brief`) and tell the person which ones touch your task.
+   - **Twigs:** unsettled statements that hang beside your path. Read them (`plot show` with the nodes the line names) and tell the person which ones touch your task.
+   - **Pending:** Plot branches that are not merged into `main`. Look into one (`plot context <branch> --brief`) when your task touches what it is about.
    - **A merge in progress:** run the **merge** skill.
 
 Done when you have read the conventions, know which rules of the person's own go before them, and can name the head and the statements your task rests on.
@@ -64,7 +65,7 @@ Whether to open the files behind references is your call; a reference printed wi
 
 ## Conventions
 
-The conventions are the project's own, while these skills are the same everywhere. The person's instructions win over both. Where the conventions contradict how Plot works, as these skills describe it (nodes, branches, superseding, chores, the labels `open` and `tidy`, drift and the commands), follow the skill and tell the person.
+The conventions are the project's own, while these skills are the same everywhere. The person's instructions win over both. Where the conventions contradict how Plot works, as these skills describe it (nodes, branches, twigs, superseding, chores, drift and the commands), follow the skill and tell the person.
 
 Each Plot branch has its own conventions: read the file again after a `plot checkout` that swapped it. To try others, use a Plot branch, so that `main` keeps its conventions and its statements.
 
@@ -80,13 +81,13 @@ What a person asks for and what they said earlier can point to different results
 - **They say how something is, or is to be from now on, and a statement says otherwise:** their newest word holds, also when they do not mention the old one. Record it, supersede the old statement in the same commit, and tell them in half a sentence what it replaced. Do not leave both, do not record a conflict, and do not ask which one holds. "Names of variables end with `_x`, noted; that replaces `_m` from March."
 - **The request would undo a decision they do not mention, or a wrong guess is hard to take back** (it reaches other people, removes something, costs money): ask before you do that part, and give the reason the decision was made. Do the rest.
 - **The request can be read in two ways and a wrong guess is easy to undo:** take the reading that fits what they said before, do the work, and tell them what you chose and why.
-- **The task has you change something that an earlier decision is about, and the decision was never carried out there:** the person decided it already, so do not only report the gap or record it as open.
+- **The task has you change something that an earlier decision is about, and the decision was never carried out there:** the person decided it already, so do not only report the gap or record it as unsettled.
   - *What is missing is small, in the part you are changing, and easy to undo:* carry it out, in a commit of its own where you commit code, say so, and ask whether to keep it. "The footer is fixed. I also added the page number you decided on in March, since it was missing there. Shall I keep it?"
   - *It is large, hard to take back, or seen by other people:* finish the task without it, and ask whether to add it now.
   - *Something since then speaks against it,* for example somebody plainly changed that part on purpose: finish the task without it, and ask whether the decision still holds.
   - *It reaches parts that your task leaves alone:* name those and leave them.
 
-  When no person is present, carry out the small ones, say so, and leave the rest. A statement labelled `open` is not a decision.
+  When no person is present, carry out the small ones, say so, and leave the rest. A twig, or a statement on a pending branch, is not a decision.
 
 Say it near the top of your reply, in a sentence or two that they can answer with yes or no, and in their words: what they said and about when, never only a node's ID. "The dates have the day first, as you asked for in March, though your example has the month first. Is that right?" Record their answer, so that no later session asks again.
 
@@ -107,7 +108,7 @@ plot commit -m "<statement>" [--body "<why>"] [--ref <file or URL>]…
 
 When a statement replaces earlier ones, name them: `--supersedes <node>` (repeatable). The old nodes drop out of the context. The tool never infers this from wording, so a revision without `--supersedes` leaves both statements in the context, contradicting each other.
 
-**The person's newest word replaces the older one,** whether they say "from now on", call it an update, or just state it. A person seldom mentions what they said before. Two statements about the same thing that cannot both hold leave the next session with a contradiction, and it then follows neither. Two that can both hold both stand: "every report has a summary" does not replace "reports are at most two pages". Before you write `--supersedes`, ask whether somebody could follow both. If so, leave the old one out of it. What a file, a tool, somebody else or you say does not replace a statement: that is an open statement (see below).
+**The person's newest word replaces the older one,** whether they say "from now on", call it an update, or just state it. A person seldom mentions what they said before. Two statements about the same thing that cannot both hold leave the next session with a contradiction, and it then follows neither. Two that can both hold both stand: "every report has a summary" does not replace "reports are at most two pages". Before you write `--supersedes`, ask whether somebody could follow both. If so, leave the old one out of it. What a file, a tool, somebody else or you say does not replace a statement: that is an unsettled statement (see below).
 
 **When a figure changes, what was worked out from it changes too.** "The hall costs 400 an hour" replaced by 450 makes "the three hours cost 1200" wrong as well. Find what rests on the old figure (`plot grep`), work it out again and supersede it in the same commit, and tell the person the new sum. Record a sum, a quantity or a date that was worked out together with what it was worked out from, so that a later session can do this.
 
@@ -119,19 +120,32 @@ To find what your new statement replaces, look where it is likely to be, not thr
 
 **Never change a digest without first reading the nodes under it and making the change there.** A digest is a line such as `a1b2 [digest of <name>, 22 nodes] …`, and it only reports what those nodes say or what follows from them. `plot corpus <name>` lists them. Supersede the one that changed with a plain statement; Plot then reports the digest as stale, and the **digest** skill rewrites it from the nodes. `commit` refuses a plain statement that supersedes a digest while nodes under it would come back. Two cases are not a mistake: when the whole part is dropped, supersede the digest and every node under it in one statement; when a conclusion is overturned and the nodes under it still hold, add `--unfold`.
 
-### Open statements
+### Unsettled statements
 
-Some things need recording though nobody agreed to them: work that went past what the graph agreed, a finding of yours that conflicts with a statement, a question. Something new that the person says is none of these, also when it contradicts a statement: it replaces that one. Record each as a statement of the fact, labelled `open`, and supersede nothing:
+Some things need recording though nobody agreed to them: work that went past what the graph agreed, a finding of yours that conflicts with a statement, a proposal. Something new that the person says is none of these, also when it contradicts a statement: it replaces that one. An unsettled statement is kept off `main`, so that the context of every session holds only what is agreed.
+
+**One that stands alone goes on a twig,** a node that no branch reaches:
 
 ```
-plot commit -m "The prototype adds a second layout, which is not agreed" --label open --body "<what conflicts, naming the nodes>"
+plot commit --twig -m "The prototype adds a second layout" --body "<why, naming the nodes it conflicts with>" [--supersedes <the node it would replace>]
 ```
 
-Name the nodes it conflicts with in the body. Until then the agreed one holds: do what it says, and tell the person the doubt. "Not checked yet" is no reason to leave out what was decided. Both stay in the context until the person settles it, with a node that supersedes the open node and, if the decision changed, the agreed one. `plot status` counts them and `plot context --label open --brief` lists them; tell the person about each one you add.
+The node is saved and nothing moves: the branch, the head and unsaved document edits stay as they are. State the thing itself ("Drift is listed by file") and leave "proposed" out of the wording. `--supersedes` on a twig names what the statement would replace if it is taken. Until then that statement holds: do what it says, and tell the person the doubt. "Not checked yet" is no reason to leave out what was decided.
 
-`plot commit` refuses an open statement that supersedes an agreed one, since a problem with a decision, or a question about it, leaves the decision standing. The exception is a decision that the person reopens, as in "I am no longer sure about the two columns, leave that open". Then the open statement takes its place, with their words: `--supersedes <node> --label open --reopen "I am no longer sure about the two columns, leave that open"`. Only what they said in this session counts. When you suggested reopening it and they did not answer that, it stands.
+**Several that belong together go on a Plot branch of their own** (`plot branch <name>`), and so does one that needs an edit to a working document. Such a branch is pending until it is merged into `main`.
 
-A proposal is recorded the same way: state the thing itself ("Drift is listed by file"), label it `open`, and leave "proposed" out of the wording. When the person agrees, or the thing is built as proposed, commit a node that supersedes the open one and states it without the label. Until that node exists the proposal still counts as open, whatever a later statement says. After a commit that supersedes no open statement, Plot lists the open ones ("Open: …"), newest first. Read that list every time: if your node carried one out or answered it, settle it at once with the line Plot prints.
+`plot status` counts the twigs that hang from your path, with their nodes, and names the pending branches. Tell the person about each twig you add. When the person settles one, or work is built as it proposed, or a later statement answers it, end it at once, since a twig left hanging still counts:
+
+- **Taken:** `plot merge <node>` on the branch that takes it. Where the branch has not moved since the twig was made, it moves onto the twig and that is all. Otherwise finish as the **merge** skill says. The merge carries out what the twig supersedes.
+- **Dismissed:** `plot commit --chore -m "<node> is dismissed" --supersedes <node>`. When the reason is worth keeping, use `plot merge <node> --no-ff` instead, and finish it with a statement that supersedes the twig and says what was considered and why it was dropped. A pending branch that is dropped ends this second way, with each of its statements replaced, so that every pending branch ends in a merge.
+
+Three things are not unsettled, and are plain statements on the branch:
+
+- **What the person says is not decided:** "Whether the overview gets a footer is not decided". They told you so, and it is recorded like anything else they tell you: a later session has to know that the matter is open, and must not settle it for them. Never leave it out because there is no decision to state.
+- **A gap that nobody disputes:** "Nothing tells a project that its `CLAUDE.md` section is out of date".
+- **A decision the person takes back,** as in "I am no longer sure about the two columns, leave that undecided". Their newest word holds: commit "How many columns the overview has is not decided" and supersede the decision. Only what they said in this session counts. When you suggested it and they did not answer that, the decision stands.
+
+**Labels have no meaning to Plot.** `plot status` counts each label in use, and what one means is said in the project's conventions.
 
 ### Chores
 
@@ -157,7 +171,7 @@ Set the author to describe the situation, through `PLOT_AUTHOR` or `--author`:
 - New branch from here: `plot branch <name>` (the worktree moves onto it).
 - Back to an earlier point: `plot checkout <node>`, then `plot branch <name>`.
 - Switch branch: `plot checkout <branch>`. Commit or discard document edits first; checkout refuses while documents have unsaved changes.
-- Adopt one idea from another branch: `plot cherry-pick <node>`. It copies the statement, body, references and labels, not document edits, so an open statement stays open. A chore arrives as a statement without its labels. A statement labelled `conventions` is not cherry-picked, since the edit to `conventions.md` would be left behind and the statement and the file would disagree: make the same edit by hand and commit it with the same statement and label.
+- Adopt one idea from another branch: `plot cherry-pick <node>`. It copies the statement, body, references and labels, not document edits and not what the node supersedes. To take a twig, merge it instead (see Unsettled statements). A chore arrives as a statement without its labels. A statement labelled `conventions` is not cherry-picked, since the edit to `conventions.md` would be left behind and the statement and the file would disagree: make the same edit by hand and commit it with the same statement and label.
 - Join two branches: the **merge** skill.
 
 Nothing is deleted: `plot branch -d` removes only the pointer.

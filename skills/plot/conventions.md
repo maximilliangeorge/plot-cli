@@ -1,4 +1,4 @@
-<!-- conventions: Plot defaults, 2026-12-25 -->
+<!-- conventions: Plot defaults, 2026-12-29 -->
 
 # Conventions
 
@@ -32,7 +32,7 @@ When you record work after the fact (another session did it, or you did it earli
 plot commit -m "<statement>" --label backfill --ref <file> --body "Work done 2026-12-08; recorded from reading <file>."
 ```
 
-Add `--label open` as well when the work went past what was agreed. `plot log --label backfill` lists them.
+When the work went past what was agreed, record it beside the branch as a twig, with `--twig` added to the same command. `plot log --label backfill` lists them.
 
 ### Chores
 
@@ -40,10 +40,10 @@ Anything with a fact in it is not a chore, however small: a default value, where
 
 ## Wording
 
-- **Statement**: one line that stands alone when read in a list of others. Not "The hook is silent without `.plot/`" in a project with two hooks, but "The staleness hook is silent without `.plot/`". It records what is now agreed, not what you did ("Use one store per project", not "Looked at stores"). Something that exists but is not agreed, such as a question or a finding, carries the label `open`.
+- **Statement**: one line that stands alone when read in a list of others. Not "The hook is silent without `.plot/`" in a project with two hooks, but "The staleness hook is silent without `.plot/`". It records what is now agreed, not what you did ("Use one store per project", not "Looked at stores"). Something that exists but is not agreed, such as a proposal or a finding that conflicts with a statement, is kept off `main`: by itself on a twig, or on a Plot branch with the statements it belongs with. What the person says is not decided is something they told you, and is a statement like any other: "Whether the overview gets a footer is not decided".
 - **One fact per statement.** A statement is superseded whole, so one that holds five facts has to be restated in full when one of them changes, and in practice is amended instead. Not "The store is plain files, one per node, named by hash, and never changed", but four statements. `commit` prints a notice for a statement over 160 characters; split it next time.
 - **A revision supersedes what it revises,** and states the whole fact as it now stands. What the person says today about something recorded is a revision, also when they do not call it one. What can still hold beside the new statement is not revised by it and stays. What was worked out from a revised figure is revised with it. Look for the earlier statement before you commit (`plot grep <word>`) and name it with `--supersedes <node>`. Not "The store goes back to one file per node" beside the earlier statement, but one node that supersedes it: "The store holds one file per node". When only half of a statement is replaced, restate the other half without it.
-- **No status in the wording.** Never write "proposed", "next", "for now" or "agreed" into a statement: the words stay after they stop being true. Not "Proposed: drift is listed by file", but "Drift is listed by file", labelled `open` while it is a proposal; agreeing to it is a node that supersedes it.
+- **No status in the wording.** Never write "proposed", "next", "for now" or "agreed" into a statement: the words stay after they stop being true. Not "Proposed: drift is listed by file", but "Drift is listed by file", on a twig while it is a proposal; agreeing to it is a merge that takes the twig.
 - **Body**: the reasoning, alternatives dropped, open doubts. If the statement derives from a source or a premise, say so here. A source or premise may be something outside the context history, such as a file, a test run or a URL, or another node, named by ID.
 
 ## Reading
@@ -55,7 +55,7 @@ A statement whose body names no source and no premise is taken as given. Treat i
 A **digest** stands for a group of statements and shows them as one line. Digest a group when all of these hold:
 
 - **The context is too long to read at the start of a session.** `plot status` shows more than about 40 statements. Below that, nothing needs folding.
-- **The group is settled.** Its nodes have not been added to or superseded for some sessions, and no open statement sits among them. A part under active work makes its digest stale with every node, and a stale digest shows the new nodes anyway, so it saves nothing and costs a rewrite each time.
+- **The group is settled.** Its nodes have not been added to or superseded for some sessions, and no twig or pending branch would replace one of them. A part under active work makes its digest stale with every node, and a stale digest shows the new nodes anyway, so it saves nothing and costs a rewrite each time.
 - **Most sessions do not need it node by node.** Ask of the last few tasks: would each have opened this corpus? If most would, leave it in full. How the store lays out its files is read around; the rules for writing a statement are read by every session.
 - **It comes to something.** You can write one line that another line of reasoning could rest on. If the best line is "Various decisions about X", the group is a topic, not a whole, and a digest of it tells a reader nothing but to open it.
 - **Nothing a person said gets lost behind it.** What a person has said or decided stays visible: as a statement at the top, or in the digest's own line. What describes how the thing you build works folds best.
@@ -65,7 +65,7 @@ A **digest** stands for a group of statements and shows them as one line. Digest
 Leave at the top, in full:
 
 - what every session needs: the purpose, the scope, the rules for working;
-- anything labelled `open`, and the statements it conflicts with;
+- the statements that a twig or a pending branch would replace;
 - the part being worked on now;
 - recent nodes in general. Group by what the nodes are about, never by when they were made, by a label such as `backfill`, or by what the work does with them today. "Things the planner does not handle" is no group: the closing days belong with the warehouse.
 
