@@ -1,0 +1,9 @@
+parent 17b331615965428cb002202c0e0c5e7f173d5cbefef35d29404185b84001f20e
+documents 2250f1dbb3061f0761eacff2ae9e807b98d0a4530d24b905908e46543fd60c71
+code feat/steers c79c40678faf519ba3b12ce511da2377c14003c8
+author claude with Maximillian
+date 2026-12-30T14:35:19Z
+
+Not decided: Plot gets steers, a pluggable way to give an agent a tip, a warning or an error at the moment it is about to go wrong
+
+Maximillian proposed this on 2026-12-30 and has not decided it. His words: 'a customisable design primitive that allows us to nudge and steer agents at critical moments like this. We could inject steers and tips at critical moments using a hook system and this should be pluggable. We can ship our own opinionated suite, perhaps in conjunction with tags.' And: 'The steer can have log labels like warning or tip, or even error. We can gate various steps with static checks etc, enforcing certain conventions.' It came out of the work on feat/unfold: wording in the session-start message is read once, long before the moment it is about, and each sentence added there also moved sessions in places it was not meant for.

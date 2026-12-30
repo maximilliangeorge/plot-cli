@@ -1,0 +1,10 @@
+parent 88d1169fc37c87bd0dc5b7202a4a757c57b5fdb57a639f2da27c9faa8fe3b397
+documents 2250f1dbb3061f0761eacff2ae9e807b98d0a4530d24b905908e46543fd60c71
+code feat/unfold cb815d933d3fb969c88d8cb43ac05bbf7c2b060a
+ref skills/plot/hooks/session-start.sh cb815d933d3fb969c88d8cb43ac05bbf7c2b060a
+author claude with Maximillian
+date 2026-12-30T11:23:20Z
+
+The sentence that puts the person's request before a recorded statement is too loose: a session once took a rule the person quoted as leave to replace it
+
+With the sentence, sessions carry out a change of mind that they earlier stopped to confirm. But 'show that they know of it' also fits a person who repeats an earlier rule and then asks for the opposite without saying the rule no longer holds; one session replaced the rule there, where it should have asked first. A tighter wording was proposed (act only when the person says the earlier decision no longer holds, otherwise ask first) and not tried: Maximillian closed the topic on 2026-12-30. The start-message example and the digest wordings before it did as well as feat/twigs in full benchmark runs. Open for whoever merges feat/unfold: tighten the sentence, or leave it out (git commit cb815d9).

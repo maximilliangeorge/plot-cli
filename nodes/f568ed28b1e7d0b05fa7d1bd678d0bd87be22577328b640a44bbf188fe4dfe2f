@@ -1,0 +1,9 @@
+parent 0b95415773e4e4b2dceef187f64268110eb76d8ee7d7a29dd24a83a422eb4d15
+documents 2250f1dbb3061f0761eacff2ae9e807b98d0a4530d24b905908e46543fd60c71
+code feat/steers c79c40678faf519ba3b12ce511da2377c14003c8
+author claude with Maximillian
+date 2026-12-30T14:35:19Z
+
+Proposed shape of a steer: a moment, a condition, a level (tip, warning or error) and a text, with Plot's own suite as the default and a project's changes in a file the person owns
+
+Not agreed; claude's proposal in answer to Maximillian's idea. Moment: a step of a Plot command (a commit, a commit that supersedes, writing a digest) or a harness hook (session start, before a file is written). Condition: something Plot can tell without judging words, such as a flag, a count, or the label of a statement involved; labels are what make conditions cheap, since Plot cannot tell from the words that a statement is a rule. Level: a tip and a warning are printed and the command goes on; an error stops the command, which is the gate that enforces a convention. Example: at a commit with --supersedes, when the replaced statement is labelled as a rule, warn with the old statement beside the new one and ask whether both can hold. Open: whether an error may stop a session that runs with nobody present, how a project turns a shipped steer off or changes its level, and whether steers live with the conventions or in a file of their own.

@@ -1,0 +1,10 @@
+parent ee1efcde647f4f666f902424677e70a17bc7d6f8e65a497c03bd8f449351b7e4
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code main 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+ref skills/plot/SKILL.md 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude with Maximillian
+date 2026-12-29T23:15:35Z
+
+Maximillian decided that the Plot skills are to say that everything worth noting in a project with a context history is recorded there
+
+Said 2026-12-30: "plot skills need to clarify that everything belongs in plot". What led to it: asked to "make a note" of a finding about Plot, a session wrote it to the agent's own memory folder and not to the context history, and the person had to ask again. The skills say when to record a decision or what a person tells the agent, and do not say that the context history goes before an agent's own memory or notes file when a person asks for a note. The skills are not changed yet.

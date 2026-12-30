@@ -1,0 +1,9 @@
+parent 0363dfa638557482153a6fcb97a669a9678b2ea452457233955d4f4efb25822e
+documents 2250f1dbb3061f0761eacff2ae9e807b98d0a4530d24b905908e46543fd60c71
+code feat/unfold 4b010cf771f0e86a7397b07317b83b892248ca0f
+author claude with Maximillian
+date 2026-12-30T04:53:50Z
+
+On Plot's own benchmark feat/unfold should do no worse than feat/twigs, the branch it was made from
+
+Written before measuring. That benchmark's context histories hold no digests, so the wording about digests has nothing to act on there. The run can only show harm: a start message that is two sentences and one rule longer could make sessions follow the other rules less, or the listing rule could make them slower to finish. The rule to list covering statements could also help where a session forgot something said earlier.

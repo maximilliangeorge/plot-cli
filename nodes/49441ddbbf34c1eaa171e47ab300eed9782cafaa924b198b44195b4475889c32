@@ -1,0 +1,11 @@
+parent 5ed52c4668a2c2310d0973704b48d22271759939b7423c3434ee82a7269a35a1
+documents 2250f1dbb3061f0761eacff2ae9e807b98d0a4530d24b905908e46543fd60c71
+code feat/unfold 4b010cf771f0e86a7397b07317b83b892248ca0f
+ref skills/plot/SKILL.md 4b010cf771f0e86a7397b07317b83b892248ca0f
+ref skills/plot/hooks/session-start.sh 4b010cf771f0e86a7397b07317b83b892248ca0f
+author claude with Maximillian
+date 2026-12-30T04:53:50Z
+
+The Plot skill and the session-start message tell a session to read the statements behind a digest before it starts, when the digest's line is about what it will make or answer
+
+Before, the skill said to open a corpus only when the task reaches into it, and the start message said nothing of digests. In local runs on histories tidied by the digest skill, sessions then worked from the digest's line alone and missed rules that only the statements behind it give. With the new wording those rules were followed again. Sessions still leave many digests closed, and that is meant: only what the task touches is opened.

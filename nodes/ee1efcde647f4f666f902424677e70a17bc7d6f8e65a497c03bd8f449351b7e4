@@ -1,0 +1,10 @@
+parent 951d50afc88f497aae6921ae88f2d8bd60698230e848aa632f87291fe0cec17d
+documents 0bad7732e74c40ebdedf30b241604b77a0531113dafad69c9d147e5da1705349
+code main 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+ref src/kind/git.ts 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+author claude with Maximillian
+date 2026-12-29T23:15:35Z
+
+The git commit that `plot push` makes is never signed, also when `commit.gpgSign` is set
+
+Found 2026-12-30 when Maximillian asked whether Plot supports signed commits. `pushGraph` builds the commit with `git commit-tree` and passes no `-S`, and `git commit-tree` does not read `commit.gpgSign`. Checked in a scratch repository with `commit.gpgSign=true` and a signing program that always fails: `git commit` failed, `git commit-tree` wrote an unsigned commit. A remote that requires signed commits on every ref rejects the push. Nodes carry no signature either: a node's author is a plain string from `--author`, `PLOT_AUTHOR` or `git config user.name`. Passing `-S` to `commit-tree` when `commit.gpgSign` is true would sign the pushed commit; nobody has decided to build that.

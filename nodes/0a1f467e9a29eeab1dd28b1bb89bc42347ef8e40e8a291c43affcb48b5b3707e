@@ -1,0 +1,10 @@
+parent 9af804338161d74e9a6dfbc15a2fb77f564b0ec6a6fddbccdda4e90499860e2f
+documents 2250f1dbb3061f0761eacff2ae9e807b98d0a4530d24b905908e46543fd60c71
+code feat/unfold 0cabf231080688ede7555ae61a9ffa5666a2aaa2
+ref skills/plot/hooks/session-start.sh 0cabf231080688ede7555ae61a9ffa5666a2aaa2
+author claude with Maximillian
+date 2026-12-30T09:27:48Z
+
+The start message's example words a rule as what is done to each piece of work: "Every report opens with a summary"
+
+It also names the describing form ("Reports here have a summary") as the one to avoid. Before, the example was "Reports open with a summary". Sessions copied that form, and a rule worded as how things are reads to a later session as a description of existing code, so it left the rule out of new work. In trials sessions recorded rules in the doing form after the change, and later sessions followed them. A recording mistake seen once with the change, a session replacing a rule that could stand beside the new one, turned up as often without it, so it does not come from the example. The conventions keep their own example unchanged; only the start message was tried. Maximillian agreed on 2026-12-30 to carry it in if the mistake proved to be chance.

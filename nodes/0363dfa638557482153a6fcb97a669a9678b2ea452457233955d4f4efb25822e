@@ -1,0 +1,10 @@
+parent ecb60f57c0a8221f5c344b8527641295a45e08383efda43c6b7537bc59e3f750
+documents 2250f1dbb3061f0761eacff2ae9e807b98d0a4530d24b905908e46543fd60c71
+code feat/unfold 4b010cf771f0e86a7397b07317b83b892248ca0f
+ref skills/digest/SKILL.md 4b010cf771f0e86a7397b07317b83b892248ca0f
+author claude with Maximillian
+date 2026-12-30T04:53:50Z
+
+The digest skill tells the writer to state each rule as wide as its node does, in the digest's line and in its body
+
+In local runs a digest tied a rule for all code to the person it had been told to, and listed a rule for everything of a kind under one part of that kind. Sessions followed the digest's wording and broke the rule where the digest had left it out. Whether the new sentence prevents this is not shown: the one tidy pass tried with it folded no such rule.

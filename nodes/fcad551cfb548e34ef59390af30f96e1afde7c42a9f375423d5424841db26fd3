@@ -1,0 +1,9 @@
+parent f568ed28b1e7d0b05fa7d1bd678d0bd87be22577328b640a44bbf188fe4dfe2f
+documents 2250f1dbb3061f0761eacff2ae9e807b98d0a4530d24b905908e46543fd60c71
+code feat/steers c79c40678faf519ba3b12ce511da2377c14003c8
+author claude with Maximillian
+date 2026-12-30T14:35:19Z
+
+Five moments where a steer could act, each a fault that wording in the session-start message did not end
+
+Seen in trials on feat/unfold. (1) A statement replaces another: a session recording 'names end with _w' replaced the rule that names start with 'wr_', though both can hold. (2) A rule is recorded as how things are, or by who was told, and a later session reads it as a description of old code. (3) A digest is written and its line weakens a rule, 'documented' for 'comments in code'. (4) A session writes its first file while a digest its task touches is still closed. (5) The person asks for something that goes against a recorded statement, and the session either replaces the statement or stops to confirm without need. The first three happen inside Plot's commands, where Plot decides what is printed; the last two need a hook of the agent's harness. Proposed first steer to build and measure: (1), as a warning. Cautions: a steer can move sessions elsewhere and has to be measured one at a time, a weaker model may read it and carry on, and many steers at one moment become noise.

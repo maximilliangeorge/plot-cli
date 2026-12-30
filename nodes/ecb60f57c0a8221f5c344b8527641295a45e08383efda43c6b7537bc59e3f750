@@ -1,0 +1,11 @@
+parent 49441ddbbf34c1eaa171e47ab300eed9782cafaa924b198b44195b4475889c32
+documents 2250f1dbb3061f0761eacff2ae9e807b98d0a4530d24b905908e46543fd60c71
+code feat/unfold 4b010cf771f0e86a7397b07317b83b892248ca0f
+ref skills/plot/hooks/session-start.sh 4b010cf771f0e86a7397b07317b83b892248ca0f
+ref test/cli/hook.test.ts 4b010cf771f0e86a7397b07317b83b892248ca0f
+author claude with Maximillian
+date 2026-12-30T04:53:50Z
+
+The session-start message tells a session to go through the list once more before it writes a file, and to note each statement that covers the file
+
+In local runs, sessions on a tidied history left out rules that stand alone at the top between digests, most often without a word about it: the same rules were followed when the list was long and not folded. Asked to list the covering statements one by one first, sessions followed them again about as often as on the untidied history. It does not help where a session reads the rule and decides it only describes existing code: such a rule is still set aside more often on a tidied history.

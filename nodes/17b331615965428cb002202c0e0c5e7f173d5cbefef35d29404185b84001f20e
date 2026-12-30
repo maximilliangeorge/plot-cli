@@ -1,0 +1,14 @@
+parent 2af348cb46a9d4394a8058c14b95391c757494f92a83b5c7bbee2c0c999b8634
+supersedes 88d1169fc37c87bd0dc5b7202a4a757c57b5fdb57a639f2da27c9faa8fe3b397
+supersedes 2948092a50b3d593f43bf07359666175ca97e771e71f293bf49c8dc8d7ebaa88
+supersedes 747ff03c94df10dd38f8b083f49aead42f93a9217a5901a0650b50653a274768
+supersedes 2af348cb46a9d4394a8058c14b95391c757494f92a83b5c7bbee2c0c999b8634
+documents 2250f1dbb3061f0761eacff2ae9e807b98d0a4530d24b905908e46543fd60c71
+code feat/unfold c79c40678faf519ba3b12ce511da2377c14003c8
+ref skills/plot/hooks/session-start.sh c79c40678faf519ba3b12ce511da2377c14003c8
+author claude with Maximillian
+date 2026-12-30T11:32:08Z
+
+The start message says nothing about the person's request coming before a recorded statement: two wordings were tried and taken out
+
+The rule to note and follow each statement that covers a file makes a session stop now and then to confirm a change of mind that the person gave a reason for. A loose sentence (act when the person shows they know of the decision) ended that, but a session once replaced a rule the person had only repeated. A tightened one (act only when the person says the decision no longer holds, else ask first) brought the needless questions back and was not tried on the wrong replacing. A needless question is the mildest of the three faults, so Maximillian chose on 2026-12-30 to take both out. Still open: a way to end the needless question that wording alone did not give; checks at plot commit and a label for rules were talked about and not tried.

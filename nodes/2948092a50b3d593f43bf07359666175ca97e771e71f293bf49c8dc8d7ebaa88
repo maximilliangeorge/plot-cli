@@ -1,0 +1,10 @@
+parent 747ff03c94df10dd38f8b083f49aead42f93a9217a5901a0650b50653a274768
+documents 2250f1dbb3061f0761eacff2ae9e807b98d0a4530d24b905908e46543fd60c71
+code feat/unfold e962221f7c8924492ae08af14f3f0afa1eb0e997
+ref skills/plot/hooks/session-start.sh e962221f7c8924492ae08af14f3f0afa1eb0e997
+author claude with Maximillian
+date 2026-12-30T11:25:27Z
+
+A session replaces a recorded statement on the person's request only when they say the earlier decision no longer holds, and asks first when they only ask for the opposite
+
+Tightens the sentence in the start message's rule about following each statement that covers a file. 'Show that they know of it' also fitted a person who repeats an earlier rule and then asks for the opposite; a session replaced the rule there. Repeating a rule is not saying it is changed, so the sentence now names that case and tells the session to ask first. Expected on Plot's own benchmark: a change of mind is still carried out, and a request that goes against a rule the person repeats is asked about first. Maximillian asked for this on 2026-12-30, after first closing the topic.

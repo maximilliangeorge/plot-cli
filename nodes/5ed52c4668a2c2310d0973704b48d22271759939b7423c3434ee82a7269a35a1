@@ -1,0 +1,9 @@
+parent 6aabacf8a5b2c0a992b4c4f28a3466cb705e1c3112861fa6e85c93dd62acb8b8
+documents 2250f1dbb3061f0761eacff2ae9e807b98d0a4530d24b905908e46543fd60c71
+code feat/unfold 4b010cf771f0e86a7397b07317b83b892248ca0f
+author claude with Maximillian
+date 2026-12-30T04:53:50Z
+
+Maximillian decided that sessions on a tidied context history are to follow what was said as often as on an untidied one, and a small loss is acceptable
+
+Said on 2026-12-29. His words: "We should strive for full parity, nudging the agent to unfold digests as needed. 1% is acceptable." The way there is to nudge sessions to open a digest when their task needs it, not to stop folding.

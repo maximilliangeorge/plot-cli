@@ -1,0 +1,9 @@
+parent 422c8ddeafd49e9541d5595af24605b26e593464598a09c985ea086224247d8c
+documents 2250f1dbb3061f0761eacff2ae9e807b98d0a4530d24b905908e46543fd60c71
+code feat/unfold 4b010cf771f0e86a7397b07317b83b892248ca0f
+author claude with Maximillian
+date 2026-12-30T05:33:09Z
+
+In a full benchmark run feat/unfold did as well as feat/twigs, and in a small trial a tidy pass cost its sessions nothing
+
+The full run's histories hold no digests, so it shows that the longer start message did no harm: the few checks that differ do so by one try, in both directions. Read the replies behind the two tries that feat/unfold lost: in neither had the session left a rule out for want of listing it. In the trial that plays the same tests on a context history as it is and after a tidy pass, the tidied copies did no worse, on few tries. One session there opened a digest that was about its task before it started. The sentence in the digest skill about stating a rule as wide as its node does is still not shown to work.

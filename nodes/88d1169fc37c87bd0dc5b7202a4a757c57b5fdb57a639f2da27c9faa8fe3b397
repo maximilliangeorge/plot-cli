@@ -1,0 +1,10 @@
+parent 0a1f467e9a29eeab1dd28b1bb89bc42347ef8e40e8a291c43affcb48b5b3707e
+documents 2250f1dbb3061f0761eacff2ae9e807b98d0a4530d24b905908e46543fd60c71
+code feat/unfold cb815d933d3fb969c88d8cb43ac05bbf7c2b060a
+ref skills/plot/hooks/session-start.sh cb815d933d3fb969c88d8cb43ac05bbf7c2b060a
+author claude with Maximillian
+date 2026-12-30T10:19:51Z
+
+The start message says that what the person asks for in this conversation comes before a recorded statement, when they show that they know of it
+
+Added to the rule that tells a session to note and follow each statement that covers a file. With that rule alone, sessions held on to a recorded decision when the person asked for the opposite and named the reason the decision was made: they changed nothing and asked for a confirmation. The session now does what is asked and records it in the old statement's place. A person who asks without showing they know of the decision is still asked first. Expected on Plot's own benchmark: sessions carry out a change of mind as often as on feat/twigs, and still ask where the person does not know of the earlier decision. Maximillian agreed to the sentence on 2026-12-30.
