@@ -24,7 +24,7 @@ test("a path whose nodes name no corpus prints its context as before", () => {
   expect(ctx.nodes[0].corpora).toBeUndefined();
   expect(ctx.nodes[0].digestOf).toBeUndefined();
   const status = p.ok(["status"]);
-  expect(status.corpora).toEqual({ digests: 0, stale: [], naked: 2, sinceTidy: null });
+  expect(status.corpora).toEqual({ digests: 0, stale: [], unscoped: [], naked: 2, sinceTidy: null });
   expect(status.statements).toBe(2);
   expect(p.ok(["context", "--brief"], { text: true })).toMatch(/^[0-9a-f]{4,} Root idea\n[0-9a-f]{4,} Second idea\n$/);
 });
@@ -40,7 +40,7 @@ test("a digest that takes nodes folds them to its one line", () => {
   expect(p.ok(["context", "--brief"], { text: true })).toContain(`${ids.d} [digest of sync, 2 nodes] Syncing goes through one git branch`);
   const status = p.ok(["status"]);
   expect(status.statements).toBe(3);
-  expect(status.corpora).toEqual({ digests: 1, stale: [], naked: 2, sinceTidy: null });
+  expect(status.corpora).toEqual({ digests: 1, stale: [], unscoped: ["sync"], naked: 2, sinceTidy: null });
   expect(p.ok(["status"], { text: true })).toContain("Corpora: 1 digest; 2 naked nodes");
 });
 
@@ -266,7 +266,7 @@ test("commit refuses a loop of corpora, a take from another path, and options th
   const top = p.run(["commit", "-m", "The top, inside sync", "--digest", "--corpus", "sync", "--supersedes", ids.top!]);
   expect(top.json.error.reason).toContain("under itself");
 
-  expect(p.run(["commit", "-m", "x", "--take", ids.s1!]).json.error.reason).toContain("only the digest of a corpus takes nodes");
+  expect(p.run(["commit", "-m", "x", "--take", ids.s1!]).json.error.reason).toContain("only the digest or the scope of a corpus takes nodes");
   expect(p.run(["commit", "-m", "x", "--digest", "--digest-of", "sync"]).code).toBe(1);
   expect(p.run(["commit", "-m", "x", "--digest-of", "new", "--chore"]).code).toBe(1);
   expect(p.run(["commit", "-m", "x", "--corpus", "two words"]).json.error.reason).toContain("not a valid corpus name");
@@ -367,7 +367,7 @@ test("a plain statement that supersedes a digest is refused while nodes under it
   expect(statements(p.ok(["context"]))).not.toContain("Push writes two git branches");
   expect(statements(p.ok(["context"]))).toContain("Syncing goes through one git branch");
   // Superseding the node under the digest is the way.
-  expect(p.ok(["commit", "-m", "Push writes two git branches", "--supersedes", ids.s1!]).warnings).toEqual([]);
+  expect(p.ok(["commit", "-m", "Push writes two git branches", "--supersedes", ids.s1!, "--corpus", "sync"]).warnings).toEqual([]);
 
   // A new digest and a chore supersede a digest for reasons of their own.
   ({ p, ids } = withSync());

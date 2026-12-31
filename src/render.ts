@@ -61,7 +61,7 @@ function digestMark(n: C.NodeView): string {
 // A line of the context: a digest carries what it stands for, a node shown
 // from a corpus carries the corpus.
 function contextLine(n: C.NodeView): string {
-  const tag = n.digestOf !== undefined ? `[${digestMark(n)}] ` : n.corpora?.length ? `[${n.corpora.join(", ")}] ` : "";
+  const tag = n.digestOf !== undefined ? `[${digestMark(n)}] ` : n.scopeOf !== undefined ? `[scope of ${n.scopeOf}] ` : n.corpora?.length ? `[${n.corpora.join(", ")}] ` : "";
   return `${n.id} ${tag}${n.statement}${marks(n, false)}`;
 }
 
@@ -69,6 +69,7 @@ function marks(n: C.NodeView, corpora = true): string {
   const m: string[] = [];
   if (n.chore) m.push("chore");
   if (corpora && n.digestOf !== undefined) m.push(n.digestOf === null ? "digest of the top" : `digest of ${n.digestOf}`);
+  if (corpora && n.scopeOf !== undefined) m.push(`scope of ${n.scopeOf}`);
   if (corpora && n.corpora?.length) m.push(`in ${n.corpora.join(", ")}`);
   if (n.supersededBy) m.push(`superseded by ${n.supersededBy}`);
   if (n.labels.length) m.push(...n.labels.map((l) => `label: ${l}`));
@@ -97,6 +98,7 @@ function fullNode(n: C.NodeView): string {
   if (n.from) lines.push(`from ${n.from}`);
   for (const c of n.corpora ?? []) lines.push(`corpus ${c}`);
   if (n.digestOf !== undefined) lines.push(digestMark(n));
+  if (n.scopeOf !== undefined) lines.push(`scope of ${n.scopeOf}`);
   if (n.takes?.length) lines.push(`takes ${n.takes.join(" ")}`);
   if (n.confirms) lines.push(`confirms ${n.confirms}`);
   if (n.code) lines.push(`code ${n.code.branch ?? "(no branch)"} ${short(n.code.commit)}`);
@@ -106,6 +108,49 @@ function fullNode(n: C.NodeView): string {
   lines.push(`author ${n.author}`, `date ${n.date}`, "", indent(n.statement, "    "));
   if (n.body) lines.push("", indent(n.body, "    "));
   return lines.join("\n");
+}
+
+const scopeText = (c: { scopes: { statement: string }[] }) => c.scopes.map((s) => s.statement).join(" / ");
+
+// What is filed where, printed before the statements of the context. A corpus
+// that sits inside another is set in under it.
+function scopeBlock(scopes: C.CorpusScope[]): string {
+  const known = new Set(scopes.map((c) => c.name));
+  const under = (name: string | null, depth: number, above: string[]): string[] =>
+    scopes
+      .filter((c) => !above.includes(c.name) && (name === null ? !c.inside.some((x) => known.has(x)) : c.inside.includes(name)))
+      .flatMap((c) => [`${"  ".repeat(depth)}${c.name} (${c.nodes}): ${scopeText(c) || "no scope yet"}`, ...under(c.name, depth + 1, [...above, c.name])]);
+  return ["What each corpus holds. File a new statement in the one it fits best, the innermost one (--corpus <name>):", ...under(null, 1, [])].join("\n");
+}
+
+type Filed = { name: string; nodes: number; scopes: { statement: string }[]; ask: "write" | "split" | "renew" | null; statements: { id: string; statement: string }[]; others: string[] };
+
+function filedLines(f: Filed): string[] {
+  const write = `plot commit --scope-of ${f.name} -m "<what kinds of statements belong in it>"`;
+  const list = f.statements.map((n) => `    ${n.id} ${n.statement}`);
+  switch (f.ask) {
+    case "write":
+      return [
+        `Filed in ${f.name}, which has no scope yet. Write it now: ${write}`,
+        ...(f.others.length ? [`  The other corpora: ${f.others.join(", ")}`] : []),
+      ];
+    case "split":
+      return [
+        `Filed in ${f.name}, which now holds ${f.nodes} statements, too many to open for one task. Split it now: give each group that belongs together a corpus of its own inside it, and leave there only what fits no group. For each group:`,
+        `  plot commit --scope-of <name> --corpus ${f.name} --take <node> --take <node> -m "<what kinds of statements belong in it>"`,
+        "  Its statements:",
+        ...list,
+      ];
+    case "renew":
+      return [
+        `Filed in ${f.name}. Its scope says: ${scopeText(f)}`,
+        `  Filed there since the scope was written:`,
+        ...list,
+        `  If the scope does not name the kind of any of these, write it again now, covering them all: ${write}`,
+      ];
+    default:
+      return [`Filed in ${f.name}.`];
+  }
 }
 
 function docChanges(changes: { path: string; change: string }[]): string[] {
@@ -221,8 +266,9 @@ export function renderText(r: Result): string {
       if (r.corpora) {
         const c = r.corpora;
         const growth = c.sinceTidy === null ? ", not tidied yet" : c.sinceTidy ? `, ${c.sinceTidy} since the last tidy pass` : "";
+        const unscoped = c.unscoped.length ? `; ${plural(c.unscoped.length, "corpus", "corpora")} without a scope (${c.unscoped.join(", ")})` : "";
         const stale = c.stale.length ? `, ${c.stale.length} stale (${c.stale.join(", ")})` : "";
-        lines.push(`Corpora: ${plural(c.digests, "digest")}${stale}; ${plural(c.naked, "naked node")}${growth}`);
+        lines.push(`Corpora: ${plural(c.digests, "digest")}${stale}; ${plural(c.naked, "naked node")}${growth}${unscoped}`);
       }
       const labels = Object.entries(r.labels);
       if (labels.length) lines.push(`Labels: ${labels.map(([l, n]) => `${l} ${n}`).join(", ")}`);
@@ -248,6 +294,7 @@ export function renderText(r: Result): string {
       if (r.type === "commit") {
         if (r.merged) lines.push(`Merged ${r.merged}.`);
         lines.push(...docChanges(r.documents));
+        for (const f of r.filed) lines.push(...filedLines(f));
         for (const f of r.alsoResting) {
           if (f.nodes.length) lines.push(`Also resting on ${f.target}:`, ...f.nodes.map((n) => `  ${n.id} ${n.statement}`));
           else lines.push(`Also resting on ${f.target}: ${f.statements} statements (plot refs ${f.target})`);
@@ -306,6 +353,7 @@ export function renderText(r: Result): string {
       const extra = r.with.map((n) => (r.brief ? `${n.id} ${n.statement}` : nodeBlock(n)));
       if (extra.length) extra[0] = `${r.brief ? "\n" : ""}Named from elsewhere:\n${extra[0]}`;
       if (!blocks.length) blocks.push(`(no statements on ${r.scope})`);
+      if (r.scopes.length) blocks.unshift(scopeBlock(r.scopes) + (r.brief ? "\n" : ""));
       blocks.push(...extra);
       return r.page === undefined ? blocks.join(sep) : onePage(blocks, sep, r.page);
     }
@@ -316,15 +364,18 @@ export function renderText(r: Result): string {
     case "corpus-list": {
       const digests = (ds: { id: string; stale: boolean }[]) =>
         ds.length ? `digest ${ds.map((d) => `${d.id}${d.stale ? " (stale)" : ""}`).join(", ")}` : "no digest";
-      const lines = r.corpora.map(
-        (c) => `${c.name}  ${plural(c.nodes, "node")}  ${digests(c.digests)}${c.under.length ? `  under ${c.under.join(", ")}` : ""}`,
-      );
+      const lines = r.corpora.flatMap((c) => [
+        `${c.name}  ${plural(c.nodes, "node")}  ${digests(c.digests)}${c.under.length ? `  under ${c.under.join(", ")}` : ""}`,
+        ...c.scopes.map((s) => `  scope ${s.id}: ${s.statement}`),
+      ]);
       lines.push(`(the top)  ${plural(r.top.naked, "naked node")}  ${digests(r.top.digests)}`);
       return lines.join("\n");
     }
     case "corpus":
       return [
         ...(r.renamedFrom ? [`${r.renamedFrom} is now ${r.name}`] : []),
+        ...r.scopes.map(contextLine),
+        ...r.holds.map((c) => `Inside it: ${c.name} (${c.nodes}): ${scopeText(c) || "no scope yet"} (plot corpus ${c.name})`),
         ...r.digests.map(contextLine),
         ...r.nodes.map((n) => (n.digestOf !== undefined ? contextLine(n) : `${n.id} ${n.statement}${marks(n, false)}`)),
       ].join("\n");

@@ -101,8 +101,34 @@ plot commit -m "<statement>" [--body "<why>"] [--ref <file or URL>]…
 
 - **References**: the files and URLs the statement rests on. A file is pinned to the current code commit. When the file has uncommitted changes, Plot keeps a copy of what you read and checks drift against that, so you can commit a node before the code is committed. A warning about `dirty` or "not tracked by git" now appears only for a folder or a very large file, which cannot be copied: say in the body what you read. Do not reference a generated file, such as a copy of the Plot documents that a project writes into `docs/`: it changes each time it is regenerated, so the reference drifts with nothing decided. Say in the body which working document the statement rests on.
 - **Documents**: edit `.plot/files/` in place; `commit` saves every change with the node. There is no staging.
-- **Labels**: `--label <word>` to group nodes your own way. No list is enforced.
-- **Corpus**: leave it out. A node is committed in no corpus, and the **digest** skill places it later.
+- **Corpus**: `--corpus <name>` files the statement in a named group. See Filing.
+- **Labels**: `--label <word>` to mark what kind of statement it is, such as `backfill`. What it is about is its corpus. No list is enforced.
+
+### Filing
+
+A **corpus** is a named group of statements about one subject. Its **scope** is the one line that says what kinds of statements belong in it. `plot context` prints every corpus with its scope before the statements, and so does `plot corpus`.
+
+- **File each statement as you commit it:** `--corpus <name>`, the one whose scope it fits. When it is about two subjects, name both.
+- **Leave out `--corpus` only for a statement that holds for all work, whatever the subject,** such as a rule for every reply. It stays at the top, where every session sees it.
+- **Make a new corpus only when none fits.** Name it after the subject, in one word that would tell a stranger what is inside: not `plan` or `misc`. Give it a scope first, then file into it:
+
+```
+plot commit --scope-of billing -m "How customers are charged: plans, invoices, refunds"
+```
+
+- **A scope names the kinds of statements, not what they say,** and covers everything filed there, also what the name does not suggest. It stays under 250 characters. When people look the statements up by name, such as the terms of a vocabulary, the scope names each one.
+- **When Plot asks for a scope again, do it before you go on.** After some statements it shows what was filed since the scope was written. When the scope does not name the kind of one of them, write it again so that it covers all; the new one replaces the old by itself. When a statement belongs elsewhere, commit it again with the right `--corpus` and `--supersedes <the first one>`.
+- **When Plot asks you to split a corpus, split it.** One with 20 statements or more makes a session read all of them for the sake of a few. Give each group that a task would open by itself a corpus of its own inside the big one, which takes its statements out of the outer list. Group by subject, such as the rules for code, who owns what, or one of several systems, and never by date. File later statements in the innermost corpus that fits:
+
+```
+plot commit --scope-of code-rules --corpus pipeline --take a1b2 --take c3d4 -m "Rules for code in the pipeline's repositories: formatting, tests, error handling"
+```
+
+- **A statement that replaces another goes in the same corpus,** which you name again: it is not carried over.
+- **To file statements that are in no corpus,** let the scope take them: `plot commit --scope-of billing --take <node> --take <node> -m "<the scope>"`.
+- **To rename a corpus,** write its scope under the new name and supersede the old scope.
+
+A scope is not a digest. It says what belongs in the corpus and hides nothing; a digest says what the statements come to and folds them to one line, and only the **digest** skill writes one. A twig is in no corpus.
 
 ### Superseding
 

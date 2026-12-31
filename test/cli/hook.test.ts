@@ -255,17 +255,18 @@ test("without a conventions file of its own, a project's session-start notice na
   expect(out.lastIndexOf("plot context --brief")).toBeGreaterThan(out.indexOf("grep -n"));
   // After that come only the rules that a session needs even when it opens none of these files.
   const rules = out.slice(out.indexOf("Rules for every task:")).trim().split("\n");
-  expect(rules).toHaveLength(10);
+  expect(rules).toHaveLength(11);
   expect(rules[1]).toContain("newest word holds");
   expect(rules[1]).toContain("--supersedes");
   expect(rules[2]).toContain("both stand");
   expect(rules[3]).toContain("worked out");
   expect(rules[4]).toContain("plot commit --twig");
   // Without this, sessions skipped rules that stand alone between digests.
-  expect(rules[8]).toContain("Before you write or change a file");
-  expect(rules[9]).toContain("never carried out");
+  expect(rules[8]).toContain("plot commit --scope-of");
+  expect(rules[9]).toContain("Before you write or change a file");
+  expect(rules[10]).toContain("never carried out");
   // Without this, a session undid what the person had just set, to fit an older decision.
-  expect(rules[9]).toContain("Never change something the person set after that decision");
+  expect(rules[10]).toContain("Never change something the person set after that decision");
   expect(out.indexOf("Rules for every task")).toBeGreaterThan(out.lastIndexOf("plot context --brief"));
   // Once the project has its own file, only that one is named.
   p.doc("conventions.md", "# Conventions\n");

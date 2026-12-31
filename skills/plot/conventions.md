@@ -1,4 +1,4 @@
-<!-- conventions: Plot defaults, 2026-12-29 -->
+<!-- conventions: Plot defaults, 2026-12-31 -->
 
 # Conventions
 
@@ -51,6 +51,8 @@ Anything with a fact in it is not a chore, however small: a default value, where
 A statement whose body names no source and no premise is taken as given. Treat it as fact unless the person says otherwise, or a file attached to it with `--ref` has changed since: Plot reports that as drift, and the **drift review** skill checks the statement against the change. A statement that derives from a source or a premise is only as good as that source or premise.
 
 ## Grouping
+
+Each statement is filed in a **corpus**, a named group about one subject, as it is committed. A corpus has a **scope**: one line that says what kinds of statements belong in it. Only a statement that holds for all work, whatever the subject, stays in no corpus. File by what the statement is about, never by when it was made or by which task it came up in. Not "This week's plan", but "Meetings and rooms". When a scope has to join unrelated subjects with "and", it is two corpora.
 
 A **digest** stands for a group of statements and shows them as one line. Digest a group when all of these hold:
 
