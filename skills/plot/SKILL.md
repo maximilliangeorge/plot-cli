@@ -58,6 +58,7 @@ Every command looks only at the head's path. Reach wider on purpose:
 - `plot context --with <node>` to borrow one node from elsewhere.
 - A line such as `a1b2 [digest of sync, 22 nodes] …` stands for a whole part of the reasoning, a corpus. `plot show a1b2` gives the full account; `plot corpus sync` lists the statements behind it, and `plot context --unfold sync` shows the context with them in full. A digest among them stands for a part of that part: open it the same way. Open a corpus whenever your task reaches into it, before you start the work: a digest's line says what the part comes to and leaves out most of what its statements ask for. When the line is about the kind of thing you are about to make or answer, read the statements (`plot corpus <name>`) and follow them like any others. Leave closed only what your task does not touch. The **digest** skill writes these.
 - `plot context --label <l>` for only the statements with a label, and `--without-label <l>` to leave a label out, when the path is long and your task needs one part of it.
+- `billing (14, folded): …` in the list of corpora: its statements are left out, and the scope only says what kinds they are. When the task touches one of those kinds, read them: `plot corpus billing`, or several at once, `plot corpus billing visits`. For one thing, search inside: `plot grep refund --corpus billing`, which also looks in the corpora inside it.
 - `plot grep <text>`, `plot log --label <l> --author <a> --since <node>`, `plot show <node>…` for lookups.
 - `plot diff <a> <b>` to compare two branches; `plot refs <file>` for the decisions resting on a file.
 
@@ -128,7 +129,7 @@ plot commit --scope-of code-rules --corpus pipeline --take a1b2 --take c3d4 -m "
 - **To file statements that are in no corpus,** let the scope take them: `plot commit --scope-of billing --take <node> --take <node> -m "<the scope>"`.
 - **To rename a corpus,** write its scope under the new name and supersede the old scope.
 
-A scope is not a digest. It says what belongs in the corpus and hides nothing; a digest says what the statements come to and folds them to one line, and only the **digest** skill writes one. A twig is in no corpus.
+A scope is not a digest. It says what belongs in the corpus; a digest says what the statements come to and folds them to one line, and only the **digest** skill writes one. A scope hides nothing unless it is written with `--fold`, which that skill covers too. What is filed in a folded corpus is shown until its scope is written again, which folds that as well: before you do, check that none of it is a rule every session has to see. A twig is in no corpus.
 
 ### Superseding
 

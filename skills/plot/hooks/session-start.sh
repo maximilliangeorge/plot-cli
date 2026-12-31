@@ -98,6 +98,10 @@ if [ -f "$conventions" ]; then
     echo "Then read every statement: plot context --brief, as a command of its own, not cut short or filtered."
   fi
   echo "A search finds only what you already thought of, and what the person said earlier may bear on your task under another word. A line marked [digest of <name>, <n> nodes] stands for that many statements and gives only what they come to. When such a line is about the kind of thing you are about to make or answer, read the statements behind it before you start (plot corpus <name>), and follow them like any others."
+  # Said only where it applies: a folded scope tells what is filed there and nothing of what it says.
+  if "$PLOT" context --brief 2>/dev/null | grep -q '^  *[A-Za-z0-9_-]* ([0-9]*, folded): '; then
+    echo "A corpus marked folded shows only its scope, which names the kinds of statements in it and not what they say. When your task touches one of those kinds, read them before you start: plot corpus <name> <name>, or plot grep <text> --corpus <name> for one thing."
+  fi
   # These stand in the skill as well. Many sessions never open it, whatever the
   # lines above say. Without the first four, a rule that the person changed was
   # recorded beside the old one as a conflict, and later sessions, finding that

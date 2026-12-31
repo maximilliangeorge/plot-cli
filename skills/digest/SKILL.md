@@ -165,6 +165,25 @@ Use it only when both hold: the entries are parallel (each could be read without
 
 `plot commit` warns when the line passes 160 characters, as an index line often does. Keep each name short and let the warning stand. When the line no longer fits one screen line or two, the entries belong in more than one index, side by side: never partition an index, since a name moved a level down is no longer seen.
 
+## Folding under the scope alone
+
+A corpus can fold without a digest. Its scope then stands in the list of corpora, marked `folded`, and its statements are left out:
+
+```
+plot commit --scope-of billing --fold -m "<the scope>"
+```
+
+A scope says what kinds of statements are there and nothing of what they say, so a session has to open the corpus to learn anything from it. That costs less to keep than a digest, since nothing goes stale, and it hides more. Use it when all of these hold:
+
+- **The statements are looked up,** as the terms of a vocabulary, the options of a command or the record of past releases are, or they are finished work that few tasks return to.
+- **The scope leads to each of them.** A session whose task touches one would open the corpus from the scope alone. Where entries are looked up by name, the scope names each one.
+- **None is a rule or a decision that a session could break without knowing it is there.** Such a statement stays in view: commit it again outside the corpus with `--supersedes`, or give the corpus a digest whose line states it.
+- **The person agreed to it,** as with a digest.
+
+Write a digest instead when sessions need what the corpus comes to, and not only that it exists.
+
+A statement filed later is shown until the scope is written again, and a scope written again stays folded. `--unfold` beside `--scope-of` brings the statements back. To put a folded scope in the place of an index digest, supersede the digest in the same commit: `plot commit --scope-of vocabulary --fold --supersedes <digest> -m "<the scope>"`. The paragraphs of the digest's body then leave the context, so check first that each says nothing that its statement does not.
+
 ## A conclusion as a digest
 
 A digest can also stand for a line of reasoning: the nodes under it are premises, and its line is what follows from them. The tests in the conventions for which groups to digest are for summaries and do not apply here: two premises are enough, at any length of context. Write a conclusion as a digest when the premises exist to reach it, so that sessions need the conclusion and not the steps.

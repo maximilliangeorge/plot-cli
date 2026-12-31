@@ -182,3 +182,97 @@ test("writing the scope of a grown corpus again does not put off the split", () 
   }
   expect(out).toContain("Split it now");
 });
+
+test("a folded corpus shows its scope in place of its statements, and what is filed later until the scope is written again", () => {
+  const { p, scope, refunds } = withBilling();
+  const fold = p.commit("How customers are charged", "--scope-of", "billing", "--fold");
+  expect(p.ok(["show", fold]).nodes[0]).toMatchObject({ supersedes: [scope], fold: true });
+  expect(statements(p.ok(["context"]))).toEqual(["Every report opens with a summary"]);
+  const brief = p.ok(["context", "--brief"], text);
+  expect(brief).toContain("  billing (1, folded): How customers are charged\n");
+  expect(brief).toContain("plot corpus <name>");
+  expect(p.ok(["status"])).toMatchObject({ statements: 1, corpora: { folded: ["billing"] } });
+  expect(p.ok(["status"], text)).toContain("1 folded under a scope (billing)");
+  expect(p.ok(["corpus"], text)).toContain("billing  1 node  folded under its scope");
+  expect(p.ok(["corpus", "billing"], text)).toContain(`${refunds} Refunds go through support`);
+  expect(statements(p.ok(["context", "--unfold", "billing"]))).toContain("Refunds go through support");
+
+  p.commit("Plans renew each month", "--corpus", "billing");
+  expect(statements(p.ok(["context"]))).toEqual(["Every report opens with a summary", "Plans renew each month"]);
+  p.commit("How customers are charged, and when plans renew", "--scope-of", "billing");
+  expect(statements(p.ok(["context"]))).toEqual(["Every report opens with a summary"]);
+  p.commit("How customers are charged, and when plans renew", "--scope-of", "billing", "--unfold");
+  expect(statements(p.ok(["context"]))).toHaveLength(3);
+});
+
+test("a statement that replaces a folded one is shown", () => {
+  const { p, refunds } = withBilling();
+  p.commit("How customers are charged", "--scope-of", "billing", "--fold");
+  p.commit("Refunds go through the till", "--corpus", "billing", "--supersedes", refunds);
+  expect(statements(p.ok(["context"]))).toEqual(["Every report opens with a summary", "Refunds go through the till"]);
+});
+
+test("a statement in a folded corpus and in one that is not stays in the context", () => {
+  const { p } = withBilling();
+  p.commit("Invoices carry the tour date", "--corpus", "billing", "--corpus", "visits");
+  p.commit("How customers are charged", "--scope-of", "billing", "--fold");
+  expect(statements(p.ok(["context"]))).toEqual(["Every report opens with a summary", "Invoices carry the tour date"]);
+});
+
+test("asked for by a label, the context leaves out nothing that a scope folds", () => {
+  const { p } = withBilling();
+  p.commit("Invoices are sent on Mondays", "--corpus", "billing", "--label", "rule");
+  p.commit("How customers are charged", "--scope-of", "billing", "--fold");
+  expect(statements(p.ok(["context", "--label", "rule"]))).toEqual(["Invoices are sent on Mondays"]);
+});
+
+test("a folding scope takes the place of a digest, in the corpus where that lived", () => {
+  const { p, refunds } = withBilling();
+  const digest = p.commit("Support handles refunds", "--digest-of", "billing", "--corpus", "money");
+  expect(p.run(["commit", "-m", "How customers are charged", "--scope-of", "billing", "--fold"]).code).not.toBe(0);
+  expect(p.run(["commit", "-m", "How customers are charged", "--scope-of", "billing", "--supersedes", digest]).code).not.toBe(0);
+  p.commit("How customers are charged", "--scope-of", "billing", "--fold", "--supersedes", digest);
+  const billing = p.ok(["corpus"]).corpora.find((c: any) => c.name === "billing");
+  expect(billing).toMatchObject({ folded: true, nodes: 1, digests: [], under: ["money"] });
+  expect(statements(p.ok(["context"]))).toEqual(["Every report opens with a summary"]);
+  expect(p.ok(["show", refunds]).nodes[0].corpora).toEqual(["billing"]);
+});
+
+test("a corpus inside a folded one keeps its own line, digest or statements", () => {
+  const { p } = withBilling();
+  p.commit("When plans end", "--scope-of", "ending", "--corpus", "billing");
+  const n = p.commit("Plans end after a year", "--corpus", "ending");
+  p.commit("How customers are charged", "--scope-of", "billing", "--fold");
+  expect(statements(p.ok(["context"]))).toEqual(["Every report opens with a summary", "Plans end after a year"]);
+  p.commit("Every plan ends", "--digest-of", "ending", "--corpus", "billing", "--take", n);
+  p.commit("How customers are charged", "--scope-of", "billing");
+  expect(statements(p.ok(["context"]))).toEqual(["Every report opens with a summary", "Every plan ends"]);
+});
+
+test("--fold needs a scope, and not --unfold beside it", () => {
+  const { p } = withBilling();
+  expect(p.run(["commit", "-m", "x", "--fold"]).code).not.toBe(0);
+  expect(p.run(["commit", "-m", "x", "--scope-of", "billing", "--fold", "--unfold"]).code).not.toBe(0);
+});
+
+test("grep looks in the corpora that are named and those inside them, folded or not", () => {
+  const { p, refunds } = withBilling();
+  p.commit("When plans end", "--scope-of", "ending", "--corpus", "billing");
+  const ends = p.commit("Support ends a plan by letter", "--corpus", "ending");
+  p.commit("Support answers within a day");
+  p.commit("How customers are charged", "--scope-of", "billing", "--fold");
+  const ids = (...args: string[]) => p.ok(["grep", "support", ...args]).nodes.map((n: any) => n.id);
+  expect(ids()).toHaveLength(3);
+  expect(ids("--corpus", "billing")).toEqual([refunds, ends]);
+  expect(ids("--corpus", "ending")).toEqual([ends]);
+  expect(p.run(["grep", "support", "--corpus", "nowhere"]).code).not.toBe(0);
+});
+
+test("several corpora are opened with one command", () => {
+  const { p, refunds } = withBilling();
+  p.commit("Tours are at noon", "--corpus", "visits");
+  expect(p.ok(["corpus", "billing", "visits"]).corpora.map((c: any) => [c.name, c.nodes.length])).toEqual([["billing", 1], ["visits", 1]]);
+  const out = p.ok(["corpus", "billing", "visits"], text);
+  expect(out).toStartWith("billing:\n");
+  expect(out).toContain(`  ${refunds} Refunds go through support\n\nvisits:\n`);
+});
