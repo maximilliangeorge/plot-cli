@@ -327,13 +327,13 @@ test("in a clone of a remote last pushed to before the rename, the notice names 
   expect(c.ok(["status"]).head.statement).toBe("Here we are");
 });
 
-test("the session-start notice asks for a list too long for one printout in parts, by exact command", () => {
+test("the session-start notice asks for a list too long for one printout in pages, by exact command", () => {
   const p = plotProject();
   p.commit("Here we are");
-  expect(sessionStart(p.dir)).not.toContain("--part");
+  expect(sessionStart(p.dir)).not.toContain("--page");
   for (let i = 0; i < 40; i++) p.commit(`Rule ${i} ${"holds for every page of the report ".repeat(25)}`.trim());
   const out = sessionStart(p.dir);
-  expect(out).toContain("\n  plot context --brief --part 1\n  plot context --brief --part 2\n");
-  expect(out).not.toContain("--part 3");
-  expect(out.indexOf("--part 2")).toBeLessThan(out.indexOf("Rules for every task"));
+  expect(out).toContain("\n  plot context --brief --page 1\n  plot context --brief --page 2\n");
+  expect(out).not.toContain("--page 3");
+  expect(out.indexOf("--page 2")).toBeLessThan(out.indexOf("Rules for every task"));
 });

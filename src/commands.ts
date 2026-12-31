@@ -1043,7 +1043,7 @@ function byLabel(nodes: Node[], o: LabelOpts): Node[] {
 export function context(
   app: App,
   target: string | undefined,
-  o: ScopeOpts & LabelOpts & { brief?: boolean; part?: string; expand?: string; with?: string[]; unfold?: string[] },
+  o: ScopeOpts & LabelOpts & { brief?: boolean; page?: string; expand?: string; with?: string[]; unfold?: string[] },
 ) {
   const { nodes, label } = app.scope(target, o.all);
   const known = app.graph.corpora(nodes);
@@ -1068,7 +1068,7 @@ export function context(
     .map((w) => app.graph.node(app.graph.resolve(w).id))
     .filter((n) => !seen.has(n.id))
     .map((n) => view(app, n, { body: !o.brief, refs: !o.brief }));
-  return { type: "context" as const, scope: label, brief: !!o.brief, part: o.part === undefined ? undefined : Number(o.part), nodes: views, with: extra };
+  return { type: "context" as const, scope: label, brief: !!o.brief, page: o.page === undefined ? undefined : Number(o.page), nodes: views, with: extra };
 }
 
 export type LogOpts = ScopeOpts &
