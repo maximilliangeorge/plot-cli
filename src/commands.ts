@@ -777,12 +777,16 @@ function filedIn(app: App, node: Node) {
   return all.filter((c) => (corp.of.get(node.id) ?? []).includes(c.name)).map((c) => {
     // The last time somebody looked after it: its own scope, or that of a corpus inside it.
     const tended = path.findLastIndex((n) => n.scope !== undefined && (now(n.scope) === c.name || n.corpora.some((x) => now(x) === c.name)));
+    // The last time a part was split off: the first scope of a corpus inside it. A scope that is
+    // only written again does not count, or a corpus whose scope is kept up would never be split.
+    const split = path.findLastIndex((n) => n.scope !== undefined && n.corpora.some((x) => now(x) === c.name) && !n.supersedes.some((s) => app.graph.node(s).scope !== undefined));
     const mine = corp.members.get(c.name)!.filter((n) => n.digest === undefined);
-    const since = mine.filter((n) => at.get(corp.joins.get(c.name)!.get(n.id)!)! > tended);
+    const after = (i: number) => mine.filter((n) => at.get(corp.joins.get(c.name)!.get(n.id)!)! > i);
+    const since = after(tended);
     const digested = corp.digests.some((d) => d.of === c.name);
     const ask = !c.scopes.length
       ? ("write" as const)
-      : !digested && mine.length >= SPLIT_AT && since.length >= SPLIT_AGAIN
+      : !digested && mine.length >= SPLIT_AT && after(split).length >= SPLIT_AGAIN
         ? ("split" as const)
         : since.length && since.length % SCOPE_AGAIN === 0
           ? ("renew" as const)
