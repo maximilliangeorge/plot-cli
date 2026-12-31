@@ -112,23 +112,45 @@ function fullNode(n: C.NodeView): string {
 
 const scopeText = (c: { scopes: { statement: string }[] }) => c.scopes.map((s) => s.statement).join(" / ");
 
-// What is filed where, printed before the statements of the context.
+// What is filed where, printed before the statements of the context. A corpus
+// that sits inside another is set in under it.
 function scopeBlock(scopes: C.CorpusScope[]): string {
-  return [
-    "What each corpus holds. File a new statement in the one it fits (--corpus <name>):",
-    ...scopes.map((c) => `  ${c.name} (${c.nodes}): ${scopeText(c) || "no scope yet"}`),
-  ].join("\n");
+  const known = new Set(scopes.map((c) => c.name));
+  const under = (name: string | null, depth: number, above: string[]): string[] =>
+    scopes
+      .filter((c) => !above.includes(c.name) && (name === null ? !c.inside.some((x) => known.has(x)) : c.inside.includes(name)))
+      .flatMap((c) => [`${"  ".repeat(depth)}${c.name} (${c.nodes}): ${scopeText(c) || "no scope yet"}`, ...under(c.name, depth + 1, [...above, c.name])]);
+  return ["What each corpus holds. File a new statement in the one it fits best, the innermost one (--corpus <name>):", ...under(null, 1, [])].join("\n");
 }
 
-function filedLines(f: { name: string; nodes: number; scopes: { statement: string }[]; others: string[] }): string[] {
-  const write = `plot commit --scope-of ${f.name} -m "<what belongs in it>"`;
-  if (!f.scopes.length) {
-    return [
-      `Filed in ${f.name}, which has no scope yet. Say in one line what kinds of statements belong in it: ${write}`,
-      ...(f.others.length ? [`  The other corpora: ${f.others.join(", ")}`] : []),
-    ];
+type Filed = { name: string; nodes: number; scopes: { statement: string }[]; ask: "write" | "split" | "renew" | null; statements: { id: string; statement: string }[]; others: string[] };
+
+function filedLines(f: Filed): string[] {
+  const write = `plot commit --scope-of ${f.name} -m "<what kinds of statements belong in it>"`;
+  const list = f.statements.map((n) => `    ${n.id} ${n.statement}`);
+  switch (f.ask) {
+    case "write":
+      return [
+        `Filed in ${f.name}, which has no scope yet. Write it now: ${write}`,
+        ...(f.others.length ? [`  The other corpora: ${f.others.join(", ")}`] : []),
+      ];
+    case "split":
+      return [
+        `Filed in ${f.name}, which now holds ${f.nodes} statements, too many to open for one task. Split it now: give each group that belongs together a corpus of its own inside it, and leave there only what fits no group. For each group:`,
+        `  plot commit --scope-of <name> --corpus ${f.name} --take <node> --take <node> -m "<what kinds of statements belong in it>"`,
+        "  Its statements:",
+        ...list,
+      ];
+    case "renew":
+      return [
+        `Filed in ${f.name}. Its scope says: ${scopeText(f)}`,
+        `  Filed there since the scope was written:`,
+        ...list,
+        `  If the scope does not name the kind of any of these, write it again now, covering them all: ${write}`,
+      ];
+    default:
+      return [`Filed in ${f.name}.`];
   }
-  return [`Filed in ${f.name}, which holds: ${scopeText(f)}`, `  If that leaves out what this statement is about, and it does belong there, widen the scope: ${write}`];
 }
 
 function docChanges(changes: { path: string; change: string }[]): string[] {
@@ -353,6 +375,7 @@ export function renderText(r: Result): string {
       return [
         ...(r.renamedFrom ? [`${r.renamedFrom} is now ${r.name}`] : []),
         ...r.scopes.map(contextLine),
+        ...r.holds.map((c) => `Inside it: ${c.name} (${c.nodes}): ${scopeText(c) || "no scope yet"} (plot corpus ${c.name})`),
         ...r.digests.map(contextLine),
         ...r.nodes.map((n) => (n.digestOf !== undefined ? contextLine(n) : `${n.id} ${n.statement}${marks(n, false)}`)),
       ].join("\n");

@@ -158,13 +158,14 @@ function view(app: App, n: Node, o: ViewOpts = {}): NodeView {
   return v;
 }
 
-export type CorpusScope = { name: string; nodes: number; scopes: { id: string; statement: string }[] };
+export type CorpusScope = { name: string; inside: string[]; nodes: number; scopes: { id: string; statement: string }[] };
 
 // The corpora that hold a statement or have a scope or a digest, each with what belongs in it.
 function corpusScopes(app: App, corp: Corpora): CorpusScope[] {
   return corp.names
     .map((name) => ({
       name,
+      inside: corp.inside.get(name) ?? [],
       nodes: corp.members.get(name)!.length,
       scopes: (corp.scopes.get(name) ?? []).map((n) => ({ id: app.graph.short(n.id), statement: n.statement })),
     }))
@@ -608,7 +609,7 @@ function corpusLines(app: App, o: CommitOpts, supersedes: string[], parents: str
   const digest = o.digest ? TOP : o["digest-of"] !== undefined ? corpusName(o["digest-of"]) : undefined;
   let scope = o["scope-of"] !== undefined ? corpusName(o["scope-of"]) : undefined;
   if (scope !== undefined) {
-    if (digest !== undefined || corpora.length) refuse("--scope-of describes one corpus, and goes with no --corpus and no digest", `plot commit --scope-of ${scope} -m "<what belongs in it>"`);
+    if (digest !== undefined) refuse("a scope is no digest: a corpus can have both, each in a commit of its own", `plot commit --scope-of ${scope} -m "<what belongs in it>"`);
     if (o.chore) refuse("a scope is no chore: later sessions read it", "leave out --chore");
   }
   if (digest !== undefined && o.chore) refuse("a digest is a statement, not a chore", "leave out --chore");
@@ -636,6 +637,11 @@ function corpusLines(app: App, o: CommitOpts, supersedes: string[], parents: str
     const named = g.renames([...nodes, it]).get(scope) ?? scope;
     for (const n of before.scopes.get(named) ?? []) if (!supersedes.includes(n.id)) supersedes.push(n.id);
     for (const [of, ns] of before.scopes) if (of !== named && ns.some((n) => supersedes.includes(n.id))) warnings.push(`${of} is now ${named}`);
+    // It stays inside the corpus it was in, unless it is put elsewhere on purpose.
+    if (!corpora.length) {
+      const at = supersedes.flatMap((s) => g.node(s).corpora).map((c) => before.renamed.get(c) ?? c);
+      corpora = [...new Set(at)].filter((c) => c !== named);
+    }
     // Kept under the current name: an old one would rename the corpus back.
     scope = named;
   } else if (digest !== undefined) {
@@ -665,8 +671,8 @@ function corpusLines(app: App, o: CommitOpts, supersedes: string[], parents: str
   const loop = g.corpusLoop(after);
   if (loop !== undefined && g.corpusLoop(before) === undefined) {
     refuse(
-      `this would put ${place(loop)} under itself: each digest would make the other stale forever`,
-      "place the digest in a corpus that does not sit under its own",
+      `this would put ${place(loop)} under itself${scope === undefined ? ": each digest would make the other stale forever" : ""}`,
+      `place the ${scope === undefined ? "digest" : "scope"} in a corpus that does not sit under its own`,
     );
   }
   const known = new Set(g.digestClashes(before).map((c) => `${c.of} ${c.place}`));
@@ -751,14 +757,44 @@ function alike(app: App, node: Node, listed: Set<string>) {
     .map((x) => view(app, x.n, { body: false, refs: false }));
 }
 
-// Where the new statement was filed, with what belongs there, so that one in
-// the wrong place, or one the scope says nothing of, is seen at once.
+// A corpus with this many statements of its own is too much to open for one task.
+const SPLIT_AT = 20;
+// It is not asked for again until this many more were filed.
+const SPLIT_AGAIN = 10;
+// A scope is asked for again each time this many were filed since it was written.
+const SCOPE_AGAIN = 5;
+
+// Where the new statement was filed, and what the corpus needs, if anything.
+// Printed after every commit, the scope alone was passed over, so the ask
+// comes only now and then and shows the statements it is about.
 function filedIn(app: App, node: Node) {
-  if (node.chore || !node.corpora.length) return [];
-  const corp = app.graph.corpora(app.graph.path(node.id));
+  if (node.chore || !node.corpora.length || node.scope !== undefined) return [];
+  const path = app.graph.path(node.id);
+  const corp = app.graph.corpora(path);
   const all = corpusScopes(app, corp);
-  const mine = corp.of.get(node.id) ?? [];
-  return all.filter((c) => mine.includes(c.name)).map((c) => ({ ...c, others: c.scopes.length ? [] : all.filter((x) => x !== c).map((x) => x.name) }));
+  const at = new Map(path.map((n, i) => [n.id, i]));
+  const now = (c: string) => corp.renamed.get(c) ?? c;
+  return all.filter((c) => (corp.of.get(node.id) ?? []).includes(c.name)).map((c) => {
+    // The last time somebody looked after it: its own scope, or that of a corpus inside it.
+    const tended = path.findLastIndex((n) => n.scope !== undefined && (now(n.scope) === c.name || n.corpora.some((x) => now(x) === c.name)));
+    const mine = corp.members.get(c.name)!.filter((n) => n.digest === undefined);
+    const since = mine.filter((n) => at.get(corp.joins.get(c.name)!.get(n.id)!)! > tended);
+    const digested = corp.digests.some((d) => d.of === c.name);
+    const ask = !c.scopes.length
+      ? ("write" as const)
+      : !digested && mine.length >= SPLIT_AT && since.length >= SPLIT_AGAIN
+        ? ("split" as const)
+        : since.length && since.length % SCOPE_AGAIN === 0
+          ? ("renew" as const)
+          : null;
+    const about = ask === "split" ? mine : ask === "renew" ? since : [];
+    return {
+      ...c,
+      ask,
+      statements: about.map((n) => ({ id: app.graph.short(n.id), statement: n.statement })),
+      others: ask === "write" ? all.filter((x) => x.name !== c.name).map((x) => x.name) : [],
+    };
+  });
 }
 
 export function commit(app: App, o: CommitOpts) {
@@ -1211,7 +1247,9 @@ export function corpus(app: App, name: string | undefined) {
         scopes: (corp.scopes.get(c) ?? []).map((n) => ({ id: g.short(n.id), statement: n.statement })),
         nodes: corp.members.get(c)!.length,
         digests: digestsOf(c),
-        under: [...new Set(corp.digests.filter((d) => d.of === c).flatMap((d) => d.places))].map(place),
+        under: [...new Set([...corp.digests.filter((d) => d.of === c).flatMap((d) => d.places), ...(corp.inside.get(c) ?? [])])]
+          .filter((x, _, all) => x !== TOP || all.length === 1)
+          .map(place),
       })),
       top: { naked: corp.members.get(TOP)!.filter((n) => n.digest === undefined).length, digests: digestsOf(TOP) },
     };
@@ -1224,6 +1262,8 @@ export function corpus(app: App, name: string | undefined) {
     name,
     renamedFrom: asked === name ? undefined : asked,
     scopes: (corp.scopes.get(name) ?? []).map((n) => view(app, n, { body: false, refs: false, corp })),
+    // The corpora inside it, whose statements are not listed here.
+    holds: corpusScopes(app, corp).filter((c) => c.inside.includes(name!)),
     digests: corp.digests.filter((d) => d.of === name).map((d) => view(app, d.node, { body: false, refs: false, corp })),
     nodes: corp.members.get(name)!.map((n) => view(app, n, { body: false, refs: false, corp })),
   };

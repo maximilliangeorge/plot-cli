@@ -26,11 +26,11 @@ test("the scopes stand before the statements, and are no statement themselves", 
   expect(status.corpora).toEqual({ digests: 0, stale: [], unscoped: [], naked: 1, sinceTidy: null });
 });
 
-test("a commit into a corpus prints its scope, and asks for one where there is none", () => {
+test("a commit into a corpus says where it was filed, and asks for a scope where there is none", () => {
   const { p } = withBilling();
   const out = p.ok(["commit", "-m", "Plans renew each month", "--corpus", "billing"], text);
-  expect(out).toContain("Filed in billing, which holds: How customers are charged: plans, invoices, refunds");
-  expect(out).toContain("plot commit --scope-of billing");
+  expect(out).toContain("Filed in billing.\n");
+  expect(out).not.toContain("--scope-of");
   const fresh = p.ok(["commit", "-m", "Tours are at noon", "--corpus", "visits"], text);
   expect(fresh).toContain("Filed in visits, which has no scope yet");
   expect(fresh).toContain("The other corpora: billing");
@@ -87,7 +87,8 @@ test("what a scope cannot go with is refused", () => {
   const { p, scope, refunds } = withBilling();
   const reason = (...a: string[]) => p.run(["commit", "-m", "x", ...a]).json.error.reason;
   expect(reason("--scope-of", "a b")).toContain("not a valid corpus name");
-  expect(reason("--scope-of", "billing", "--corpus", "visits")).toContain("describes one corpus");
+  expect(reason("--scope-of", "billing", "--digest-of", "visits")).toContain("a scope is no digest");
+  expect(reason("--scope-of", "billing", "--corpus", "billing")).toContain("under itself");
   expect(reason("--scope-of", "billing", "--chore")).toContain("a scope is no chore");
   expect(reason("--scope-of", "billing", "--twig")).toContain("a twig is in no corpus");
   expect(reason("--scope-of", "billing", "--supersedes", refunds)).toContain("is no scope");
@@ -113,4 +114,60 @@ test("a replacement that leaves the corpus draws a notice", () => {
   expect(r.json.warnings.join()).toContain("was filed in billing");
   const q = p.run(["commit", "-m", "Refunds go through a form", "--supersedes", r.json.node.id, "--corpus", "billing"]);
   expect(q.json.warnings).toEqual([]);
+});
+
+test("a corpus inside another takes statements out of it, and stays there when its scope is written again", () => {
+  const { p, refunds } = withBilling();
+  p.commit("Plans renew each month", "--corpus", "billing");
+  p.commit("What happens when money goes back", "--scope-of", "refunds", "--corpus", "billing", "--take", refunds);
+  expect(p.ok(["show", refunds]).nodes[0].corpora).toEqual(["refunds"]);
+  const brief = p.ok(["context", "--brief"], text);
+  expect(brief).toContain("\n  billing (1): How customers are charged: plans, invoices, refunds\n    refunds (1): What happens when money goes back\n");
+  expect(brief).toContain(`${refunds} [refunds] Refunds`);
+  p.commit("Who gets money back, and how", "--scope-of", "refunds");
+  const list = p.ok(["corpus"]);
+  expect(list.corpora.map((c: any) => [c.name, c.nodes, c.under])).toEqual([["billing", 1, []], ["refunds", 1, ["billing"]]]);
+  const outer = p.ok(["corpus", "billing"], text);
+  expect(outer).toContain("Inside it: refunds (1): Who gets money back, and how (plot corpus refunds)");
+  expect(outer).not.toContain("Refunds go through support");
+  // The two cannot sit inside each other.
+  expect(p.run(["commit", "-m", "x", "--scope-of", "billing", "--corpus", "refunds"]).json.error.reason).toContain("under itself");
+});
+
+test("a corpus with twenty statements asks to be split until somebody does, and then is quiet", () => {
+  const { p } = withBilling();
+  const file = (i: number) => p.ok(["commit", "-m", `Price number ${i} is fixed`, "--corpus", "billing"], text);
+  const outs = Array.from({ length: 20 }, (_, i) => file(i));
+  // One statement was there: the nineteenth here is the twentieth.
+  expect(outs.findIndex((o) => o.includes("Split it now"))).toBe(18);
+  expect(outs[18]).toContain("now holds 20 statements");
+  expect(outs[18]).toContain("Refunds go through support");
+  expect(outs[19]).toContain("Split it now");
+  const some = p.ok(["corpus", "billing"]).nodes.slice(1, 4).flatMap((n: any) => ["--take", n.id]);
+  p.ok(["commit", "-m", "Fixed prices", "--scope-of", "prices", "--corpus", "billing", ...some]);
+  expect(file(20)).not.toContain("Split it now");
+});
+
+test("a scope is asked for again after every five statements filed since it was written, which are shown", () => {
+  const { p } = withBilling();
+  const file = (i: number) => p.ok(["commit", "-m", `Price number ${i} is fixed`, "--corpus", "billing"], text);
+  const outs = [1, 2, 3, 4].map(file);
+  expect(outs.map((o) => o.includes("Its scope says"))).toEqual([false, false, false, true]);
+  expect(outs[3]).toContain("Refunds go through support");
+  p.commit("How customers are charged, and all prices", "--scope-of", "billing");
+  expect([5, 6, 7, 8].map(file).some((o) => o.includes("Its scope says"))).toBe(false);
+  const next = file(9);
+  expect(next).toContain("Its scope says: How customers are charged, and all prices");
+  expect(next).toContain("Price number 5 is fixed");
+  expect(next).not.toContain("Refunds go through support");
+});
+
+test("a digest of the outer corpus goes on holding its own statements when a part of it is taken inside", () => {
+  const { p, refunds } = withBilling();
+  const plans = p.commit("Plans renew each month", "--corpus", "billing");
+  p.commit("Customers are charged monthly", "--digest-of", "billing", "--take", refunds, "--take", plans);
+  p.commit("What happens when money goes back", "--scope-of", "refunds", "--corpus", "billing", "--take", refunds);
+  const shown = statements(p.ok(["context"]));
+  expect(shown).toContain("Refunds go through support");
+  expect(shown).not.toContain("Plans renew each month");
 });

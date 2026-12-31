@@ -117,7 +117,13 @@ plot commit --scope-of billing -m "How customers are charged: plans, invoices, r
 ```
 
 - **A scope names the kinds of statements, not what they say,** and covers everything filed there, also what the name does not suggest. It stays under 250 characters. When people look the statements up by name, such as the terms of a vocabulary, the scope names each one.
-- **After each commit Plot prints the scope of the corpus you filed in.** Compare the two. When the scope leaves out what your statement is about and the statement does belong there, write the scope again; the new one replaces the old by itself. When the statement belongs elsewhere, commit it again with the right `--corpus` and `--supersedes <the first one>`.
+- **When Plot asks for a scope again, do it before you go on.** After some statements it shows what was filed since the scope was written. When the scope does not name the kind of one of them, write it again so that it covers all; the new one replaces the old by itself. When a statement belongs elsewhere, commit it again with the right `--corpus` and `--supersedes <the first one>`.
+- **When Plot asks you to split a corpus, split it.** One with 20 statements or more makes a session read all of them for the sake of a few. Give each group that a task would open by itself a corpus of its own inside the big one, which takes its statements out of the outer list. Group by subject, such as the rules for code, who owns what, or one of several systems, and never by date. File later statements in the innermost corpus that fits:
+
+```
+plot commit --scope-of code-rules --corpus pipeline --take a1b2 --take c3d4 -m "Rules for code in the pipeline's repositories: formatting, tests, error handling"
+```
+
 - **A statement that replaces another goes in the same corpus,** which you name again: it is not carried over.
 - **To file statements that are in no corpus,** let the scope take them: `plot commit --scope-of billing --take <node> --take <node> -m "<the scope>"`.
 - **To rename a corpus,** write its scope under the new name and supersede the old scope.

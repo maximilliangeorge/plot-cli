@@ -32,7 +32,8 @@ export type NodeData = {
   corpora: string[];
   // Set on a digest: the corpus it stands for, TOP for the digest of the top.
   digest?: string;
-  // Set on a scope: the corpus whose statements it describes.
+  // Set on a scope: the corpus whose statements it describes. The corpora a
+  // scope names are the ones its corpus sits inside; it is in none itself.
   scope?: string;
   // On a digest or a scope: the nodes it places in its corpus.
   takes: string[];
@@ -74,6 +75,10 @@ export type Corpora = {
   // Corpus → its current scope. More than one only after a merge of two
   // branches that each wrote one; the next scope replaces them all.
   scopes: Map<string, Node[]>;
+  // Corpus → the corpora it sits inside.
+  inside: Map<string, string[]>;
+  // Corpus → node → the node at whose commit it joined.
+  joins: Map<string, Map<string, string>>;
   // Nodes the context leaves out, because digests stand for them.
   hidden: Set<string>;
 };
@@ -427,7 +432,8 @@ export class Graph {
       if (!m.has(id)) m.set(id, at);
     };
     for (const n of nodes) {
-      for (const c of n.corpora) join(now(c), n.id, n.id);
+      if (n.scope === undefined) for (const c of n.corpora) join(now(c), n.id, n.id);
+      else for (const c of n.corpora) if (!joins.has(now(c))) joins.set(now(c), new Map());
       const taker = n.digest !== undefined && n.digest !== TOP ? n.digest : n.scope;
       if (taker !== undefined) {
         const c = now(taker);
@@ -447,6 +453,12 @@ export class Graph {
       const m = live(d) ? places : lived;
       const c = now(d.digest);
       m.set(c, new Set([...(m.get(c) ?? []), ...(of.get(d.id) ?? [])]));
+    }
+    // A scope puts its corpus inside another, as a digest does.
+    for (const n of nodes) {
+      if (n.scope === undefined || !n.corpora.length || !live(n)) continue;
+      const c = now(n.scope);
+      places.set(c, new Set([...(places.get(c) ?? []), ...n.corpora.map(now)]));
     }
     for (const c of places.keys()) lived.delete(c);
     const above = new Map<string, Set<string>>();
@@ -543,7 +555,7 @@ export class Graph {
     }
     const scopes = new Map<string, Node[]>();
     for (const n of nodes) if (n.scope !== undefined && live(n)) scopes.set(now(n.scope), [...(scopes.get(now(n.scope)) ?? []), n]);
-    return { names: [...joins.keys()].filter((c) => c !== TOP).sort(), renamed, of, members, digests, scopes, hidden };
+    return { names: [...joins.keys()].filter((c) => c !== TOP).sort(), renamed, of, members, digests, scopes, inside: new Map([...places].map(([c, at]) => [c, [...at].filter((x) => x !== c)])), joins, hidden };
   }
 
   // Two current digests of one corpus living in the same place.
@@ -570,6 +582,9 @@ export class Graph {
         if (d.of === TOP) return place;
         under.set(d.of, (under.get(d.of) ?? new Set()).add(place));
       }
+    }
+    for (const [of, scopes] of c.scopes) {
+      for (const n of scopes) for (const at of n.corpora) under.set(of, (under.get(of) ?? new Set()).add(c.renamed.get(at) ?? at));
     }
     for (const start of under.keys()) {
       const seen = new Set<string>();

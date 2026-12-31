@@ -39,7 +39,7 @@ const COMMANDS: Record<string, { options: Options; usage: string }> = {
       unfold: { type: "boolean" },
       twig: { type: "boolean" },
     },
-    usage: `plot commit -m "<statement>" [--body <text>] [--ref <file or URL>]… [--supersedes <node>]… [--unfold] [--chore] [--label <label>] [--twig] [--author <author>] [--corpus <name>]… [--digest-of <corpus> [--take <node>]… | --scope-of <corpus> [--take <node>]… | --digest | --confirm <digest>]`,
+    usage: `plot commit -m "<statement>" [--body <text>] [--ref <file or URL>]… [--supersedes <node>]… [--unfold] [--chore] [--label <label>] [--twig] [--author <author>] [--corpus <name>]… [--digest-of <corpus> [--take <node>]… | --scope-of <corpus> [--corpus <outer>] [--take <node>]… | --digest | --confirm <digest>]`,
   },
   "cherry-pick": { options: {}, usage: "plot cherry-pick <node>" },
   branch: {
