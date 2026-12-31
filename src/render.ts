@@ -114,8 +114,9 @@ function docChanges(changes: { path: string; change: string }[]): string[] {
 
 // Agent harnesses put a longer printout in a file and show only its beginning:
 // Claude Code does so past 30,000 characters. Sessions then searched the file,
-// and many never saw the whole list. The room left is for the line on top.
-const PAGE = 28_000;
+// and many never saw the whole list. The room left is for the conventions,
+// about 10,000 characters, which sessions often print in the same command.
+const PAGE = 18_000;
 
 /** One page of a long list. No block is split, so one longer than a page has a page to itself. */
 function onePage(blocks: string[], sep: string, page: number): string {
