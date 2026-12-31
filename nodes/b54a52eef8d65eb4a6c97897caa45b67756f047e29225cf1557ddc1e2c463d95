@@ -1,0 +1,10 @@
+parent e82c19642c75a83c9fb1a87cbe1a52c8fdd7bb227dd9141ddcf31af260130eaf
+supersedes df67b6362252c366c6aab6d13107f599bc00d87ea6f3702378f1219715fbede2
+documents 3903e6e93b4964b15be7f352b638153f6a9fa339fc02bfa520e869b271ecdd71
+code feat/scopes 1aac6f69d3cc8858329ffa4e49957200267018a6
+author claude with Maximillian
+date 2026-12-31T14:55:31Z
+
+A corpus whose statements are looked up by name keeps its index digest until a corpus can fold under its scope alone
+
+Restates fb3e, whose rule in the digest skill stands: the line names every entry and the body gives each a paragraph. Without folding, dropping the index digest of the vocabulary would put every term back into the context. A scope may name every entry already.

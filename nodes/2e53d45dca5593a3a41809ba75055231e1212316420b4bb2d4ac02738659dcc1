@@ -1,0 +1,9 @@
+parent cb3983af1d01bc7b2b37149240d8a22db71cdae077f9315c016cefd350430c6e
+documents 2250f1dbb3061f0761eacff2ae9e807b98d0a4530d24b905908e46543fd60c71
+code feat/steers 28d1aeb8f796b7b1418f3bd642f09a3f4aff5ca6
+author claude with Maximillian
+date 2026-12-30T23:37:49Z
+
+On the same replayed history, a line of Plot's own type, printed as steer: and telling the session to decide before its next command, should make fewer sessions leave the wrongly replaced rule replaced, with or without a sentence about steers in the start message
+
+Said before measuring. Maximillian asked on 2026-12-30 whether it works when the conventions, the skills or CLAUDE.md say that what Plot emits must be considered, and proposed an alert type of Plot's own, perhaps 'Steer'. Two versions are compared with each other and with cb39: the steer alone, which carries its instruction itself and is printed after the lists of a commit; and the same with one sentence in the start message that says what a line starting with steer: is. Real replacements should be made as often as before in both. Maximillian agreed to five replays for each version. If neither moves the sessions, the refusal of 8d0b is next.

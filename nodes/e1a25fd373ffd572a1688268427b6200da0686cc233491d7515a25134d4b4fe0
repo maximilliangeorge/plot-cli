@@ -1,0 +1,11 @@
+parent 6ce392450ffa2982dca575d0574a33fb4c4980b704d3d01fbbe3a39bf06f99bc
+documents 94adfa54719fdd9a8a211e958b0c8cca039a312bdb558d53ef66cc494ee10cb6
+code feat/parts 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+ref src/render.ts 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92 dirty
+content fdf8ca2a45c2a5af85a904ed83718870697c74d6d26cf1346b693c70270d6aac src/render.ts
+author Maximillian George
+date 2026-12-31T13:37:34Z
+
+`plot context --part <n>` prints a long context in parts that each fit one printout of an agent's harness
+
+Claude Code puts a printout past 30,000 characters in a file and shows only its beginning; in local runs with a long context history, many sessions then never saw every statement. A part holds at most 28,000 characters, whole statements only. The plain command still prints everything, so pipes and scripts are not cut off. Agreed by Maximillian on 2026-12-31. What should change: sessions with a long context history see every statement, and nothing changes for a short one.

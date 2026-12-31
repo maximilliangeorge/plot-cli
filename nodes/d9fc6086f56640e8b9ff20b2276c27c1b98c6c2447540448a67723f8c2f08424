@@ -1,0 +1,9 @@
+parent 5334bebe0b04e802feca86a179963c4878805b5fd61c61ade68d42a21e25ccb2
+documents 4bd54e24e855f3415d31fd3b594c50330cb4dacdf5e81fbec92860f8fc2aaede
+code release/0.2.1 1aac6f69d3cc8858329ffa4e49957200267018a6
+author claude with Maximillian
+date 2026-12-31T14:44:11Z
+
+On filing a statement the CLI prints the scope of its corpus, and the session updates the scope when the statement does not fit it
+
+Proposed on 2026-12-31. It catches a statement filed in the wrong place, and a scope that names its entries and lacks a new one.

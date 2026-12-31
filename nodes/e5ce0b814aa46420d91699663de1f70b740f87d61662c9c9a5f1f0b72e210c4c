@@ -1,0 +1,10 @@
+parent d6bb4a05e6690104a656f3e3552443bbe7c75247796f50235abe5660976052ec
+parent 17b331615965428cb002202c0e0c5e7f173d5cbefef35d29404185b84001f20e
+documents 2250f1dbb3061f0761eacff2ae9e807b98d0a4530d24b905908e46543fd60c71
+code release/0.2.1 7294d690ddf92796d4a1341116722018c3932ff5
+author claude with Maximillian
+date 2026-12-30T14:40:18Z
+
+release/0.2.1 takes feat/unfold: sessions open a digest their task touches, and the start message's example words a rule as what is done
+
+The candidate had no statements of its own since feat/twigs, so every statement of feat/unfold is kept, and the spec is feat/unfold's version. A known fault comes along: a session now and then stops to confirm a change of mind the person gave a reason for (17b3).

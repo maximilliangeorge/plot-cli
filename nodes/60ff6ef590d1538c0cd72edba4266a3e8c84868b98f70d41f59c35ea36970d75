@@ -1,0 +1,9 @@
+parent 07c3e2ef029aeeba54fb3949575ffd9374d6ab7141e8cb39a8338c89db60ceeb
+documents 2250f1dbb3061f0761eacff2ae9e807b98d0a4530d24b905908e46543fd60c71
+code feat/steers c79c40678faf519ba3b12ce511da2377c14003c8
+author claude with Maximillian
+date 2026-12-30T14:50:55Z
+
+How a project turns a shipped steer off, changes its level or adds a steer of its own is not decided
+
+Maximillian on 2026-12-30, to claude's proposal of a working document with one line per steer: 'We need to think this through. We need a scalable plugin architecture that allows overrides that travel with the repo.'

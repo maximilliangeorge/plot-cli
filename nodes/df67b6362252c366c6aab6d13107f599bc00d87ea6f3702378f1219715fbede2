@@ -1,0 +1,10 @@
+parent d9fc6086f56640e8b9ff20b2276c27c1b98c6c2447540448a67723f8c2f08424
+supersedes fb3e0a231338903407ae0add9ad3481f524b0fb7a95bcd82367028e1ab0da8d1
+documents 4bd54e24e855f3415d31fd3b594c50330cb4dacdf5e81fbec92860f8fc2aaede
+code release/0.2.1 1aac6f69d3cc8858329ffa4e49957200267018a6
+author claude with Maximillian
+date 2026-12-31T14:44:11Z
+
+A scope that names every entry takes the place of the index digest
+
+Proposed on 2026-12-31; Max finds the term index digest unclear. For a corpus whose statements are looked up by name, such as the vocabulary, the scope names the entries. The paragraph for each entry goes, since each entry is a statement already. Before the digest of the vocabulary is removed, check that its body says nothing its statements leave out.

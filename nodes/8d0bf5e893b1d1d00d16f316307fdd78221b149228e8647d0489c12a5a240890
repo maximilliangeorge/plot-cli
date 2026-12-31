@@ -1,0 +1,9 @@
+parent fcad551cfb548e34ef59390af30f96e1afde7c42a9f375423d5424841db26fd3
+documents 2250f1dbb3061f0761eacff2ae9e807b98d0a4530d24b905908e46543fd60c71
+code feat/steers c79c40678faf519ba3b12ce511da2377c14003c8
+author claude with Maximillian
+date 2026-12-30T14:50:55Z
+
+Maximillian decided that the first steer warns after a commit that replaces a statement, and does not refuse the commit
+
+Decided 2026-12-30, as a test. The warning shows the replaced statement, asks whether somebody could follow both, and names the command that brings the old one back (plot cherry-pick <old>, tried in a scratch project). A refusal would make every replacement take two calls, and sessions would add the confirming flag by habit. A refusal is tried only if the measurement shows that sessions read the warning and carry on. Before this, a commit with --supersedes printed nothing about the replaced statement, so the session never saw the old wording beside its own.

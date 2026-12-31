@@ -1,0 +1,9 @@
+parent b6d628c04e44764ab0a24484d37d25412b1b6945feb335235e6dca555c259083
+documents 3903e6e93b4964b15be7f352b638153f6a9fa339fc02bfa520e869b271ecdd71
+code feat/scopes 4c7cb993226dc9dba20a7f178ccce7ec433c4fcc
+author claude with Maximillian
+date 2026-12-31T15:00:12Z
+
+On histories recorded from their start with feat/scopes, nearly every statement should be filed or hold for all work, no corpus should be a catch-all, and an agent should find what a task needs by the scopes as well as with scopes written afterwards
+
+Written before measuring. The scopes tried so far were written in one go over a finished history. Here sessions make the corpora and keep the scopes themselves, one statement at a time. A pass is needed before scopes go into a release candidate.

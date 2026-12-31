@@ -1,0 +1,9 @@
+parent 2e53d45dca5593a3a41809ba75055231e1212316420b4bb2d4ac02738659dcc1
+documents 2250f1dbb3061f0761eacff2ae9e807b98d0a4530d24b905908e46543fd60c71
+code feat/steers 28d1aeb8f796b7b1418f3bd642f09a3f4aff5ca6
+author claude with Maximillian
+date 2026-12-30T23:59:51Z
+
+Printed as a line of Plot's own type, last in the output and worded as an instruction, the notice about a replacement made sessions on a weaker model act: about half of the wrong replacements were undone
+
+Measured on 2026-12-31 on the same replayed history as cb39, on the local trial branch. The expectation was 2e53. The line read: steer: <new> replaced <old> "<statement>". Before your next command, decide: could somebody follow both statements? If so, the old one still holds, so run plot cherry-pick <old>. With the warning of cb39 no session ran the undo command; with the steer sessions ran it in most replays, and the rule that could stand beside the new one was put back in about half the cases where it had been replaced. In the other half the session read the steer and left the replacement, and once a rule that one session had put back was replaced again by a later session. So the rule still ended up replaced in some replays, too few fewer to tell from chance. Real replacements were made as before. Sessions also brought back some other statements, and twice brought one back and replaced it again in the same session; whether each of those was right was not judged. One sentence in the start message that says what a line starting with steer: is made no difference that five replays could show.

@@ -1,0 +1,10 @@
+parent 8eb46ac372613e942ca3166f78208f0d72f12fdd1918b91f4594ed07ffa86d64
+documents b29555e17213b28f78cd2ac8909008d6b26959739a32a10cdae9b3440d0bb5ae
+code feat/scopes 033be00a8666266ebb1491d5c42716736dfd31a6
+ref src/commands.ts 033be00a8666266ebb1491d5c42716736dfd31a6
+author claude with Maximillian
+date 2026-12-31T16:15:47Z
+
+Only splitting off a part puts off the next ask for a split, and writing a scope again does not
+
+Found 2026-12-31 in the full run of the release candidate: a session that kept a corpus's scope up was never asked to split it, since each new scope started the count again. The candidate that was played does not have this fix. Every statement is shown all the same, so nothing was missed for it.

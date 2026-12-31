@@ -1,0 +1,11 @@
+parent e1a25fd373ffd572a1688268427b6200da0686cc233491d7515a25134d4b4fe0
+documents 94adfa54719fdd9a8a211e958b0c8cca039a312bdb558d53ef66cc494ee10cb6
+code feat/parts 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92
+ref skills/plot/hooks/session-start.sh 15aa0d1658eaaf2e03d50cdaa43b4b1a813bad92 dirty
+content de73bcf465012b82085a753bd4de910ac87a0684e11a99e4d37899982a3a7f37 skills/plot/hooks/session-start.sh
+author Maximillian George
+date 2026-12-31T13:37:34Z
+
+The session-start notice names the exact commands that print the context in parts, when it is too long for one printout
+
+It also asks for the list as a command of its own, since the conventions and the statements in one command ran over the limit sooner. With a plot from before --part the notice gives the plain command. Agreed by Maximillian on 2026-12-31.

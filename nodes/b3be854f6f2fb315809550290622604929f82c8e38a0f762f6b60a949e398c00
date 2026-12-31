@@ -1,0 +1,10 @@
+parent 07718adc00fcf1b6362bb12c123a7bbea8d92a3154559c6585ed42e5bf9dfb90
+documents 3903e6e93b4964b15be7f352b638153f6a9fa339fc02bfa520e869b271ecdd71
+code feat/scopes 1aac6f69d3cc8858329ffa4e49957200267018a6
+corpus vocabulary
+author claude with Maximillian
+date 2026-12-31T14:55:31Z
+
+Scope: the one line on a corpus that says what kinds of statements belong in it. Avoid: folder, index, description
+
+Maximillian took the word on 2026-12-31. A statement can be in several corpora, unlike a file in a folder, and an index is the list of all corpora.

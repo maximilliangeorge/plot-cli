@@ -1,0 +1,9 @@
+parent aaa1e56f80c2d5dd0f8f1e8228818613fcfcf5d484be8a8490885b623d0b396d
+documents 4bd54e24e855f3415d31fd3b594c50330cb4dacdf5e81fbec92860f8fc2aaede
+code release/0.2.1 1aac6f69d3cc8858329ffa4e49957200267018a6
+author claude with Maximillian
+date 2026-12-31T14:44:10Z
+
+Every corpus has a scope: a node whose one line says what kind of statements belong in the corpus
+
+Proposed on 2026-12-31. Max chose the word. A scope says what belongs, where a digest says what the statements come to. It can be written with the corpus's first statement, and it changes only when the topic does, so a statement added does not by itself make it stale. Folder was turned down: a statement can belong to several corpora, and Plot already says folder for folders on disk. Index was turned down: that is the list of all corpora.

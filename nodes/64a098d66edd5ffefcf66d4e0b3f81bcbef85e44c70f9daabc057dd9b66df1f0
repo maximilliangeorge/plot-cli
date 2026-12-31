@@ -1,0 +1,13 @@
+parent 2076b860d07e109949d27adaa7775b19dd10f1f9e2adf6297eaa433ff84f188a
+supersedes e1a25fd373ffd572a1688268427b6200da0686cc233491d7515a25134d4b4fe0
+documents 028a4139f731718b9a10769186ab4a3c5ad94d378ae68b4e165c0e24f432cf3f
+code feat/parts 42e1e34c08c7b944c815217bdd273ee52340a31a
+ref src/render.ts 42e1e34c08c7b944c815217bdd273ee52340a31a
+author Maximillian George
+date 2026-12-31T13:50:50Z
+
+`plot context --page <n>` prints a long context in pages that each fit one printout of an agent's harness
+
+Claude Code puts a printout past 30,000 characters in a file and shows only its beginning; in local runs with a long context history, many sessions then never saw every statement. A page holds at most 28,000 characters, whole statements only. The plain command still prints everything, so pipes and scripts are not cut off. What should change: sessions with a long context history see every statement, and nothing changes for a short one.
+
+Maximillian asked on 2026-12-31 for the flag to follow the most used command-line tools. `--page` counts from 1 in glab and in web APIs with page numbers. `--limit` and `-n` (git, gh, docker) set a number of entries, and a number of entries can still overflow one printout or leave the rest unread. Cursors (AWS, Stripe) are for remote lists that change between calls. No release had the earlier name, `--part`, so it is not kept.

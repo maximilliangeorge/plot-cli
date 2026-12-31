@@ -1,0 +1,13 @@
+parent b54a52eef8d65eb4a6c97897caa45b67756f047e29225cf1557ddc1e2c463d95
+documents 3903e6e93b4964b15be7f352b638153f6a9fa339fc02bfa520e869b271ecdd71
+code feat/scopes 1aac6f69d3cc8858329ffa4e49957200267018a6
+ref src/commands.ts 1aac6f69d3cc8858329ffa4e49957200267018a6 dirty
+ref src/graph.ts 1aac6f69d3cc8858329ffa4e49957200267018a6 dirty
+content 09d30d8dfeb7853b28cd30fc1ea280e750140b2ee5c3fe2c04d9ecb983020ebd src/commands.ts
+content 1aa3fac6272be85799b6f8b48eca110f3990b20c1a2be24bf7e4a860ea5862bf src/graph.ts
+author claude with Maximillian
+date 2026-12-31T14:55:31Z
+
+plot commit --scope-of <corpus> writes a scope, which replaces the one before it by itself, can take statements made earlier, and renames the corpus when it supersedes a scope of another name
+
+Built 2026-12-31 on feat/scopes. A digest has to name the one it replaces, since a corpus can have one in several places; a scope has no place, so nothing is in doubt. It takes nodes so that the many statements already in no corpus can be filed without a digest.

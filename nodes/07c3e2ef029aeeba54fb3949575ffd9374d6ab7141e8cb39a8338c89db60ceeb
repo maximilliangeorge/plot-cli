@@ -1,0 +1,9 @@
+parent 6b0a78f42fe8dd6c235b0016237382a89030a8a6c5d88d4699312c84a7d7b10b
+documents 2250f1dbb3061f0761eacff2ae9e807b98d0a4530d24b905908e46543fd60c71
+code feat/steers c79c40678faf519ba3b12ce511da2377c14003c8
+author claude with Maximillian
+date 2026-12-30T14:50:55Z
+
+Maximillian decided that the first build of steers covers only moments inside Plot's commands
+
+Decided 2026-12-30. The two moments that need a hook of the agent's harness, a first file written while a digest is closed and a request that goes against a statement, are left for later.

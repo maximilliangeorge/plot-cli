@@ -1,0 +1,10 @@
+parent 75499598fa656ab1512aeca37e96ddcfaefd525b8a1dcd99a281ec0cbf7ee42f
+documents 8ac23be9c08c3e5115f97aaac67e9b1f88ffa526f13b25db97dfa5ec063e9a8b
+code feat/parts bcfa97119a89daa2ba3e005b9cd2581b093b57ef
+ref src/render.ts bcfa97119a89daa2ba3e005b9cd2581b093b57ef
+author Maximillian George
+date 2026-12-31T13:59:48Z
+
+A page of `plot context --page <n>` holds at most 18,000 characters, so that it fits one printout together with the conventions
+
+It held 28,000 at first. In local runs some sessions printed the conventions, about 9,500 characters, and the first page in one command, which Claude Code then cut off. Two pages and the conventions in one command still run over. A long context history takes more pages, so more commands. What should change: a session that joins the conventions and one page still sees all of that page. Agreed by Maximillian on 2026-12-31.

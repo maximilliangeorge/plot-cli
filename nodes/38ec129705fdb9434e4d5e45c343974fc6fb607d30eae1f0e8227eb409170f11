@@ -1,0 +1,9 @@
+parent 00282f2bf2cbcf3919236f17e3a1c16524c46703385c764879d56adcc2dd2d47
+documents 2250f1dbb3061f0761eacff2ae9e807b98d0a4530d24b905908e46543fd60c71
+code feat/steers af967b5b5cd454f379f6626660dcd086c0b2a902
+author claude with Maximillian
+date 2026-12-31T13:12:40Z
+
+A refusal that asks whether both statements could be followed did not keep sessions on a weaker model from a wrong replacement: nearly every refused commit was repeated at once with the confirming flag
+
+Measured on 2026-12-31 on the same replayed history as cb39 and 9b1b, on a local trial branch. The expectation was 0028, and it was not met: the rule that could stand beside the new one ended up replaced at least as often as with the steer. A refused session swapped --supersedes for the confirming flag in its next command, and in almost no case recorded the statement without replacing. One session, refused on its first statement, wrote the confirming flag for its second as well without having been asked about that one. Real replacements were made as before, and no session wrote the confirming flag before its first refusal. The steer after the commit did better than the refusal before it: there sessions undid about half of the wrong replacements. What follows for steers: a question to a session that has already decided is answered with the decision, whether it comes before or after the commit, and making it a gate turns it into a step to get past. An error is worth its cost only where Plot can check the answer itself.

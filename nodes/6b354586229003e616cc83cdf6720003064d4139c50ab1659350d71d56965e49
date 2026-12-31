@@ -1,0 +1,11 @@
+parent 2e365fed473ee8fa7c6c9acd50a28455f746b0542aa989879df11c251030008e
+supersedes d9fc6086f56640e8b9ff20b2276c27c1b98c6c2447540448a67723f8c2f08424
+documents b368a400e9fb66d9488558e383a1f4bc3940ba71ce369db038f2da42a958a2f0
+code feat/scopes 19900e5cb8e98e801d262661c19c5bb26548319a
+ref src/commands.ts 19900e5cb8e98e801d262661c19c5bb26548319a
+author claude with Maximillian
+date 2026-12-31T15:21:49Z
+
+A commit asks for a scope again after every fifth statement filed since it was written, and otherwise names only the corpus
+
+Agreed by Maximillian on 2026-12-31. Sessions passed over the scope when every commit printed it.

@@ -1,0 +1,9 @@
+parent 4e0e24e0fdd465b5772e8ca842e18ab280de8033da90fa1fec4f836b7089bf15
+documents 3903e6e93b4964b15be7f352b638153f6a9fa339fc02bfa520e869b271ecdd71
+code feat/scopes 4c7cb993226dc9dba20a7f178ccce7ec433c4fcc
+author claude with Maximillian
+date 2026-12-31T15:03:24Z
+
+Scopes go into the next release, together with the pages of a long context, and main is not pushed before that
+
+Decided by Maximillian on 2026-12-31. 0.2.1 is merged into main and has not been pushed, so nobody has it yet.

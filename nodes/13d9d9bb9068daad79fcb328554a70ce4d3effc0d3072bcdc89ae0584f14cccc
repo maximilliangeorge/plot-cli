@@ -1,0 +1,9 @@
+parent 60ff6ef590d1538c0cd72edba4266a3e8c84868b98f70d41f59c35ea36970d75
+documents 2250f1dbb3061f0761eacff2ae9e807b98d0a4530d24b905908e46543fd60c71
+code feat/steers c79c40678faf519ba3b12ce511da2377c14003c8
+author claude with Maximillian
+date 2026-12-30T14:50:55Z
+
+On a replay of a recorded history in which a session replaced a rule that could stand beside the new one, the replacement warning should make fewer sessions leave that rule replaced, and a real replacement should be made as often as before
+
+Said before measuring, as CLAUDE.local.md asks. Compared with feat/unfold, the branch feat/steers was made from. Maximillian agreed on 2026-12-30 to five replays on Haiku and a few moments for the opposite case.

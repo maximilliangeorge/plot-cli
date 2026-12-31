@@ -1,0 +1,10 @@
+parent a3236f7b22944649686650695a9cc4e39e729e9541bf063d276616d783ba0be8
+supersedes 77305310cf1fb72fc84697d302544dc83069c3519fe8ad5c13aaa13348960bde
+documents 4bd54e24e855f3415d31fd3b594c50330cb4dacdf5e81fbec92860f8fc2aaede
+code release/0.2.1 1aac6f69d3cc8858329ffa4e49957200267018a6
+author claude with Maximillian
+date 2026-12-31T14:44:11Z
+
+A session files each statement in a corpus as it commits it, choosing among the corpora that exist, and makes a new one only when none fits
+
+Proposed on 2026-12-31, against 7730, under which filing waits for a tidy pass. The passes come seldom: most statements of this history are in no corpus. The scopes are what guides the choice. A statement that holds for all work, whatever the subject, stays in no corpus and is always shown.

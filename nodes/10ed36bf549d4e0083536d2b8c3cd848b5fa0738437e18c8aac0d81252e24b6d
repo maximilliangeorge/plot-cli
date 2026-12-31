@@ -1,0 +1,10 @@
+parent 9f3cfe3c333cf59c7c0c4cafd9ebdd7f243bb358eb138aabb890f3cba552d03f
+documents b368a400e9fb66d9488558e383a1f4bc3940ba71ce369db038f2da42a958a2f0
+code feat/scopes 19900e5cb8e98e801d262661c19c5bb26548319a
+ref src/graph.ts 19900e5cb8e98e801d262661c19c5bb26548319a
+author claude with Maximillian
+date 2026-12-31T15:21:49Z
+
+A corpus can sit inside another by its scope, and a statement that the inner one takes is no longer in the outer one
+
+Agreed by Maximillian on 2026-12-31, after 9f3c. It is how a corpus that has grown is split. In a corpus with a digest, a statement taken inside shows in the context again until the inner one has a digest too; the digest skill partitions such a corpus.

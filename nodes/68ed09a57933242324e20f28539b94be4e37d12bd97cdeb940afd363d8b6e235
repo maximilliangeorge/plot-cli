@@ -1,0 +1,9 @@
+parent e5ce0b814aa46420d91699663de1f70b740f87d61662c9c9a5f1f0b72e210c4c
+documents 2250f1dbb3061f0761eacff2ae9e807b98d0a4530d24b905908e46543fd60c71
+code release/0.2.1 e55e06ec3d8cc8f348dc9d8aa7ad5d6e9a4e3633
+author claude with Maximillian
+date 2026-12-30T15:14:16Z
+
+In a full benchmark run release/0.2.1 followed what was said earlier a little more often than main, and three checks came out worse
+
+Better: sessions more often kept an order and a length they had been told of. Worse: a rule on what to leave out of a report is followed less often, which came with feat/twigs and is not explained; once a session replaced a decision at the person's request without asking, where the person had not shown they knew of it; and once a session stopped to confirm a change of mind (17b3). Each of the last two is one try. The candidate is not merged into main: that is Maximillian's decision.

@@ -1,0 +1,10 @@
+parent 10ed36bf549d4e0083536d2b8c3cd848b5fa0738437e18c8aac0d81252e24b6d
+documents b368a400e9fb66d9488558e383a1f4bc3940ba71ce369db038f2da42a958a2f0
+code feat/scopes 19900e5cb8e98e801d262661c19c5bb26548319a
+ref src/commands.ts 19900e5cb8e98e801d262661c19c5bb26548319a
+author claude with Maximillian
+date 2026-12-31T15:21:49Z
+
+A commit into a corpus of twenty statements or more asks the session to split it, on each commit until it does, and lists the statements
+
+Agreed by Maximillian on 2026-12-31, after 9f3c. The number is a first guess.

@@ -1,0 +1,10 @@
+parent df67b6362252c366c6aab6d13107f599bc00d87ea6f3702378f1219715fbede2
+supersedes fb800df35d2b0ac62fca56fcd1cfe948a0fbb81c0eb05362ae3babaeb5385106
+documents 4bd54e24e855f3415d31fd3b594c50330cb4dacdf5e81fbec92860f8fc2aaede
+code release/0.2.1 1aac6f69d3cc8858329ffa4e49957200267018a6
+author claude with Maximillian
+date 2026-12-31T14:44:11Z
+
+A corpus can fold under its scope alone, once the context no longer fits in a few pages
+
+Proposed on 2026-12-31. Under fb80 only a digest hides a corpus's statements. How many pages is a few is not settled. Until the context is that long, every statement stays shown.

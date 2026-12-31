@@ -1,0 +1,9 @@
+parent f8d9b56e7a7f2bf61ec860dce76f3cfdabf86af9edc971529fb39edae3de4e4a
+documents 3903e6e93b4964b15be7f352b638153f6a9fa339fc02bfa520e869b271ecdd71
+code feat/scopes 4c7cb993226dc9dba20a7f178ccce7ec433c4fcc
+author claude with Maximillian
+date 2026-12-31T15:14:58Z
+
+Sessions file nearly every statement by itself, but go on filing into one corpus until it holds most of a history, and seldom rewrite a scope when Plot prints it
+
+Seen on 2026-12-31 on two made-up histories recorded from their start, against what 4e0e expected. The corpora had clear names and a scope from the first statement. The reminder after a commit was nearly always passed over, so rules of one kind stood in a corpus whose scope does not name them. Nothing tells a session that a corpus has grown too big, and nothing lets it split one: a statement that a second scope takes stays in the first corpus as well.

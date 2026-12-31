@@ -1,0 +1,10 @@
+parent 6ce392450ffa2982dca575d0574a33fb4c4980b704d3d01fbbe3a39bf06f99bc
+parent 6aabacf8a5b2c0a992b4c4f28a3466cb705e1c3112861fa6e85c93dd62acb8b8
+documents cb87294eff053988c4e595f30b4bb28aa12036c5bb9039cf8d8ad1f388cbb7a5
+code release/0.2.1 7294d690ddf92796d4a1341116722018c3932ff5
+author claude with Maximillian
+date 2026-12-30T14:40:11Z
+
+release/0.2.1 takes feat/twigs: an unsettled statement is kept off main, alone on a twig or on a Plot branch, and plot commit refuses nothing on account of a label
+
+The candidate had no statements of its own, so every statement of feat/twigs is kept as it stands, and the conventions, the design and the spec are feat/twigs's versions: main had not changed them since the split. Maximillian asked on 2026-12-30 for a release candidate with feat/twigs and feat/unfold.

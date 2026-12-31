@@ -1,0 +1,10 @@
+parent 87f37276f5eed29ce0774b544f3a57d67320d14f0d6dfbedbf1f649b72c41168
+supersedes 1b104ba02550c9378f1423ca347cf7633fa436b4f662e51ced2e599fde6d5325
+documents 3903e6e93b4964b15be7f352b638153f6a9fa339fc02bfa520e869b271ecdd71
+code feat/scopes 1aac6f69d3cc8858329ffa4e49957200267018a6
+author claude with Maximillian
+date 2026-12-31T14:55:31Z
+
+Folding a corpus under its scope alone is left out of the first version of scopes, so a corpus folds only once a digest stands for it
+
+Agreed by Maximillian on 2026-12-31, and what fb80 said holds on. Every statement stays shown, so one filed in the wrong place cannot be missed while it is seen whether agents keep scopes right. Whether a corpus may fold under its scope later is not decided.

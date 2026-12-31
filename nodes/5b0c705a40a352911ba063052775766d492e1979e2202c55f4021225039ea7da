@@ -1,0 +1,11 @@
+parent 9b1b6ac842ece5d53a8bae559702c7bf93f74cd480023eb978f0686e443e0527
+documents 2250f1dbb3061f0761eacff2ae9e807b98d0a4530d24b905908e46543fd60c71
+code feat/steers af967b5b5cd454f379f6626660dcd086c0b2a902
+ref src/commands.ts af967b5b5cd454f379f6626660dcd086c0b2a902
+ref src/main.ts af967b5b5cd454f379f6626660dcd086c0b2a902
+author claude with Maximillian
+date 2026-12-31T12:50:59Z
+
+Maximillian decided that Plot's alert type is a steer: a line printed as steer:, after everything else a command prints, worded as an instruction that names the command to run
+
+Decided 2026-12-31 on the measurement in 9b1b. The start message gets no sentence about steers, since one showed no effect. The replacement notice of 8d0b is the first steer. Tip, warning and error are levels of a steer, as proposed in f568.

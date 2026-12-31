@@ -1,0 +1,13 @@
+parent 78e8b604dc09ce372eb0dcaab6254d4c3dee8ab19e3dbd47150d86a34ba4936e
+documents 3903e6e93b4964b15be7f352b638153f6a9fa339fc02bfa520e869b271ecdd71
+code feat/scopes 1aac6f69d3cc8858329ffa4e49957200267018a6
+ref src/render.ts 1aac6f69d3cc8858329ffa4e49957200267018a6 dirty
+ref skills/plot/hooks/session-start.sh 1aac6f69d3cc8858329ffa4e49957200267018a6 dirty
+content 1a651781133c5aeeef697407117d7f9df3a9dfe74ee5489bc6b358af94455ec6 src/render.ts
+content 13d8a2b43669eb9d5ff0a7bb6d761c3ae5b9dde52bdc37535c5f1c01a117bd89 skills/plot/hooks/session-start.sh
+author claude with Maximillian
+date 2026-12-31T14:55:31Z
+
+The context prints every corpus with its scope before the statements, and the start message tells a session to file each statement by its scope
+
+Built 2026-12-31. Agents that record often never open the skill, so the rule stands in the start message too. A corpus with a digest goes stale with each statement filed in it, as before; the statement is shown all the same.

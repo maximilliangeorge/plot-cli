@@ -1,0 +1,9 @@
+parent 8d0bf5e893b1d1d00d16f316307fdd78221b149228e8647d0489c12a5a240890
+documents 2250f1dbb3061f0761eacff2ae9e807b98d0a4530d24b905908e46543fd60c71
+code feat/steers c79c40678faf519ba3b12ce511da2377c14003c8
+author claude with Maximillian
+date 2026-12-30T14:50:55Z
+
+The first steer fires whenever a plain statement replaces a plain statement, whatever their labels
+
+Maximillian decided this on 2026-12-30. Chores, digests and merge nodes are left out. Plot cannot tell from the words that a statement is a rule, and a label for rules would have to be put on by the session that recorded it. The cost is a warning at replacements that are right, such as a changed figure. If the warning makes sessions stop replacing what should be replaced, the condition is narrowed then.

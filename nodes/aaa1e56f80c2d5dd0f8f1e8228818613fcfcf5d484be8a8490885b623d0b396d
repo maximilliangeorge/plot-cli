@@ -1,0 +1,10 @@
+parent 68ed09a57933242324e20f28539b94be4e37d12bd97cdeb940afd363d8b6e235
+parent 869b610b6ca2c797751d64a727ccec233ff635e74548da6038663ff4c69e0b03
+documents 4bd54e24e855f3415d31fd3b594c50330cb4dacdf5e81fbec92860f8fc2aaede
+code release/0.2.1 1aac6f69d3cc8858329ffa4e49957200267018a6
+author Maximillian George
+date 2026-12-31T14:24:00Z
+
+release/0.2.1 takes feat/parts: a long context is read in pages, and the start message names each page before it tells a session to open the digests its task touches
+
+The two sides met in one place, the paragraph of the start message on reading every statement; both parts of it are kept. The full benchmark run in 68ed played the candidate without the pages. What changes for a short context is only that the list is asked for as a command of its own. Merged at the request of Maximillian on 2026-12-31. The candidate is not merged into main.

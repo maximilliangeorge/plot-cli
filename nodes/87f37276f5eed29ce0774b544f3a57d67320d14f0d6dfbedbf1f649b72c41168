@@ -1,0 +1,9 @@
+parent 1b104ba02550c9378f1423ca347cf7633fa436b4f662e51ced2e599fde6d5325
+documents 4bd54e24e855f3415d31fd3b594c50330cb4dacdf5e81fbec92860f8fc2aaede
+code release/0.2.1 1aac6f69d3cc8858329ffa4e49957200267018a6
+author claude with Maximillian
+date 2026-12-31T14:44:11Z
+
+An agent that chooses topics by their scopes finds nearly every statement its task needs, where the topic names alone left too many out
+
+Tried on 2026-12-31 outside a session, on the same long made-up histories as 869b, with labels standing in for corpora. A model wrote each scope from the topic's statements alone, without seeing a task. The agent opened fewer topics than with names alone and read about the same share of the list. The scopes were written in one go at the end, not kept up statement by statement, and whether a real session opens the corpora it chose has not been tried.

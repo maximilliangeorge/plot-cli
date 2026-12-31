@@ -1,0 +1,10 @@
+parent e6f3009990b5c28e95578629e96ad0016050bbdc6d77dc325bf1cf4ff555011f
+supersedes f8d9b56e7a7f2bf61ec860dce76f3cfdabf86af9edc971529fb39edae3de4e4a
+documents b368a400e9fb66d9488558e383a1f4bc3940ba71ce369db038f2da42a958a2f0
+code main 018571881ad3a5d3d60c24451a305bd582ad8248
+author claude with Maximillian
+date 2026-12-31T16:22:28Z
+
+0.2.1 is released with the pages of a long context and the scopes of corpora
+
+Maximillian said yes on 2026-12-31, after the full benchmark run of the candidate. The split of a grown corpus whose scope is kept up (feat/scopes) goes into the next release.

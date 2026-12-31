@@ -1,0 +1,9 @@
+parent 13d9d9bb9068daad79fcb328554a70ce4d3effc0d3072bcdc89ae0584f14cccc
+documents 2250f1dbb3061f0761eacff2ae9e807b98d0a4530d24b905908e46543fd60c71
+code feat/steers 28d1aeb8f796b7b1418f3bd642f09a3f4aff5ca6
+author claude with Maximillian
+date 2026-12-30T15:16:40Z
+
+A warning printed after a commit that replaces a statement did not make sessions on a weaker model put back a rule they had wrongly replaced
+
+Measured on 2026-12-30 with replays of a recorded history, on a local trial branch made from the version the earlier replays used, with the warning of 8d0b added. The expectation was 13d9. Its first half was not met: the rule that could stand beside the new one was replaced about as often as without the warning. Its second half was met: where a rule really changed, sessions replaced it as before. Many sessions of each replay drew the warning, and not one ran the command it names. The sessions that replaced the rule wrongly had the warning in their output, between the lists a commit prints and the output of other commits chained in the same call. One of them told the person that it read the instruction as a replacement and would put the old rule back if asked, so it had read the warning and held to its reading. A session that has decided to replace is not moved by a question after the fact; the sessions that kept both rules had judged so before they committed. 8d0b says that a refusal is tried when sessions read the warning and carry on.

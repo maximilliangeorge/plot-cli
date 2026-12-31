@@ -1,0 +1,11 @@
+parent 64a098d66edd5ffefcf66d4e0b3f81bcbef85e44c70f9daabc057dd9b66df1f0
+supersedes 2076b860d07e109949d27adaa7775b19dd10f1f9e2adf6297eaa433ff84f188a
+documents 028a4139f731718b9a10769186ab4a3c5ad94d378ae68b4e165c0e24f432cf3f
+code feat/parts 42e1e34c08c7b944c815217bdd273ee52340a31a
+ref skills/plot/hooks/session-start.sh 42e1e34c08c7b944c815217bdd273ee52340a31a
+author Maximillian George
+date 2026-12-31T13:50:50Z
+
+The session-start notice names the exact commands that print the context in pages, when it is too long for one printout
+
+It also asks for the list as a command of its own, since the conventions and the statements in one command ran over the limit sooner. With a plot from before --page the notice gives the plain command. Agreed by Maximillian on 2026-12-31.

@@ -1,0 +1,10 @@
+parent 5dcbff6320ffdd5da16ec41c94bf247aed923241529fbb64c453795155a1d166
+supersedes 5dcbff6320ffdd5da16ec41c94bf247aed923241529fbb64c453795155a1d166
+documents b368a400e9fb66d9488558e383a1f4bc3940ba71ce369db038f2da42a958a2f0
+code feat/scopes 19900e5cb8e98e801d262661c19c5bb26548319a
+author claude with Maximillian
+date 2026-12-31T15:37:29Z
+
+Asked to split a corpus that has grown, sessions do it at once, and the corpora they make have scopes that name what is in them
+
+Seen on 2026-12-31 on the longer made-up history, replayed from its start; it met what was expected beforehand. An agent choosing by the scopes then read a small part of the list and missed nothing, though the tests were few. Recording took a little more work than without the asks. Not seen yet: a history of several hundred statements, and whether sessions follow the rules as well as before.
