@@ -21,7 +21,7 @@ Open a corpus when the task reaches into it, or when the digest points at someth
 
 ## When a digest is warranted
 
-Nodes are committed naked. Do not name a corpus while working, and do not digest because a group exists: a digest is a node somebody has to keep right.
+A session files each statement in a corpus as it commits it, and the corpus's scope says what belongs there (the Plot skill, Filing). That folds nothing. Do not digest because a group exists: a digest is a node somebody has to keep right.
 
 **What it costs and what it saves.** A digest saves the reading of its corpus's statements in every session whose task lies elsewhere. It costs the writing, a rewrite or a confirmation each time the corpus changes (at every level above it too), and one more step for every session that does reach into the corpus. In one graph, folding 50 of 250 statements into three digests cut the brief context by a fifth. So a digest pays only when its corpus is read around far more often than it is read into or changed.
 
@@ -90,9 +90,9 @@ One routine that brings the whole context history in order. Run it when a person
 
 1. **Rewrite the stale digests,** as above.
 2. **Check the corpus names** against the project's vocabulary. Where a term has changed, rename the corpus (below).
-3. **Take naked nodes into the corpora that exist.** Go through all of them on the first pass, and through those made since the last one after that. Give each corpus its new digest, with the paragraphs rewritten that the taken nodes touch. Check the digest's line again: a node it does not lead to stays at the top.
+3. **Take naked nodes into the corpora that exist.** Go through all of them on the first pass, and through those made since the last one after that. A corpus without a scope gets one, and a scope that leaves out what is filed there is written again. Where no digest stands for the corpus, its scope takes the nodes: `plot commit --scope-of <corpus> --take <node>… -m "<the scope>"`. Where one does, give the corpus its new digest, with the paragraphs rewritten that the taken nodes touch. Check the digest's line again: a node it does not lead to stays at the top.
 4. **Look at the digests that have grown,** past about 40 nodes or 1,000 words of body, and propose to partition the ones that lend themselves to it (below).
-5. **Propose new groups** among the naked nodes that are left. Give the person the line each would come to and what it holds, and digest only the groups they agree to. "Tidy it up, fold what you think fits" is agreement given beforehand.
+5. **Propose new groups** among the naked nodes that are left. A group with no one line to come to can still be a corpus with a scope. For the others, give the person the line each would come to and what it holds, and digest only the groups they agree to. "Tidy it up, fold what you think fits" is agreement given beforehand.
 6. **Leave the marker,** also when nothing was folded. `plot status` counts new naked nodes from it, and without it the next session offers the same pass again:
 
 ```

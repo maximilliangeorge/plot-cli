@@ -182,16 +182,16 @@ test("status says how many naked nodes were added since the last tidy pass", () 
   expect(growth(p)).toBeNull();
   const a = p.commit("One");
   p.commit("Two");
-  expect(growth(p)).toEqual({ digests: 0, stale: [], naked: 2, sinceTidy: null });
+  expect(growth(p)).toEqual({ digests: 0, stale: [], unscoped: [], naked: 2, sinceTidy: null });
   expect(line(p)).toBe("Corpora: 0 digests; 2 naked nodes, not tidied yet");
 
   // A digest is not a pass.
   p.commit("The first", "--digest-of", "first", "--take", a);
-  expect(line(p)).toBe("Corpora: 1 digest; 1 naked node, not tidied yet");
+  expect(line(p)).toBe("Corpora: 1 digest; 1 naked node, not tidied yet; 1 corpus without a scope (first)");
 
   p.commit("Tidied: 1 node folded, 1 left at the top", "--chore", "--label", "tidy");
-  expect(growth(p)).toEqual({ digests: 1, stale: [], naked: 1, sinceTidy: 0 });
-  expect(line(p)).toBe("Corpora: 1 digest; 1 naked node");
+  expect(growth(p)).toEqual({ digests: 1, stale: [], unscoped: ["first"], naked: 1, sinceTidy: 0 });
+  expect(line(p)).toBe("Corpora: 1 digest; 1 naked node; 1 corpus without a scope (first)");
 
   // Statements count; chores, superseded nodes and nodes in a corpus do not.
   const three = p.commit("Three");
@@ -200,7 +200,7 @@ test("status says how many naked nodes were added since the last tidy pass", () 
   p.commit("In first", "--corpus", "first");
   expect(growth(p).sinceTidy).toBe(1);
   p.commit("Four");
-  expect(line(p)).toBe("Corpora: 1 digest, 1 stale (first); 3 naked nodes, 2 since the last tidy pass");
+  expect(line(p)).toBe("Corpora: 1 digest, 1 stale (first); 3 naked nodes, 2 since the last tidy pass; 1 corpus without a scope (first)");
 
   // Neither a new digest nor a statement with the label resets it.
   p.commit("First, again", "--digest-of", "first", "--supersedes", p.ok(["corpus", "first"]).digests[0].id);
@@ -237,5 +237,5 @@ test("naked nodes that a merge brings in count as new", () => {
   p.commit("Tidied: nothing folded", "--chore", "--label", "tidy");
   p.ok(["merge", "side"]);
   p.ok(["commit", "-m", "Merge side", "--keep-rest"]);
-  expect(growth(p)).toEqual({ digests: 0, stale: [], naked: 3, sinceTidy: 2 });
+  expect(growth(p)).toEqual({ digests: 0, stale: [], unscoped: [], naked: 3, sinceTidy: 2 });
 });

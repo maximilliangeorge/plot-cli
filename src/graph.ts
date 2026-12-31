@@ -32,7 +32,9 @@ export type NodeData = {
   corpora: string[];
   // Set on a digest: the corpus it stands for, TOP for the digest of the top.
   digest?: string;
-  // On a digest: the nodes it places in its corpus.
+  // Set on a scope: the corpus whose statements it describes.
+  scope?: string;
+  // On a digest or a scope: the nodes it places in its corpus.
   takes: string[];
   // On a chore: the digest it confirms as still covering its corpus.
   confirms?: string;
@@ -69,6 +71,9 @@ export type Corpora = {
   // Corpus → its statements, in path order.
   members: Map<string, Node[]>;
   digests: DigestInfo[];
+  // Corpus → its current scope. More than one only after a merge of two
+  // branches that each wrote one; the next scope replaces them all.
+  scopes: Map<string, Node[]>;
   // Nodes the context leaves out, because digests stand for them.
   hidden: Set<string>;
 };
@@ -99,6 +104,7 @@ export function serializeNode(n: NodeData): string {
   // Lines of their own, which a plot from before corpora skips.
   for (const c of n.corpora) h.push(`corpus ${c}`);
   if (n.digest !== undefined) h.push(n.digest === TOP ? "digest" : `digest ${n.digest}`);
+  if (n.scope !== undefined) h.push(`scope ${n.scope}`);
   for (const t of n.takes) h.push(`takes ${t}`);
   if (n.confirms) h.push(`confirms ${n.confirms}`);
   for (const l of n.labels) h.push(`label ${l}`);
@@ -185,6 +191,9 @@ export function parseNode(id: string, text: string): Node {
         break;
       case "digest":
         n.digest = val;
+        break;
+      case "scope":
+        n.scope = val;
         break;
       case "takes":
         n.takes.push(val);
@@ -359,19 +368,24 @@ export class Graph {
 
   // Which corpora were renamed on these nodes: old name → current name. A
   // digest that supersedes the digest of a corpus with another name renames
-  // that corpus, for every node on the path and also once the digest is itself
+  // that corpus, and so does a scope that supersedes a scope, for every node on the path and also once that node is itself
   // superseded. The nodes must come ancestors first, so a chain ends at the
   // last name. An old name leads to the current one, except where a digest
   // renames the corpus back to it.
   renames(nodes: Node[]): Map<string, string> {
     const digestOf = new Map<string, string>();
-    for (const n of nodes) if (n.digest !== undefined && n.digest !== TOP) digestOf.set(n.id, n.digest);
+    const scopeOf = new Map<string, string>();
+    for (const n of nodes) {
+      if (n.digest !== undefined && n.digest !== TOP) digestOf.set(n.id, n.digest);
+      if (n.scope !== undefined) scopeOf.set(n.id, n.scope);
+    }
     const now = new Map<string, string>();
     for (const n of nodes) {
-      const name = digestOf.get(n.id);
+      const same = digestOf.has(n.id) ? digestOf : scopeOf;
+      const name = same.get(n.id);
       if (name === undefined) continue;
       for (const s of n.supersedes) {
-        const old = digestOf.get(s);
+        const old = same.get(s);
         // The same name is a rewrite, also when another branch renamed the corpus.
         if (old === undefined || old === name) continue;
         const from = now.get(old) ?? old;
@@ -405,7 +419,7 @@ export class Graph {
     const now = (c: string) => renamed.get(c) ?? c;
     unfold = unfold.map(now);
     // Corpus → node → the node at whose commit it joined: itself when it names
-    // the corpus, the digest when a digest takes it.
+    // the corpus, the digest or the scope when one of those takes it.
     const joins = new Map<string, Map<string, string>>();
     const join = (c: string, id: string, at: string) => {
       let m = joins.get(c);
@@ -414,8 +428,9 @@ export class Graph {
     };
     for (const n of nodes) {
       for (const c of n.corpora) join(now(c), n.id, n.id);
-      if (n.digest !== undefined && n.digest !== TOP) {
-        const c = now(n.digest);
+      const taker = n.digest !== undefined && n.digest !== TOP ? n.digest : n.scope;
+      if (taker !== undefined) {
+        const c = now(taker);
         if (!joins.has(c)) joins.set(c, new Map());
         for (const t of n.takes) if (byId.has(t)) join(c, t, n.id);
       }
@@ -456,7 +471,8 @@ export class Graph {
       of.set(id, kept);
     }
     const top = new Map<string, string>();
-    for (const n of nodes) if (!of.has(n.id)) top.set(n.id, n.id);
+    // A scope is about a corpus and in none, the top included.
+    for (const n of nodes) if (!of.has(n.id) && n.scope === undefined) top.set(n.id, n.id);
     joins.set(TOP, top);
 
     const ancestors = (tip: string): Set<string> => {
@@ -525,7 +541,9 @@ export class Graph {
       });
       if (covered) hidden.add(id);
     }
-    return { names: [...joins.keys()].filter((c) => c !== TOP).sort(), renamed, of, members, digests, hidden };
+    const scopes = new Map<string, Node[]>();
+    for (const n of nodes) if (n.scope !== undefined && live(n)) scopes.set(now(n.scope), [...(scopes.get(now(n.scope)) ?? []), n]);
+    return { names: [...joins.keys()].filter((c) => c !== TOP).sort(), renamed, of, members, digests, scopes, hidden };
   }
 
   // Two current digests of one corpus living in the same place.
