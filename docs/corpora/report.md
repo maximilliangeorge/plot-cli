@@ -33,7 +33,7 @@ Corpora leave a report unchanged: it is prose over whatever gaggle context shows
 - `da20` Agents do not work from a report: a session starts from `gaggle status` and `gaggle context`.
 - `da85` A report is written only when a person asks; neither `gaggle status` nor the gaggle skill suggests one because the context is long.
 - `6a54` A report that is behind is a notice, not an action: a hook says so after `commit`, `checkout`, `merge`, `cherry-pick` and `pull`.
-- `4373` An agent tells the person that a report is behind and offers to update it at a natural stop, not after every node.
+- `43731` An agent tells the person that a report is behind and offers to update it at a natural stop, not after every node.
 - `1cce` A new report starts with `<!-- report at <node> -->`, and the earlier `<!-- baked at <node> -->` is still recognised by status and the hook.
 - `124d` A report is not in git, so a person browsing the repository reads it only through the project's readable copy.
 - `97a20` In the skills, "report" as a noun means only the prose summary; what a skill says to the person at the end is "tell the person".

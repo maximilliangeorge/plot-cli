@@ -42,7 +42,7 @@ Kept outside this corpus: merge, drift, and what the commands do with corpora an
 - `6678` A commit from a detached head is allowed only when exactly one branch has that head as its tip.
 - `fd08` A commit always writes its node, then moves the branch only if it still points at the node the worktree started from.
 - `e443` `pull` fast-forwards a branch that only moved on the remote, and moves a worktree's head along when it has no unsaved edits.
-- `9ed3` A remote branch whose tip this graph already had but whose name is gone here counts as deleted and is not recreated by `pull`.
+- `9ed39` A remote branch whose tip this graph already had but whose name is gone here counts as deleted and is not recreated by `pull`.
 - `1393` `push` fetches first and refuses when the remote has nodes this graph lacks.
 - `cc4d` `status` says when the worktree's branch has moved on past its head.
 - `a0e6` `GAGGLE_TTY` forces terminal detection and `GAGGLE_DATE` fixes the date written into nodes; both exist for tests.

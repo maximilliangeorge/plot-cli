@@ -76,9 +76,10 @@ The CLI is deterministic and runs no model. Everything that needs judgement, suc
 42. As an agent, I want every context command to look only at the head's path unless given `--all` or a branch name, so that other directions stay out of view unless I ask for them.
 43. As an agent, I want to name nodes from other branches explicitly to bring them into view, so that I can borrow a single idea without switching direction.
 44. As an agent, I want `plot cherry-pick <node>` to copy a node's statement, body, references and labels onto my branch with a `from` line, and to tell me when the original's document edits were not copied, so that I can adopt an idea from another direction knowingly.
-44a. As an agent, I want a cherry-picked statement labelled `open` to arrive with that label, so that something undecided on one branch does not look agreed on another.
+44a. As an agent, I want a cherry-picked statement to arrive with its labels, so that a mark a project gave it is not lost on the way.
 44b. As an agent, I want a chore's labels to stay behind when I cherry-pick it, with a warning, so that the mark of a tidy or restate pass does not say the pass was done on my branch.
-44c. As a person, I want an open statement refused when it supersedes an agreed one, unless the agent passes my words that the decision is open again, so that a problem found with a rule never removes the rule from the context.
+44c. As an agent, I want `plot commit --twig` to save a node beside the branch and leave the branch, the head and my unsaved document edits where they are, so that an unsettled statement is recorded without entering the context of `main`.
+44d. As a person, I want what a twig supersedes to stay in the context until the twig is merged, so that a problem found with a rule never removes the rule.
 
 ### Drift
 
@@ -94,7 +95,7 @@ The CLI is deterministic and runs no model. Everything that needs judgement, suc
 
 49. As an agent, I want `plot status` to show the branch, head and its statement, changed working documents, code branch and commit, a drift count with the number of files, and how far the graph is ahead of the last push, so that I can orient myself in one call.
 49a. As an agent, I want `plot status` to say how many code commits were made since the head node, so that work a session did without recording it is noticed and backfilled.
-49b. As an agent, I want `plot status` to give the number of statements in the context, each report with how far it is behind (where one exists), and how many are open, so that a report that is behind and unsettled questions are seen at the start of every session.
+49b. As an agent, I want `plot status` to give the number of statements in the context, each report with how far it is behind (where one exists), each label in use with its count, the twigs that hang from the path and the branches not merged into `main`, so that a report that is behind and what is unsettled are seen at the start of every session.
 49c. As an agent, I want `plot commit` to warn about a long statement and to list the statements resting on the files my node references, so that a revision that should supersede an earlier statement is caught. Neither ever refuses the commit.
 49d. As an agent, I want `plot context` and `plot log` to take `--label` and `--without-label`, so that a long path can be read in part.
 
@@ -177,7 +178,7 @@ Specified and built 2026-12-17. The examples use a corpus named `sync`.
 99. As an agent, I want a digest to be stale also while a digest living in its corpus is stale, so that a change at the bottom is reported at every level at once.
 100. As an agent, I want `plot commit --confirm <digest>` to record that a digest still covers its corpus, as a chore, so that rewriting can stop at the first level whose wording still holds without committing the same text again.
 101. As an agent, I want `plot status` to report corpora on one line ("Corpora: 3 digests, 1 stale (sync); 12 naked nodes"), also when the path has no corpus and no digest (story 125), so that a stale digest is seen at the start of every session.
-102. As an agent, I want the number of statements `status` gives to be the number `plot context` shows, and the number of open statements to count the whole path, so that the size tells me when to digest and no open statement is hidden by a fold.
+102. As an agent, I want the number of statements `status` gives to be the number `plot context` shows, so that the size tells me when to digest.
 103. As an agent, I want `plot corpus` to list each corpus with its digest, whether the digest is stale, the number of nodes in it and what it sits under, so that I see the levels in one call.
 104. As an agent, I want `plot corpus sync` to list the nodes of sync one statement per line, so that I can open one corpus without reading the rest of the context again.
 105. As an agent, I want `log`, `grep`, `refs`, `drift`, `diff` and the statements `commit` lists as resting on a file to look at every node on the path, folded or not, so that folding changes what I read and never what the tool checks.
@@ -193,7 +194,7 @@ The digest skill:
 112. As an agent, I want the skill to make a digest point at what it leaves out without giving it, and keep the reason for each rejected direction, so that a reader knows when to open the corpus and seldom has to for "why not".
 113. As an agent, I want the skill to rewrite stale digests from the lowest one upward, at the start of a session or when asked, and to confirm the first digest whose wording still holds and stop there, so that one new node costs as little rewriting as the change deserves.
 114. As an agent, I want the skill to take the naked nodes that belong to a corpus into the rewritten digest, and to place digests under a higher digest when the top fills with them, so that the levels grow as the project does.
-115. As an agent, I want the **Plot** skill to say how to read at three depths (the digest's line in the context, `plot show` for its body, `--unfold` or `plot corpus <name>` for the nodes), so that a session opens a corpus only when its task reaches into it.
+115. As an agent, I want the **Plot** skill to say how to read at three depths (the digest's line in the context, `plot show` for its body, `--unfold` or `plot corpus <name>` for the nodes), and to tell a session to read the nodes before it starts whenever a digest's line is about what it is going to make or answer, so that it follows what the line leaves out and leaves closed only what its task does not touch.
 115a. As an agent, I want the digest skill to write an index digest for a corpus whose nodes are entries looked up by name, with every entry named in the line and a paragraph per entry in the body, so that a session knows from the context which entries exist.
 
 ### The growth number in `status`
@@ -241,7 +242,7 @@ The digest skill:
 150. As an agent, I want the pass to end by proposing new groups among the naked nodes that are left, each with the one line it would come to and why it is worth a digest, so that the person decides on the line and not on a topic name.
 151. As a person, I want the agent to digest only the groups I agree to, so that no part of the reasoning is hidden behind a line I have not read.
 152. As an agent, I want the tests the skill already has for a group (settled, read around, comes to one line, about 8 statements or more, a clear edge) to apply unchanged, so that a pass does not fold what should stay shown.
-153. As an agent, I want the pass to leave at the top what every session needs, anything labelled `open` and the part being worked on, so that the count of naked nodes is never driven to zero.
+153. As an agent, I want the pass to leave at the top what every session needs, what a twig or a pending branch would replace and the part being worked on, so that the count of naked nodes is never driven to zero.
 154. As an agent, I want the pass to leave statements worded as they are, so that restating stays the restate skill's work and a pass adds digests and nothing else.
 155. As an agent, I want the pass done when `plot status` reports no stale digest, the marker is made, and every naked node since the last pass was either taken, put in a group the person answered on, or left at the top for a reason I can give, so that I know when to stop.
 156. As a person, I want the agent to tell me at the end what it folded, what it renamed and how many nodes it left at the top, in plain words, so that I can object to any of it.
@@ -398,6 +399,8 @@ Made 2026-12-17 while writing the stories above. The design names the rules; the
 
 - **Header lines.** `corpus <name>` (repeatable) says where a node lives. `digest <name>` says which corpus it stands for; a bare `digest` line marks the digest of the top. `takes <node>` (repeatable) names the nodes a digest places in its corpus. `confirms <node>` names the digest a chore confirms. The parser skips lines it does not know, so a Plot from before these lines reads such a graph as it reads one today: every node in full, digests as ordinary statements.
 - **Options on `commit`:** `--corpus <name>`, `--digest-of <name>`, `--digest`, `--take <node>`, `--confirm <digest>`. A corpus name is one word of letters, digits, `-` and `_`.
+- **Scopes (2026-12-31).** `scope <name>` marks the scope of a corpus, made with `--scope-of <name>`, with `--take <node>` to file nodes in it. With `--corpus <outer>` its corpus sits inside that one; a new scope that names none stays where the old one was, and a loop is refused. It goes with no digest, chore, twig or merge. It supersedes every current scope of its corpus without being told, and may supersede no other kind of node; a digest may not supersede a scope. Superseding the scope of another name renames that corpus as a digest does. A scope is no statement of the context: `context` gives it in `scopes`, `status` names the corpora without one in `corpora.unscoped`, and it is in no corpus, the top included. After a merge a corpus may have two; both are shown until the next one. A Plot from before scopes shows a scope as a plain statement.
+- **After a commit into a corpus** the output has `filed`: the corpus and its scope, and in `ask` what it needs: `write` (no scope yet, with the names of the others), `split` (20 statements or more of its own, 10 or more of them since a scope of it or of a corpus inside it was written, no digest) or `renew` (each fifth statement since then). `statements` lists what the ask is about. A statement that replaces one in a corpus and names none draws a warning.
 - **Membership adds up.** A node is in a corpus when it names it, or when any digest of that corpus on the path takes it, superseded digests included. A new digest names only the nodes it adds. A node leaves a corpus only by being superseded, or with all of it when the corpus is renamed.
 - **Renaming.** A digest of B that supersedes a digest of A renames A to B on every path that holds it, current or superseded: A reads as B on `corpus` and `digest` lines and through `takes`, and in `--json`. Renames are followed in a chain. A digest with the same name as the one it supersedes is a rewrite, also where another branch renamed the corpus. The renaming digest lives where the old one lived unless `--corpus` places it. `commit` prints "bake is now report, 18 nodes".
 - **The tidy marker** is a chore with the label `tidy`; a statement with that label is none. The growth number is the naked statements that are not ancestors of the latest marker on the path. In `--json` it is `corpora.sinceTidy`, null before the first pass, and `corpora` is null only while the path has no statement.
@@ -420,7 +423,7 @@ Made 2026-12-23 while writing and building the stories above.
   | Conventions | Stays in the skills |
   |---|---|
   | What to record and what not, including what the person tells the agent | How to commit, reference, supersede, branch, merge, push and pull |
-  | How a statement and its body are worded: one fact, no status words, sources and premises | What `open`, `tidy`, `--chore` and `--supersedes` do |
+  | How a statement and its body are worded: one fact, no status words, sources and premises | What `--twig`, `tidy`, `--chore` and `--supersedes` do |
   | How a statement is read, such as one that names no source being taken as given | What to do with each line of `plot status` |
   | When to commit, and whether to ask the person first | How to talk to the person about Plot |
   | Labels a project uses beyond the ones the CLI knows, such as `backfill` | What to do when a request does not fit the context history |
