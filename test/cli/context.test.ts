@@ -210,3 +210,27 @@ test("commands that do not load references leave them out instead of showing non
   expect(p.ok(["context"]).nodes[0].refs).toHaveLength(1);
   expect(p.ok(["show"]).nodes[0].refs).toHaveLength(1);
 });
+
+test("context --page gives a long list in pages that fit one printout, each statement once and in order", () => {
+  const p = plotProject();
+  const long = (i: number) => `Rule ${i} ${"holds for every page of the report ".repeat(25)}`.trim();
+  const said = Array.from({ length: 40 }, (_, i) => long(i));
+  for (const s of said) p.commit(s);
+  const whole = p.ok(["context", "--brief"], { text: true }).trimEnd();
+  expect(whole.length).toBeGreaterThan(30_000);
+  const pages = [1, 2].map((n) => p.ok(["context", "--brief", "--page", String(n)], { text: true }).trimEnd());
+  for (const page of pages) expect(page.length).toBeLessThan(30_000);
+  expect(pages[0]).toStartWith("Page 1 of 2; go on with the same command and --page 2\n\n");
+  expect(pages[1]).toStartWith("Page 2 of 2, the last\n\n");
+  expect(pages.map((x) => x.slice(x.indexOf("\n\n") + 2)).join("\n")).toBe(whole);
+});
+
+test("context --page on a short list gives all of it, and refuses what it cannot give", () => {
+  const { p, ids } = twoDirections();
+  const args = ["context", "--brief", "--with", ids.i1!];
+  const whole = p.ok(args, { text: true });
+  expect(whole).toContain("Main says yes, with a limit\n\nNamed from elsewhere:\n");
+  expect(p.ok([...args, "--page", "1"], { text: true })).toBe(`Page 1 of 1, all of it\n\n${whole}`);
+  for (const page of ["2", "0", "x"]) expect(p.run(["context", "--brief", "--page", page], { text: true }).code).toBe(1);
+  expect(p.run(["context", "--page", "1"]).code).toBe(1);
+});

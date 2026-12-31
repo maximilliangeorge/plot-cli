@@ -81,7 +81,23 @@ if [ -f "$conventions" ]; then
   fi
   # Without this line, sessions read the conventions and then only searched the
   # statements, and missed what they had no word for.
-  echo "Then read every statement: plot context --brief, not cut short or filtered. A search finds only what you already thought of, and what the person said earlier may bear on your task under another word. A line marked [digest of <name>, <n> nodes] stands for that many statements and gives only what they come to. When such a line is about the kind of thing you are about to make or answer, read the statements behind it before you start (plot corpus <name>), and follow them like any others."
+  # A list too long for one printout is asked for in pages, by exact command.
+  # Told to run the plain command, sessions got the beginning of it and a file,
+  # and many then searched that file instead of reading it. Conventions and
+  # statements in one command ran over sooner. A plot from before --page
+  # refuses it, and gets the plain command.
+  pages=$("$PLOT" context --brief --page 1 2>/dev/null | sed -n '1s/^Page 1 of \([0-9][0-9]*\).*/\1/p')
+  if [ "${pages:-1}" -gt 1 ]; then
+    echo "Then read every statement. The list is too long for one printout and comes in $pages pages. Run each of these as a command of its own, not cut short or filtered:"
+    page=1
+    while [ "$page" -le "$pages" ]; do
+      echo "  plot context --brief --page $page"
+      page=$((page + 1))
+    done
+  else
+    echo "Then read every statement: plot context --brief, as a command of its own, not cut short or filtered."
+  fi
+  echo "A search finds only what you already thought of, and what the person said earlier may bear on your task under another word. A line marked [digest of <name>, <n> nodes] stands for that many statements and gives only what they come to. When such a line is about the kind of thing you are about to make or answer, read the statements behind it before you start (plot corpus <name>), and follow them like any others."
   # These stand in the skill as well. Many sessions never open it, whatever the
   # lines above say. Without the first four, a rule that the person changed was
   # recorded beside the old one as a conflict, and later sessions, finding that

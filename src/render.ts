@@ -1,4 +1,5 @@
 // The only place output formats live: every command's data as plain text.
+import { refuse } from "./errors";
 import type * as C from "./commands";
 import type * as U from "./update";
 
@@ -109,6 +110,30 @@ function fullNode(n: C.NodeView): string {
 
 function docChanges(changes: { path: string; change: string }[]): string[] {
   return changes.map((c) => `  ${c.change.padEnd(8)} ${c.path}`);
+}
+
+// Agent harnesses put a longer printout in a file and show only its beginning:
+// Claude Code does so past 30,000 characters. Sessions then searched the file,
+// and many never saw the whole list. The room left is for the conventions,
+// about 10,000 characters, which sessions often print in the same command.
+const PAGE = 18_000;
+
+/** One page of a long list. No block is split, so one longer than a page has a page to itself. */
+function onePage(blocks: string[], sep: string, page: number): string {
+  const pages: string[][] = [[]];
+  let size = 0;
+  for (const b of blocks) {
+    if (size && size + sep.length + b.length > PAGE) {
+      pages.push([]);
+      size = 0;
+    }
+    size += (size ? sep.length : 0) + b.length;
+    pages.at(-1)!.push(b);
+  }
+  const all = pages.length;
+  if (page > all) refuse(all === 1 ? "the list has only one page" : `the list has only ${all} pages`, `the same command with --page ${all}`);
+  const next = page < all ? `; go on with the same command and --page ${page + 1}` : page > 1 ? ", the last" : ", all of it";
+  return `Page ${page} of ${all}${next}\n\n${pages[page - 1]!.join(sep)}`;
 }
 
 export function renderText(r: Result): string {
@@ -278,11 +303,11 @@ export function renderText(r: Result): string {
     case "context": {
       const blocks = r.nodes.map((n) => (r.brief ? contextLine(n) : nodeBlock(n)));
       const sep = r.brief ? "\n" : "\n\n";
-      let out = blocks.length ? blocks.join(sep) : `(no statements on ${r.scope})`;
-      if (r.with.length) {
-        out += `\n\nNamed from elsewhere:\n` + r.with.map((n) => (r.brief ? `${n.id} ${n.statement}` : nodeBlock(n))).join(sep);
-      }
-      return out;
+      const extra = r.with.map((n) => (r.brief ? `${n.id} ${n.statement}` : nodeBlock(n)));
+      if (extra.length) extra[0] = `${r.brief ? "\n" : ""}Named from elsewhere:\n${extra[0]}`;
+      if (!blocks.length) blocks.push(`(no statements on ${r.scope})`);
+      blocks.push(...extra);
+      return r.page === undefined ? blocks.join(sep) : onePage(blocks, sep, r.page);
     }
     case "log":
       return r.nodes.map((n) => `${n.id} ${n.statement}${marks(n)}`).join("\n");
