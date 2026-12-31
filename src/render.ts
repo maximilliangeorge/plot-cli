@@ -123,11 +123,33 @@ function scopeBlock(scopes: C.CorpusScope[]): string {
   return [
     "What each corpus holds. File a new statement in the one it fits best, the innermost one (--corpus <name>):",
     ...under(null, 1, []),
-    ...(scopes.some((c) => c.folded) ? ["The statements of a folded corpus are left out below. To read them: plot corpus <name>…, or plot grep <text> --corpus <name>"] : []),
+    ...(scopes.some((c) => c.folded) ? ["The statements of a folded corpus are left out below. To read them: plot corpus <name>…. To find the ones your task touches: plot grep --folded \"<what you were asked, word for word>\""] : []),
   ].join("\n");
 }
 
 type Filed = { name: string; nodes: number; folded?: boolean; scopes: { statement: string }[]; ask: "write" | "split" | "renew" | null; statements: { id: string; statement: string }[]; others: string[] };
+
+// Of each corpus, plot grep --folded prints this many of the statements that a request touches.
+const TOUCHED_SHOWN = 3;
+
+// By corpus, the one with the closest statement first. Printed in one list, a long request filled it with the
+// corpora that share its common words, and the one statement of another corpus came last or was cut off.
+function foldedLines(nodes: C.NodeView[]): string {
+  const groups = new Map<string, C.NodeView[]>();
+  for (const n of nodes) {
+    const name = n.corpora?.filter(Boolean).join(", ") ?? "";
+    groups.set(name, [...(groups.get(name) ?? []), n]);
+  }
+  return (
+    [...groups]
+      .flatMap(([name, ns]) => [
+        `${name || "in no corpus"}:`,
+        ...ns.slice(0, TOUCHED_SHOWN).map((n) => `  ${n.id} ${n.statement}${marks(n, false)}`),
+        ...(ns.length > TOUCHED_SHOWN ? [`  and ${ns.length - TOUCHED_SHOWN} more${name ? `: plot corpus ${name.replaceAll(", ", " ")}` : ""}`] : []),
+      ])
+      .join("\n") || "Nothing the context leaves out shares a word with it."
+  );
+}
 
 function filedLines(f: Filed): string[] {
   const write = `plot commit --scope-of ${f.name} -m "<what kinds of statements belong in it>"`;
@@ -387,6 +409,7 @@ export function renderText(r: Result): string {
         ...r.nodes.map((n) => (n.digestOf !== undefined ? contextLine(n) : `${n.id} ${n.statement}${marks(n, false)}`)),
       ].join("\n");
     case "grep":
+      if (r.folded) return foldedLines(r.nodes);
       return r.nodes
         .map((n) => [`${n.id} ${n.statement}${marks(n)}`, ...n.matchingLines.map((l) => `    ${l.trim()}`)].join("\n"))
         .join("\n");

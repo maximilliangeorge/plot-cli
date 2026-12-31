@@ -268,6 +268,36 @@ test("grep looks in the corpora that are named and those inside them, folded or 
   expect(p.run(["grep", "support", "--corpus", "nowhere"]).code).not.toBe(0);
 });
 
+test("folding a corpus or bringing it back keeps its scope as it was worded", () => {
+  const { p, scope } = withBilling();
+  const was = p.ok(["show", scope]).nodes[0].statement;
+  const fold = p.ok(["commit", "--scope-of", "billing", "--fold"]).node;
+  expect(fold).toMatchObject({ statement: was, fold: true });
+  expect(p.ok(["commit", "--scope-of", "billing", "--unfold"]).node).toMatchObject({ statement: was, supersedes: [fold.id] });
+  expect(p.run(["commit", "--scope-of", "nowhere", "--fold"]).code).not.toBe(0);
+  expect(p.run(["commit", "--scope-of", "billing"]).code).not.toBe(0);
+});
+
+test("grep --folded finds what the context leaves out by the words of a request, by corpus and the closest first", () => {
+  const { p, refunds } = withBilling();
+  for (const s of ["A letter is signed by two people", "Letters about refunds are sent by post", "A letter gives the phone number", "Letters are kept for a year"]) p.commit(s, "--corpus", "mail");
+  p.commit("Letters are never sent on Fridays");
+  p.commit("Drivers rest after four hours", "--corpus", "tours");
+  p.commit("How letters are written", "--scope-of", "mail", "--fold");
+  p.commit("How tours are run", "--scope-of", "tours", "--fold");
+  const ask = "Please write a letter about the refunds, to be sent today.";
+  // Only what is left out: the refunds in billing and the statement in no corpus are in the context.
+  expect(statements(p.ok(["grep", "--folded", ask]))[0]).toBe("Letters about refunds are sent by post");
+  expect(statements(p.ok(["grep", "--folded", ask]))).toHaveLength(4);
+  const out = p.ok(["grep", "--folded", ask], text);
+  expect(out).toStartWith("mail:\n");
+  expect(out).toContain("and 1 more: plot corpus mail");
+  p.commit("Support handles refunds", "--digest-of", "billing");
+  expect(p.ok(["grep", "--folded", ask], text)).toContain(`billing:\n  ${refunds} Refunds go through support`);
+  expect(p.ok(["grep", "--folded", ask, "--corpus", "billing"]).nodes).toHaveLength(1);
+  expect(p.ok(["grep", "--folded", "Please make it"], text)).toContain("Nothing the context leaves out");
+});
+
 test("several corpora are opened with one command", () => {
   const { p, refunds } = withBilling();
   p.commit("Tours are at noon", "--corpus", "visits");

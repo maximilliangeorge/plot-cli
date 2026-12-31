@@ -170,8 +170,10 @@ Use it only when both hold: the entries are parallel (each could be read without
 A corpus can fold without a digest. Its scope then stands in the list of corpora, marked `folded`, and its statements are left out:
 
 ```
-plot commit --scope-of billing --fold -m "<the scope>"
+plot commit --scope-of billing --fold
 ```
+
+The scope is kept as it is worded, unless `-m` gives a new one.
 
 A scope says what kinds of statements are there and nothing of what they say, so a session has to open the corpus to learn anything from it. That costs less to keep than a digest, since nothing goes stale, and it hides more. Use it when all of these hold:
 

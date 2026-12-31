@@ -617,7 +617,7 @@ function corpusLines(app: App, o: CommitOpts, supersedes: string[], parents: str
   const digest = o.digest ? TOP : o["digest-of"] !== undefined ? corpusName(o["digest-of"]) : undefined;
   let scope = o["scope-of"] !== undefined ? corpusName(o["scope-of"]) : undefined;
   let fold: boolean | undefined;
-  if (o.fold && scope === undefined) refuse("--fold goes with the scope of a corpus, which is then shown in place of its statements", `plot commit --scope-of <corpus> --fold -m "<what belongs in it>"`);
+  if (o.fold && scope === undefined) refuse("--fold goes with the scope of a corpus, which is then shown in place of its statements", "plot commit --scope-of <corpus> --fold");
   if (scope !== undefined) {
     if (digest !== undefined) refuse("a scope is no digest: a corpus can have both, each in a commit of its own", `plot commit --scope-of ${scope} -m "<what belongs in it>"`);
     if (o.chore) refuse("a scope is no chore: later sessions read it", "leave out --chore");
@@ -826,6 +826,12 @@ function filedIn(app: App, node: Node) {
 }
 
 export function commit(app: App, o: CommitOpts) {
+  // Folding a corpus, or bringing it back, says nothing new about what belongs in it, so its scope is kept as it was worded.
+  if (o.message === undefined && o["scope-of"] !== undefined && (o.fold || o.unfold)) {
+    const corp = app.graph.corpora(app.graph.path(app.wt.head()));
+    const at = corp.scopes.get(corp.renamed.get(o["scope-of"]) ?? o["scope-of"]);
+    if (at?.length === 1) o = { ...o, message: at[0]!.statement, body: o.body ?? at[0]!.body };
+  }
   const statement = checkStatement(o.message);
   const warnings: string[] = [];
   if (o["scope-of"] !== undefined) {
@@ -1311,7 +1317,25 @@ function oneCorpus(app: App, name: string) {
   };
 }
 
-export function grep(app: App, text: string | undefined, target: string | undefined, o: ScopeOpts & { corpus?: string[] }) {
+// Words of a request that say nothing about its subject.
+const ASKING = new Set("can could would should will may must please want need make made get give let write add change new use used say tell show see also all any each every some one two our your you her his their there here how what where why well only just out".split(" "));
+
+// The statements that share words with a text, such as what the person asked for: the one that shares most first, where a word
+// that few statements have counts for more. A session that picks the words itself leaves out the one that matters, such as
+// what kind of thing it is making.
+function bearing(among: Node[], text: string): Node[] {
+  const split = (s: string) => [...new Set(s.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 2 && !COMMON.has(w) && !ASKING.has(w)).map((w) => (w.length > 3 ? w.replace(/s$/, "") : w)))];
+  const same = (a: string, b: string) => a === b || (Math.min(a.length, b.length) > 3 && (a.startsWith(b) || b.startsWith(a)));
+  const words = among.map((n) => split(n.statement));
+  const weights = split(text).map((w) => ({ w, weight: Math.log(1 + among.length / words.filter((ws) => ws.some((x) => same(x, w))).length) }));
+  return among
+    .map((n, i) => ({ n, score: weights.reduce((sum, { w, weight }) => (words[i]!.some((x) => same(x, w)) ? sum + weight : sum), 0) }))
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .map((x) => x.n);
+}
+
+export function grep(app: App, text: string | undefined, target: string | undefined, o: ScopeOpts & { corpus?: string[]; folded?: boolean }) {
   if (!text) refuse("give the text to search for", "plot grep <text>");
   const { nodes, label } = app.scope(target, o.all);
   const sup = app.graph.supersededBy(nodes);
@@ -1328,13 +1352,17 @@ export function grep(app: App, text: string | undefined, target: string | undefi
     size = within.size;
     for (const [c, at] of corp.inside) if (at.some((x) => within.has(x))) within.add(c);
   }
-  const hits = nodes.filter((n) => (matches(n.statement) || matches(n.body)) && (!within.size || corp.of.get(n.id)?.some((c) => within.has(c))));
+  const inside = (n: Node) => !within.size || !!corp.of.get(n.id)?.some((c) => within.has(c));
+  const hits = o.folded
+    ? bearing(app.graph.context(nodes).filter((n) => corp.hidden.has(n.id)), text).filter(inside)
+    : nodes.filter((n) => (matches(n.statement) || matches(n.body)) && inside(n));
   return {
     type: "grep" as const,
     scope: label,
     text,
+    folded: o.folded || undefined,
     nodes: hits.map((n) => {
-      const v = view(app, n, { refs: false, supersededBy: sup });
+      const v = view(app, n, { refs: false, supersededBy: sup, corp: o.folded ? corp : undefined });
       return { ...v, matchingLines: n.body.split("\n").filter(matches) };
     }),
   };

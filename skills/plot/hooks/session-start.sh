@@ -98,9 +98,14 @@ if [ -f "$conventions" ]; then
     echo "Then read every statement: plot context --brief, as a command of its own, not cut short or filtered."
   fi
   echo "A search finds only what you already thought of, and what the person said earlier may bear on your task under another word. A line marked [digest of <name>, <n> nodes] stands for that many statements and gives only what they come to. When such a line is about the kind of thing you are about to make or answer, read the statements behind it before you start (plot corpus <name>), and follow them like any others."
-  # Said only where it applies: a folded scope tells what is filed there and nothing of what it says.
-  if "$PLOT" context --brief 2>/dev/null | grep -q '^  *[A-Za-z0-9_-]* ([0-9]*, folded): '; then
-    echo "A corpus marked folded shows only its scope, which names the kinds of statements in it and not what they say. When your task touches one of those kinds, read them before you start: plot corpus <name> <name>, or plot grep <text> --corpus <name> for one thing."
+  # Said only where they apply: a folded scope tells what is filed there and nothing of what it says.
+  list=$("$PLOT" context --brief 2>/dev/null)
+  if printf '%s\n' "$list" | grep -q '^  *[A-Za-z0-9_-]* ([0-9]*, folded): '; then
+    echo "A corpus marked folded shows only its scope, which names the kinds of statements in it and not what they say. They are left out of the list, and they hold like any others. Before you start, open each folded corpus whose scope covers something in your task: what you make, who it is for, where and when it is used or takes place (plot corpus <name> <name>)."
+  fi
+  # Sessions that chose the words to search for left out the one that mattered, such as what kind of thing they were making.
+  if printf '%s\n' "$list" | grep -q -e '^  *[A-Za-z0-9_-]* ([0-9]*, folded): ' -e '^[0-9a-f]* \[digest of '; then
+    echo "Neither a digest nor a scope names everything it stands for. So before you start, also give Plot the person's message, whole and word for word: plot grep --folded \"<their message>\". It prints, for each corpus, the statements left out that share most words with it. Most will not matter. Read to the end for the one that does, and open its corpus."
   fi
   # These stand in the skill as well. Many sessions never open it, whatever the
   # lines above say. Without the first four, a rule that the person changed was

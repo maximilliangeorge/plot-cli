@@ -76,7 +76,7 @@ const COMMANDS: Record<string, { options: Options; usage: string }> = {
   show: { options: {}, usage: "plot show <node>…" },
   corpus: { options: {}, usage: "plot corpus [name]…" },
   // Case never matters; -i is taken because agents type it out of habit, and a refusal they do not see reads as "nothing found".
-  grep: { options: { ...SCOPE, corpus: { type: "string", multiple: true }, "ignore-case": { type: "boolean", short: "i" } }, usage: "plot grep <text>[\\|<text>]… [branch or node] [--corpus <name>]… [--all]" },
+  grep: { options: { ...SCOPE, corpus: { type: "string", multiple: true }, folded: { type: "boolean" }, "ignore-case": { type: "boolean", short: "i" } }, usage: "plot grep <text>[\\|<text>]… [branch or node] [--corpus <name>]… [--all] | --folded \"<a request, word for word>\"" },
   diff: { options: { doc: { type: "string" } }, usage: "plot diff <a> [b] | --doc <document> <node> [node]" },
   refs: { options: SCOPE, usage: "plot refs <file> [branch or node] [--all]" },
   drift: { options: SCOPE, usage: "plot drift [branch or node] [--all]" },
