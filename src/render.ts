@@ -1,4 +1,5 @@
 // The only place output formats live: every command's data as plain text.
+import { refuse } from "./errors";
 import type * as C from "./commands";
 import type * as U from "./update";
 
@@ -109,6 +110,29 @@ function fullNode(n: C.NodeView): string {
 
 function docChanges(changes: { path: string; change: string }[]): string[] {
   return changes.map((c) => `  ${c.change.padEnd(8)} ${c.path}`);
+}
+
+// Agent harnesses put a longer printout in a file and show only its beginning:
+// Claude Code does so past 30,000 characters. Sessions then searched the file,
+// and many never saw the whole list. The room left is for the line on top.
+const PART = 28_000;
+
+/** One part of a long list. No block is split, so one longer than a part has a part to itself. */
+function onePart(blocks: string[], sep: string, part: number): string {
+  const parts: string[][] = [[]];
+  let size = 0;
+  for (const b of blocks) {
+    if (size && size + sep.length + b.length > PART) {
+      parts.push([]);
+      size = 0;
+    }
+    size += (size ? sep.length : 0) + b.length;
+    parts.at(-1)!.push(b);
+  }
+  const all = parts.length;
+  if (part > all) refuse(all === 1 ? "the list has only one part" : `the list has only ${all} parts`, `the same command with --part ${all}`);
+  const next = part < all ? `; go on with the same command and --part ${part + 1}` : part > 1 ? ", the last" : ", all of it";
+  return `Part ${part} of ${all}${next}\n\n${parts[part - 1]!.join(sep)}`;
 }
 
 export function renderText(r: Result): string {
@@ -278,11 +302,11 @@ export function renderText(r: Result): string {
     case "context": {
       const blocks = r.nodes.map((n) => (r.brief ? contextLine(n) : nodeBlock(n)));
       const sep = r.brief ? "\n" : "\n\n";
-      let out = blocks.length ? blocks.join(sep) : `(no statements on ${r.scope})`;
-      if (r.with.length) {
-        out += `\n\nNamed from elsewhere:\n` + r.with.map((n) => (r.brief ? `${n.id} ${n.statement}` : nodeBlock(n))).join(sep);
-      }
-      return out;
+      const extra = r.with.map((n) => (r.brief ? `${n.id} ${n.statement}` : nodeBlock(n)));
+      if (extra.length) extra[0] = `${r.brief ? "\n" : ""}Named from elsewhere:\n${extra[0]}`;
+      if (!blocks.length) blocks.push(`(no statements on ${r.scope})`);
+      blocks.push(...extra);
+      return r.part === undefined ? blocks.join(sep) : onePart(blocks, sep, r.part);
     }
     case "log":
       return r.nodes.map((n) => `${n.id} ${n.statement}${marks(n)}`).join("\n");

@@ -55,8 +55,9 @@ const COMMANDS: Record<string, { options: Options; usage: string }> = {
       expand: { type: "string" },
       with: { type: "string", multiple: true },
       unfold: { type: "string", multiple: true },
+      part: { type: "string" },
     },
-    usage: "plot context [branch or node] [--all] [--brief] [--expand <node>] [--with <node>]… [--unfold <corpus>]… [--label <l>]… [--without-label <l>]…",
+    usage: "plot context [branch or node] [--all] [--brief] [--part <n>] [--expand <node>] [--with <node>]… [--unfold <corpus>]… [--label <l>]… [--without-label <l>]…",
   },
   log: {
     options: {
@@ -164,6 +165,8 @@ async function run(argv: string[], env: NodeJS.ProcessEnv): Promise<Result | "he
     case "merge":
       return C.merge(app, pos[0], o);
     case "context":
+      if (o.part !== undefined && !/^[1-9]\d*$/.test(o.part)) throw new Refusal(`--part takes a number from 1, not ${o.part}`, "plot context --brief --part 1");
+      if (o.part !== undefined && o.json) throw new Refusal("--part splits the printed list, and --json gives all of it at once", "plot context --json, without --part");
       return C.context(app, pos[0], o);
     case "log":
       return C.log(app, pos[0], o);

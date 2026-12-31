@@ -81,7 +81,23 @@ if [ -f "$conventions" ]; then
   fi
   # Without this line, sessions read the conventions and then only searched the
   # statements, and missed what they had no word for.
-  echo "Then read every statement: plot context --brief, not cut short or filtered. A search finds only what you already thought of, and what the person said earlier may bear on your task under another word."
+  # A list too long for one printout is asked for in parts, by exact command.
+  # Told to run the plain command, sessions got the beginning of it and a file,
+  # and many then searched that file instead of reading it. Conventions and
+  # statements in one command ran over sooner. A plot from before --part
+  # refuses it, and gets the plain command.
+  parts=$("$PLOT" context --brief --part 1 2>/dev/null | sed -n '1s/^Part 1 of \([0-9][0-9]*\).*/\1/p')
+  if [ "${parts:-1}" -gt 1 ]; then
+    echo "Then read every statement. The list is too long for one printout and comes in $parts parts. Run each of these as a command of its own, not cut short or filtered:"
+    part=1
+    while [ "$part" -le "$parts" ]; do
+      echo "  plot context --brief --part $part"
+      part=$((part + 1))
+    done
+  else
+    echo "Then read every statement: plot context --brief, as a command of its own, not cut short or filtered."
+  fi
+  echo "A search finds only what you already thought of, and what the person said earlier may bear on your task under another word."
   # These stand in the skill as well. Many sessions never open it, whatever the
   # lines above say. Without the first four, a rule that the person changed was
   # recorded beside the old one as a conflict, and later sessions, finding that
