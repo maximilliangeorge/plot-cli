@@ -27,7 +27,7 @@ The graph is saved on its own git branch, which shares no history with the code:
 - `97a28` A store fully separate from the project's repository is kept as the choice outside git or on opt-out, not the default.
 - `29ce` In a git project the graph lives in the repository's shared git folder, `.git/gaggle/`, which every worktree sees.
 - `2dca` Each worktree's `.gaggle/` holds only its head and working documents, and is hidden from git through `.git/info/exclude`.
-- `b9cb` gaggle keeps a short `README.md` in `.gaggle/` that points to `.git/gaggle/` and to `gaggle log`, because the folder looks empty to a person.
+- `b9cbc` gaggle keeps a short `README.md` in `.gaggle/` that points to `.git/gaggle/` and to `gaggle log`, because the folder looks empty to a person.
 - `c717` `gaggle push` writes the graph onto a dedicated `gaggle` git branch without checking it out and pushes it; `gaggle pull` fetches it and takes in its nodes.
 - `f448` There is no separate local save of the graph.
 - `6846` Git repositories come first; plain folders come later, with everything in `.gaggle/`.

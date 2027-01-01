@@ -3,7 +3,7 @@
 
 **Commands take git's names, print text or --json, refuse with a next step, and never lose a commit or move a branch another session has moved.**
 
-Digest `5aec`.
+Digest `0631`.
 
 Where a command means the same as in git, it takes git's name. [8eef]
 
@@ -22,6 +22,8 @@ cherry-pick copies a node's statement, body, references and labels, never its do
 pull fast-forwards a branch that only moved on the remote, and moves a worktree's head along when it has no unsaved edits. A remote branch whose tip this graph already had but whose name is gone here counts as deleted and is not recreated by pull. push fetches first and refuses when the remote has nodes this graph lacks. [e443 9ed3 1393]
 
 GAGGLE_TTY forces terminal detection and GAGGLE_DATE fixes the date written into nodes; both exist for tests. [a0e6]
+
+gaggle grep searches statements and bodies as plain text, in any case; a\|b finds either one, and -i is accepted and changes nothing. Other regular expressions were dropped, since sessions almost never wrote any and a dot or bracket in a statement is easier to find as plain text. Maximillian agreed. [37e2]
 
 Kept outside this corpus: merge, drift, and what the commands do with corpora and digests.
 
@@ -55,5 +57,6 @@ Kept outside this corpus: merge, drift, and what the commands do with corpora an
 - `a0f3` Commands that do not load references leave `refs` out of their JSON.
 - `ee57` gaggle status (first line) and commit (last line) print the project folder whose graph they use.
 - `76c4` `gaggle status` gives the number of statements in the context, and names a report on a `Report:` line only where one exists, with how many statements it is behind.
+- `37e2` `gaggle grep` takes `-i` and `a\|b` as the usual grep does, and searches for anything else as plain text
 - `c36c` `gaggle cherry-pick` copies a statement's body, references and labels with it, never its document edits
 - `14dd` `gaggle cherry-pick` leaves the labels of a chore behind and says so, since they mark work done on the branch the chore was made on

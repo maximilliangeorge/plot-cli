@@ -3,7 +3,7 @@
 
 **A restate pass brings older statements in line with the project's conventions, only when a person asks.**
 
-Digest `1d85`.
+Digest `ef23`.
 
 What it is. A skill that supersedes statements breaking a current convention with restated ones, since a node cannot be rewritten: its ID is the hash of its file. It plans first and is approved by group; anything that takes a decision goes to the person one by one. [d24c]
 
@@ -14,6 +14,8 @@ When it runs. Only when a person asks. Neither an update nor a changed conventio
 What it covers. The current gaggle branch, every one when the person asks, or only the statements they agreed to bring in line. Superseding holds only on one path, so a statement on several branches is restated on each, in the same words where their conventions agree, and a later merge lists both copies. No CLI flag was needed for this. [7006]
 
 Corpora and digests. A pass reads every corpus unfolded, since a statement behind a digest still stands. A restated node is committed in each corpus of the node it restates; left out, it would be naked and its fact would leave the corpus. A pass names no corpus and moves no naked node into one, which stays the digest skill's judgement. It ends by having that skill rewrite the digests it made stale, whose one line should not change: if it seems to, a restated statement changed meaning and the pass stops. A digest itself is never restated. [149c e489 b7b7 1d3e]
+
+Not tried. A second pass, which checks only what changed after the marker of the first. [4373d]
 
 ## Statements
 
@@ -26,3 +28,4 @@ Corpora and digests. A pass reads every corpus unfolded, since a statement behin
 - `436a` A restate pass runs only when a person asks, and neither an update nor a changed convention calls for one
 - `3a07` A restate pass ends with a chore labelled `restate` that names the node the conventions were last changed at, and the next pass checks older nodes only against what changed after it
 - `7006` A restate pass covers the current gaggle branch, every gaggle branch when the person asks, or only the statements they agreed to bring in line
+- `4373d` A second restate pass, which checks only what changed after the marker of the first, has not been tried
