@@ -1,0 +1,10 @@
+parent 2085e59c7367c2dd6e2fa10aa8547f49d2b8106f5c00c83758cd784af11e2ab5
+documents b368a400e9fb66d9488558e383a1f4bc3940ba71ce369db038f2da42a958a2f0
+code main 94ee1cef89c6804f60eb203aa82caa345b31ecb3
+scope retrofit-benchmark
+author claude with Maximillian
+date 2026-12-31T16:29:11Z
+
+How the retrofit skill is tested on copies of projects, and what those runs check
+
+Agreed with Maximillian on 2026-12-31, when the statements outside every corpus were sorted into corpora with scopes.

@@ -1,0 +1,10 @@
+parent 73c0cf78f6fca924905a30519dc965f7a9414edd13af9de45879b43666193567
+documents fa9b6be6bea4e2d252f30ab636f497007dcad171d2c4f9f7f9a360af74577eed
+code feat/folds 0b2f6b9efbc284f2c5d77f8cb8a47066d2d0d5ba
+corpus scopes
+author claude
+date 2026-12-31T19:05:58Z
+
+Sessions still miss a folded statement when it is filed under another subject and the request does not name what it is about
+
+An example: somebody asks about an invoice by its number, and only the invoice's file says which customer it is for, about whom something is recorded under a subject that has nothing to do with invoices. Tried and left out on 2026-12-31: telling sessions in the session-start message to search again with the names they find, and telling them to search only after reading the files. Neither changed much. A trial of a tip after each written file, as an example of the steers of 0b95, brought mostly statements that did not matter and found few of the missed ones. Part of the misses are sessions that never look up what the request points to, which Plot does not reach.

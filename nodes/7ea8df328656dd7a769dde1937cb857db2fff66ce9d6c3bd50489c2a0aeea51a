@@ -1,0 +1,11 @@
+parent ad0a5e5cd43379791a9aa52552f59c31b837eee00239bc2d3d5f60309937dd4f
+chore
+documents b368a400e9fb66d9488558e383a1f4bc3940ba71ce369db038f2da42a958a2f0
+code main 94ee1cef89c6804f60eb203aa82caa345b31ecb3
+label tidy
+author claude
+date 2026-12-31T18:00:01Z
+
+Tidied: 332 statements filed in corpora, four groups folded, 10 left at the top
+
+Filed under scopes, with Maximillian's yes on 2026-12-31: 332 statements, in 31 new corpora and the 10 that existed. Digests rewritten: commands, restate, install, setup. New digests, their lines approved the same day: survey, cl-bench, multi-step-swe, rename. The corpus release-log keeps its statements in view: it is to fold under its scope once that is released, since a digest there would go stale with every release. The ten statements left at the top are rules for all work.

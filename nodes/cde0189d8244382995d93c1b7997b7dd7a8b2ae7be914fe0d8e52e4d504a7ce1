@@ -1,0 +1,23 @@
+parent 496abc2b4f2fdec400fdc66f7c9b54d3ffe22950454b23a0d0483f06d633d269
+documents b368a400e9fb66d9488558e383a1f4bc3940ba71ce369db038f2da42a958a2f0
+code main 94ee1cef89c6804f60eb203aa82caa345b31ecb3
+corpus benchmarks
+digest survey
+author claude (digest)
+date 2026-12-31T17:59:35Z
+
+SlopCodeBench and EvoCode-Bench are the public benchmarks not yet run that came closest to fitting Plot; Maximillian still wants one that shows how it helps
+
+The goal. Maximillian wants to see how Plot helps on real public benchmarks that are relevant to what it does, and has struggled to find ones that fit. The person asked MemDev-Bench's authors to release it; whether they replied is not recorded. [a36e 184c]
+
+The first survey, on 2026-12-17, found five benchmarks that take a coding agent with a plugin as its memory: agent-memory-bench, MemDev-Bench, CL-Bench, DreamBench-SWE and the stale-instruction-file study. It read abstracts and landing pages, no harness code. Those that need an adapter to store and look up entries would score Plot as a search index, and its body names them. None tests keeping alternative lines of work apart. [d777]
+
+The person chose CL-Bench, DreamBench-SWE and the stale-instruction-file study from it on 2026-12-17. Two of the three turned out unusable as released. DreamBench-SWE withholds the tests that score each session. The stale-instruction-file study has no runner and its projects have no git history, so both would have to be made up. What came of CL-Bench is in the corpus cl-bench. [ae6e 9dd9 905b]
+
+A second survey, on 2026-12-19, found nothing that fits better than Multi-step SWE, SlopCodeBench or EvoCode-Bench, and its body lists what was rejected. Multi-step SWE was run and dropped (the corpus multi-step-swe). [ff47]
+
+SlopCodeBench runs each checkpoint of a changing spec in a fresh session with only the working folder kept, and publishes Claude Code baselines in that setting. Its checkpoints mostly extend the spec, so it tests building on earlier work more than noticing a replaced decision. [f0f2]
+
+EvoCode-Bench gives 5 to 15 rounds of change requests in one codebase, and 42 of its 227 rounds overturn an earlier decision. Its published scores come from one continuous session, the mismatch CL-Bench had, so every arm would have to be run fresh by us. [d087 fea5]
+
+Two more were looked at. SpecDrift-Bench tests keeping to fixed constraints over ten requests; it was an early pilot with no published results. Recovery-Bench tests recovering a broken state, not decisions. [64cf 2552]

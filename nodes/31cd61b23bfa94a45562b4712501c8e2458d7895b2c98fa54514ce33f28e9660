@@ -1,0 +1,12 @@
+parent 68236beac56ff69bf11c6161de8dd73c122b7769e287265570234845889f68a6
+supersedes e82c19642c75a83c9fb1a87cbe1a52c8fdd7bb227dd9141ddcf31af260130eaf
+documents b07f19e0990cbf8e073f5096f6e28271d55f71118e0474e7153a16f1048cf9e9
+code feat/folds 1f183f5ca5826cd0eed7a37cecfd35f40309f884
+ref src/graph.ts 1f183f5ca5826cd0eed7a37cecfd35f40309f884
+corpus scopes
+author claude with Maximillian
+date 2026-12-31T16:34:50Z
+
+A corpus folds under its scope alone when the scope is written with --fold, and never by default
+
+Asked for by Maximillian on 2026-12-31: "build folds". Never the default, since a scope says what kinds of statements a corpus holds and not what they say, so a rule in it would be out of sight. In place of e82c, which left this out of the first version of scopes. Built on feat/folds; a corpus with a digest is refused unless the scope supersedes that digest.

@@ -1,0 +1,23 @@
+parent 20637b5d46fb51f8a17db3b0b13fbd1a696a3d7d05c47d8340512a5528f92a91
+documents b368a400e9fb66d9488558e383a1f4bc3940ba71ce369db038f2da42a958a2f0
+code main 94ee1cef89c6804f60eb203aa82caa345b31ecb3
+corpus benchmarks
+digest multi-step-swe
+author claude (digest)
+date 2026-12-31T17:59:36Z
+
+Multi-step SWE is dropped, as its steps repeat what must hold; and a long benchmark batch runs as its own systemd user service, never from an agent session
+
+The decision. Maximillian agreed on 2026-12-24 to drop it, whichever model would run it. Its steps repeat what must hold and the rest can be read from the code, so it cannot show what a memory does. That was read from all the failed steps of the three tasks that were run; the other tasks were only skimmed. [61d4 adb0]
+
+The result. The paired runs on DeepSeek V4.1 Flash showed no difference between Plot and no memory: 34 of 58 valid steps against 38 of 62. Runs of the same arm differed more than the arms did. An earlier single run with Plot had passed all six steps of task 21. Some tasks have the agent keep notes itself, so the arm without memory was not without notes. [73d5 e4a0 e008]
+
+A rule that holds for any benchmark. A long batch runs as its own systemd user service. Started from inside an agent session, it died when that session's processes were stopped, which happened twice. [db9b]
+
+For a later run in this harness. Stop at a payment error, give the arm without memory a git repository too, and keep Plot's store out of what a checker searches. [adb0]
+
+How it was set up. Harbor starts every step as a fresh session, and only /app carries over. There were three arms, no memory, notes and Plot, with instructions worded alike for the last two. DeepSeek was chosen because its published runs used Claude Code, so a comparison existed. A smoke task passed from end to end. [a5da feae e609 62e6]
+
+Machines. The Mac refuses the tasks without network, and 13 tasks leave it open. Task 21 failed even its own solution there until our copy accepted a listing in any order. The react task can be scored on the Mac, and the openssl task only under x86 emulation. The paired runs were moved to the PC. [3824 5a62 1963 25de c0f4 e4ae 75c2]
+
+Costs. Claude Code logs DeepSeek usage at about 100 times what OpenRouter charges. The prices read on 2026-12-22 are in their statement, and they move. [4dc1 e53f]

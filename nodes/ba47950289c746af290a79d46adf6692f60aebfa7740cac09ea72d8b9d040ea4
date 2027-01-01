@@ -1,0 +1,11 @@
+parent 5e5c755b54324aa4d925c884f2f1745c210cc034009d688454304eaf8ac6e0bd
+supersedes 17f4ffd3073b5f5ba93e2878c60df154a05e42cf7cc50256a7efe49faaa53c6f
+documents fa9b6be6bea4e2d252f30ab636f497007dcad171d2c4f9f7f9a360af74577eed
+code main be43d070788f05512efdc52c7c9413fbfc194917
+corpus release-log
+author Maximillian George
+date 2027-01-01T15:44:54Z
+
+0.2.2 is released with corpora that fold under their scope and the search for what the context leaves out
+
+Maximillian said yes on 2027-01-01, after the full benchmark run of the candidate. It also asks for the split of a grown corpus whose scope is kept up (feat/scopes).

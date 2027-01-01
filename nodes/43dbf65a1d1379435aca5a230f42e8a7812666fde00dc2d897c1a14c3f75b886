@@ -1,0 +1,11 @@
+parent 18ebe17ed50346724982ccf17496ea67a33376bb589e69cbb3cb5a10cd3b8c34
+documents b368a400e9fb66d9488558e383a1f4bc3940ba71ce369db038f2da42a958a2f0
+code main 94ee1cef89c6804f60eb203aa82caa345b31ecb3
+scope commands
+takes 37e2986443c51f1b06c5502f6aa334ecdb69640e824dac343f7db512cd74fb5f
+author claude with Maximillian
+date 2026-12-31T16:29:11Z
+
+What each command does, prints and refuses, its options and exit codes, where no narrower corpus covers it
+
+Agreed with Maximillian on 2026-12-31, when the statements outside every corpus were sorted into corpora with scopes.

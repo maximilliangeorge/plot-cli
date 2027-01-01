@@ -1,0 +1,19 @@
+parent cde0189d8244382995d93c1b7997b7dd7a8b2ae7be914fe0d8e52e4d504a7ce1
+documents b368a400e9fb66d9488558e383a1f4bc3940ba71ce369db038f2da42a958a2f0
+code main 94ee1cef89c6804f60eb203aa82caa345b31ecb3
+corpus benchmarks
+digest cl-bench
+author claude (digest)
+date 2026-12-31T17:59:36Z
+
+CL-Bench is a poor fit for Plot, since its published baseline keeps one conversation; the one run made came out below that baseline and above no memory
+
+Why it is a poor fit. The published Claude Code baseline keeps one conversation across all questions, while Plot is for separate sessions. The run used a fresh session per question, so the comparison is between two settings and not two memory systems. The person said so on 2026-12-18 and asked for a wider search. [bcc9]
+
+The run. One rollout of the database exploration task on 2026-12-17, on Sonnet 4.6 through OpenRouter, compared with the published rollout with the same question order and with the baseline without memory. It scored 0.45, against 0.61 and 0.21. Before the database changed halfway it was well behind the published average, and after it about level. It cost 6.33 dollars for 40 questions. [56cf 3dac 7b76 f917 bf68]
+
+What it taught about Plot. A session superseded a statement holding three facts with one that kept one, and the next session lost the other two. Agents also used supersedes to link an unrelated new fact to the head, which hid the older one. [9acd e73d]
+
+How Plot was fitted in. As a subclass of the benchmark's Claude Code system, about 100 to 150 lines. The plugin loads in the Claude Code version the benchmark pins. Claude Code's own memory was off and finished transcripts were moved away, so that only the context history carried over. Whether an answer was right reaches only the next question's session, not the one that gave it. [c19d aa288 f3dc c95a]
+
+Costs and the plan. The published costs were confirmed from the token counts, and about four fifths of each is cached input read back; the settings for OpenRouter are in that statement. More runs were planned for a quiet period around Christmas 2026, on the person's subscription if the terms allow it. That was said the day before the benchmark was found a poor fit, and nothing recorded says whether the plan still holds. [af58 7c5a4]

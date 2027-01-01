@@ -1,0 +1,11 @@
+parent dbe86214dca6d46c3b7e250a1d6c40c99b45a7f7708ae521a864cd6bb856b882
+documents b368a400e9fb66d9488558e383a1f4bc3940ba71ce369db038f2da42a958a2f0
+code main 94ee1cef89c6804f60eb203aa82caa345b31ecb3
+scope restate
+takes 4373deb72e68538d9ba713cf490c0008062a48581ed90c9924231cc72af80ac5
+author claude with Maximillian
+date 2026-12-31T16:29:11Z
+
+How older statements are brought in line with changed conventions, and what such a pass leaves alone
+
+Agreed with Maximillian on 2026-12-31, when the statements outside every corpus were sorted into corpora with scopes.

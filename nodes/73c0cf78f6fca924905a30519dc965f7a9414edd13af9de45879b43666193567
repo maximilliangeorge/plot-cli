@@ -1,0 +1,11 @@
+parent 61deef85189af562fe4673374e930723dfcc88767204211277c419d7c541ddbf
+supersedes 9d1d702f77c793c587444b4e65a6a98851ed50ecfc5f1dd66424d7a6539f7997
+documents fa9b6be6bea4e2d252f30ab636f497007dcad171d2c4f9f7f9a360af74577eed
+code feat/folds 0b2f6b9efbc284f2c5d77f8cb8a47066d2d0d5ba
+corpus scopes
+author claude
+date 2026-12-31T19:05:24Z
+
+Sessions open a folded corpus when their task touches it nearly as well as if its statements were shown
+
+Tried on 2026-12-31 on made-up projects, one of which was kept unseen until Plot was settled, and on a copy of Plot's own context history with its record of releases folded. Sessions followed about as many of the statements as sessions that were shown everything. It replaces the statement that this had not been tried.

@@ -1,0 +1,10 @@
+parent 994583848b865b1e3026f83387650b5b6ea9c58e46c8fe3f21863aa79d8abade
+documents b07f19e0990cbf8e073f5096f6e28271d55f71118e0474e7153a16f1048cf9e9
+code feat/folds 1f183f5ca5826cd0eed7a37cecfd35f40309f884
+corpus scopes
+author claude with Maximillian
+date 2026-12-31T16:34:50Z
+
+Whether sessions open a folded corpus when their task touches it has not been tried
+
+The start message tells them to where a corpus is folded, and says nothing about it elsewhere. To be tried before folds go into a release: sessions whose task needs a statement in a folded corpus should open it about as often as they open a digest.

@@ -1,0 +1,17 @@
+parent 55554c96ac946633da3f3434e2db1bc7b4d8464faa6f84e096fdfd181336b6a3
+documents b368a400e9fb66d9488558e383a1f4bc3940ba71ce369db038f2da42a958a2f0
+code main 94ee1cef89c6804f60eb203aa82caa345b31ecb3
+scope labels
+takes 4c685f3e92503eac440643b36fe2c0cfbb89ac8d719bb621a3f5f64b66e10dcf
+takes 7bb289b227f4845d8be66b75bb4cfa67594d1922166ab6b2ed76c4e5d5811bd2
+takes 8e0fb84c179e5712f96cf9f5108313cb4af4f145a2d9aba3fd587a696a817fdb
+takes 1260e90ba4ce8945d185b8a99d8136f014fa45785a48471b9356ac90aba73433
+takes 808e276f38c01edf61476ab0ab27022eb845209521d2bec0dfe34001716a7413
+takes 2d6271376e4119e0d72d1bda0d1a50729fd7e7fddad83d14e1d33f18c314bc9d
+takes 9491943230aa4b68e75a4756cefd8a7b0333ed342b62e6964c7de9f3e4988c33
+author claude with Maximillian
+date 2026-12-31T16:29:10Z
+
+What labels mean to the tool, how they are written, and which ones Plot offers by default
+
+Agreed with Maximillian on 2026-12-31, when the statements outside every corpus were sorted into corpora with scopes.

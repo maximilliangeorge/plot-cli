@@ -1,0 +1,11 @@
+parent 9b285a29192b6c3d76184edbf81ea4afc0a450619d3a2ec7c0cfe8f949608022
+documents fa9b6be6bea4e2d252f30ab636f497007dcad171d2c4f9f7f9a360af74577eed
+code feat/folds 0b2f6b9efbc284f2c5d77f8cb8a47066d2d0d5ba
+ref src/commands.ts 0b2f6b9efbc284f2c5d77f8cb8a47066d2d0d5ba
+corpus scopes
+author claude
+date 2026-12-31T19:05:24Z
+
+Folding a corpus or bringing it back keeps its scope as it was worded, with no -m
+
+Agents asked to fold did not reword a scope, also when Plot listed what it would hide and asked for that, since they took the scope for the person's words. Left out after a trial: a text beside --fold that says which work the corpus is opened for. Agents wrote the scope again in it, and sessions found no more with it than without.

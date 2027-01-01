@@ -1,0 +1,11 @@
+parent 919ce99943b8c1e2d1ad1c4f405aeddb34d124d286d657437a6793775434f2e9
+documents fa9b6be6bea4e2d252f30ab636f497007dcad171d2c4f9f7f9a360af74577eed
+code feat/folds 0b2f6b9efbc284f2c5d77f8cb8a47066d2d0d5ba
+ref skills/plot/hooks/session-start.sh 0b2f6b9efbc284f2c5d77f8cb8a47066d2d0d5ba
+corpus scopes
+author claude
+date 2026-12-31T19:05:24Z
+
+The session-start message asks for a search with the person's message wherever a digest or a folded scope stands for statements
+
+It helped sessions with digests as much as with folded scopes, since a digest's line leaves out most of what its statements ask for too. The words used as examples in such a line matter: an example that named the thing the tests asked for made the tests pass, and with other examples it did much less.

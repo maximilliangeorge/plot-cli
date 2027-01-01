@@ -1,0 +1,14 @@
+parent 4df8e543c6efdd2e8f96dc3e3bac12c6afa1c2d8f9d95f04289585947bcbe445
+documents b368a400e9fb66d9488558e383a1f4bc3940ba71ce369db038f2da42a958a2f0
+code main 94ee1cef89c6804f60eb203aa82caa345b31ecb3
+scope publishing
+takes e7d8b1ce617332ea7dfe8d84e6e0625ed10b2de7b54bad9545e31b47fd81e476
+takes abd7af659e7dba125b625c0d9d40885d54d666e2fe2637593c8d27c430c7ca31
+takes 65cb00e24f130e508f28d1d0e0b378a4cdf55f85e80a187a10e3542aeb9f6de4
+takes c55dec9e3d23f8d687c84bdbea0c81cab0be1fcede990ef4ca8c8432bba6e540
+author claude with Maximillian
+date 2026-12-31T16:29:10Z
+
+Standing rules for what is released and made public: the release branch, the licence, the skills in the plugin, and which results are published
+
+Agreed with Maximillian on 2026-12-31, when the statements outside every corpus were sorted into corpora with scopes.

@@ -1,0 +1,12 @@
+parent ba47950289c746af290a79d46adf6692f60aebfa7740cac09ea72d8b9d040ea4
+supersedes 3db5f724caaedd64fc4ddca04969cc26f7642ca2b2354e73ea18723b7156c25b
+documents fa9b6be6bea4e2d252f30ab636f497007dcad171d2c4f9f7f9a360af74577eed
+code main be43d070788f05512efdc52c7c9413fbfc194917
+scope release-log
+fold
+author Maximillian George
+date 2027-01-01T15:44:54Z
+
+What went into each release or into main, and when
+
+Agreed with Maximillian on 2026-12-31, when the statements outside every corpus were sorted into corpora with scopes.

@@ -1,0 +1,18 @@
+parent 8102ada745de2d6329e802a1be04642eb566feffd65ad0033aecdce9d24ab5b0
+documents b368a400e9fb66d9488558e383a1f4bc3940ba71ce369db038f2da42a958a2f0
+code main 94ee1cef89c6804f60eb203aa82caa345b31ecb3
+scope working-documents
+takes 82dd96a5b01618a1c4313f895cc6d25594c4d6b4f247dca513aa30143e38320a
+takes b0e21c3e116feb88af7f1ddea05e4d5844554fd35147d2f70938feabf28648f0
+takes c07648e9dcd265a7db85625347a719fd879b49007a0d2878401ceb2d79667eb2
+takes e959f46486bcffd24183ea5e4377eca84dde8b3d923b2c8c617e9e136ea815af
+takes c7c26d44ba0d184e22b34764927d2f68399364a47e73903b14a83da9f4b11b60
+takes b70d04a4477aa9a692b4f0f3509e719d4838e0abafb477b7547cb299f327b658
+takes 70b00a1905ea5d3242399d9845edb6b48cc9d243359098481c30e49bf6efef92
+takes c549ee4622f903305c1974c72c2f72888dbd318c56624409d77269453c1837ec
+author claude with Maximillian
+date 2026-12-31T16:29:10Z
+
+How documents in .plot/files/ are kept, saved and swapped with the head, and which of this project's documents live there
+
+Agreed with Maximillian on 2026-12-31, when the statements outside every corpus were sorted into corpora with scopes.

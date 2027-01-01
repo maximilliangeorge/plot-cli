@@ -1,0 +1,13 @@
+parent f3712cc118949ff66cb8703e1028808618dd9fa976da52262fbfe58485bf90b4
+documents b368a400e9fb66d9488558e383a1f4bc3940ba71ce369db038f2da42a958a2f0
+code main 94ee1cef89c6804f60eb203aa82caa345b31ecb3
+scope setup
+takes 0bee9a4a909dcc1209dca8d71e6c85bd36e2fa0f9909fd534b056b7868d55cf7
+takes 3b6343ad349fc159196922961e16957f7fee2c0e111fdb5d72a260d6859cb7d4
+takes 93b6f3d2b0e0885ffba15d80ce3eda87157c70907b7a3041175fe3d26d4fccdf
+author claude with Maximillian
+date 2026-12-31T16:29:11Z
+
+What the setup and retrofit skills do in a project, what they ask the person, and what they never do
+
+Agreed with Maximillian on 2026-12-31, when the statements outside every corpus were sorted into corpora with scopes.

@@ -1,0 +1,14 @@
+parent ea5a27a9168dafc00a05003a3fa524a10a378585dadf80098c5e2eafe0b20517
+documents b368a400e9fb66d9488558e383a1f4bc3940ba71ce369db038f2da42a958a2f0
+code main 94ee1cef89c6804f60eb203aa82caa345b31ecb3
+digest rename
+author claude (digest)
+date 2026-12-31T17:59:36Z
+
+The tool is Plot, its command plot, its repository plot-cli and its package @plothq/cli; until 2026-12-26 it was gaggle, as older statements still call it
+
+Maximillian decided the name, the command, the folder name .plot, the repository github.com/maximilliangeorge/plot-cli and the package name @plothq/cli on 2026-12-26. The conventions use the new name, and no rule in them changed. The package is a placeholder on npm; the tool is installed by install.sh. [8ac3 2b30 fdec]
+
+Where things are. The context history lives in .git/plot/ and in each worktree's .plot/, and travels on a git branch named plot. The digests and statements from before the rename give the old names: .git/gaggle/, .gaggle/ and the gaggle branch. [b593 26a1]
+
+What is taken over. The first plot command in an older project moves its folders, which Maximillian asked to be automatic. install.sh takes over an install under the old name and removes the old command and plugin. plot pull reads a remote's gaggle branch where there is no plot branch; plot push writes plot and leaves the old branch, since deleting a branch on a remote is left to the person. That last part was the agent's choice. [2013 d2b6 b32a]

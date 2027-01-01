@@ -1,0 +1,31 @@
+parent 08eb554f3f8bb8e5fda451eddda6561e6b9d4cc36710139ffebe5bebe345b050
+supersedes 5aec8374c23ab457c9ba1a89cc7712762e5140abdf2a0e80a8db06fe3773b47b
+documents b368a400e9fb66d9488558e383a1f4bc3940ba71ce369db038f2da42a958a2f0
+code main 94ee1cef89c6804f60eb203aa82caa345b31ecb3
+digest commands
+author claude (digest)
+date 2026-12-31T16:35:04Z
+
+Commands take git's names, print text or --json, refuse with a next step, and never lose a commit or move a branch another session has moved.
+
+Where a command means the same as in git, it takes git's name. [8eef]
+
+Every command prints plain text and has --json: one document on standard output, with the warnings as a list in it; in plain text warnings go to standard error, and a command that does not load references leaves refs out. Exit code 0 is success, also for a commit whose node ended up off the branch; a refusal exits non-zero and gives a reason and a command to run instead. gaggle asks questions only at a terminal: called by an agent it takes the default, prints what it did and names the flag for the other choice. [01c0 23a5 a0f3 860a 3913 1f90]
+
+A command looks only at the head's path unless given --all or a branch name; context and log take --label and --without-label. status and commit print the project folder whose graph they use. status also gives the number of statements in the context, the code commits made since the head node, and a report where one exists. commit warns about a statement over 160 characters and never refuses it. [89f2 18dc ee57 76c4 6697 a832]
+
+gaggle init creates an empty graph with one branch, main, and the first commit is the root. In a clone whose remote has a gaggle git branch, init pulls it; it asks first at a terminal, and --empty starts fresh. [0f8a 3d63]
+
+A branch made at the head takes the worktree along, so the next commit lands on it. branch -d removes only the pointer; nodes are never deleted and stay reachable by ID. checkout refuses while working documents have uncommitted changes and never touches the code branch. The branch a worktree is on is kept in .gaggle/BRANCH beside HEAD, and checkout <node> detaches. [aa15 d6b4 9603 4e14]
+
+commit is refused when the head is not a branch's tip, so no node is left that no branch reaches; from a detached head it is allowed only when exactly one branch has that head as its tip. A commit always writes its node, then moves the branch only if it still points at the node the worktree started from. So when two agents commit on one branch, the second agent's node is kept, the branch stays with the first agent's node, and the second is told its node sits off the branch. status says when the worktree's branch has moved on past its head. [b099 6678 fd08 6adc cc4d]
+
+cherry-pick copies a node's statement, body, references and labels, never its document edits, so an open statement stays open where it is copied to. A chore is copied as a statement without its labels, with a warning, because a label such as tidy marks work done on the branch the chore was made on. [c36c 14dd]
+
+pull fast-forwards a branch that only moved on the remote, and moves a worktree's head along when it has no unsaved edits. A remote branch whose tip this graph already had but whose name is gone here counts as deleted and is not recreated by pull. push fetches first and refuses when the remote has nodes this graph lacks. [e443 9ed3 1393]
+
+GAGGLE_TTY forces terminal detection and GAGGLE_DATE fixes the date written into nodes; both exist for tests. [a0e6]
+
+gaggle grep searches statements and bodies as plain text, in any case; a\|b finds either one, and -i is accepted and changes nothing. Other regular expressions were dropped, since sessions almost never wrote any and a dot or bracket in a statement is easier to find as plain text. Maximillian agreed. [37e2]
+
+Kept outside this corpus: merge, drift, and what the commands do with corpora and digests.

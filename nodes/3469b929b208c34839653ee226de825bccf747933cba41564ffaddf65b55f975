@@ -1,0 +1,11 @@
+parent 31cd61b23bfa94a45562b4712501c8e2458d7895b2c98fa54514ce33f28e9660
+documents b07f19e0990cbf8e073f5096f6e28271d55f71118e0474e7153a16f1048cf9e9
+code feat/folds 1f183f5ca5826cd0eed7a37cecfd35f40309f884
+ref src/graph.ts 1f183f5ca5826cd0eed7a37cecfd35f40309f884
+corpus scopes
+author claude with Maximillian
+date 2026-12-31T16:34:50Z
+
+What is filed in a folded corpus is shown until its scope is written again, and a scope written again stays folded until --unfold
+
+So nothing leaves the context without somebody looking at it. My choice, not asked for: hiding each new statement at once would keep the context shorter, but the newest thing the person said would then be the first to go out of sight.

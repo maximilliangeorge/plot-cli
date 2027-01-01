@@ -1,0 +1,10 @@
+parent 2c431c545447253798e3e8ebe2262f2be96e8707225feaa6e38a1c8cf1e4bed2
+documents fa9b6be6bea4e2d252f30ab636f497007dcad171d2c4f9f7f9a360af74577eed
+code release/0.2.2 d89cfaf195da1f25ac5fc9d13c27ccc94fddb980
+corpus own-benchmark
+author Maximillian George
+date 2027-01-01T15:38:04Z
+
+In a full benchmark run release/0.2.2 followed what was said earlier about as well as 0.2.1
+
+No session in it folded a corpus or wrote a digest, so the run shows that the added guidance does no clear harm and says nothing about how well folds work. That was tried separately (73c0). The rules that were missed more often were mostly known to the sessions: they named the rule in their reply, did what the request seemed to ask, and asked.

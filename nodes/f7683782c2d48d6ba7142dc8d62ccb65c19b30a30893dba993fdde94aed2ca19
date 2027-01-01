@@ -1,0 +1,16 @@
+parent 2ee50b6d18d817c1a19ce6c7c034ae3ff7de9cd746bad9c4514bc7de3e4dfbdf
+documents b368a400e9fb66d9488558e383a1f4bc3940ba71ce369db038f2da42a958a2f0
+code main 94ee1cef89c6804f60eb203aa82caa345b31ecb3
+scope push
+takes 97b4c997cc56bb7ec486669e7b0d1d0448e3f72ebbbf8b1638b4dd6fefb302f7
+takes f68a884ee4b32d427fc91a1eb17247f1029f5ed1653ecdd8fee73fe290a66830
+takes ac92cb324e8b293fee6625dcc3d4877e81070a6a9e1efa84772deafc42ea6c55
+takes f1fd979c605a672ca5b3277fece2eafb50c69979a88a8e31e2f132947cade6a8
+takes ee1efcde647f4f666f902424677e70a17bc7d6f8e65a497c03bd8f449351b7e4
+takes 65758602da2591032dbe33e7387ff0213cdcf42a91dbdbbdb19487e712562867
+author claude with Maximillian
+date 2026-12-31T16:29:10Z
+
+When the context history is pushed and pulled, what is sent, and how other versions of Plot read it
+
+Agreed with Maximillian on 2026-12-31, when the statements outside every corpus were sorted into corpora with scopes.

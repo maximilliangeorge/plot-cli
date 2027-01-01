@@ -1,0 +1,15 @@
+parent 1157ce8fecbc380c5bde3b9583f32fbbffc5fd68aa51eafd1fb23ef49a45760b
+documents b368a400e9fb66d9488558e383a1f4bc3940ba71ce369db038f2da42a958a2f0
+code main 94ee1cef89c6804f60eb203aa82caa345b31ecb3
+scope readable-docs
+takes c48598a65394b44842d092411bc0b0acea4bb791891bb2df95ef3c3a1906ba2f
+takes d078ef35ee74d1a15b7845a9b1896b7e2d81bb806d1bf8e73a6fbd71b5127202
+takes e478e9fa6f3c858853a374c960d1910fde802242ae06fa04b9d554b33228f022
+takes 0ae49b00d022821d6e16ab55d76c73e3599d488ffb8626ef0695d490f67a15e3
+takes 48fa0059ff0b56cad69ef8fd91c8071ee4f446a4c949efd346c7b956cf7d823b
+author claude with Maximillian
+date 2026-12-31T16:29:10Z
+
+The generated copy of the documents and digests in docs/, its recipe, and what may refer to it
+
+Agreed with Maximillian on 2026-12-31, when the statements outside every corpus were sorted into corpora with scopes.

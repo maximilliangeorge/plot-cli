@@ -1,0 +1,10 @@
+parent 3db5f724caaedd64fc4ddca04969cc26f7642ca2b2354e73ea18723b7156c25b
+documents b368a400e9fb66d9488558e383a1f4bc3940ba71ce369db038f2da42a958a2f0
+code main 94ee1cef89c6804f60eb203aa82caa345b31ecb3
+scope grouping
+author claude with Maximillian
+date 2026-12-31T16:29:10Z
+
+How a context history is divided into parts and how those parts are shown, folded and kept up
+
+Agreed with Maximillian on 2026-12-31, when the statements outside every corpus were sorted into corpora with scopes.

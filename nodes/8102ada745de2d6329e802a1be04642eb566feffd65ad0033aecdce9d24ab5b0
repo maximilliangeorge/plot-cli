@@ -1,0 +1,17 @@
+parent 64ef8a27ee5e9694775731aecd689168779a548c209245715d9f2de14748441f
+documents b368a400e9fb66d9488558e383a1f4bc3940ba71ce369db038f2da42a958a2f0
+code main 94ee1cef89c6804f60eb203aa82caa345b31ecb3
+scope reading
+takes f940bcded5092b474e041552918ee1e73a0b17b7b0f18acf2453fb2bd00c5388
+takes 3ffe1a470cb2b27d081e810ccacf93e0f5288174a97d71d5975f67d75d3bb094
+takes d9a37aebb93ecf59becaf21a6c6eb1b0dfa05ea667bc99af7df2d6af5a9c8bae
+takes a58d339abaa901845f9a2380c24440c31831a2b5b844fa8dc858184189cae316
+takes 64a098d66edd5ffefcf66d4e0b3f81bcbef85e44c70f9daabc057dd9b66df1f0
+takes eb4536f87d66529313fead7d2c331d94491fbaf94ac9c1e97d67d99aaf5b75f5
+takes 3eeedeb999ce060aff4ae50577114908e858f62724f6137cca5119655c11b77c
+author claude with Maximillian
+date 2026-12-31T16:29:10Z
+
+How a session gets its context: what the context prints, in what order and in what pages, and whether sessions use what they read
+
+Agreed with Maximillian on 2026-12-31, when the statements outside every corpus were sorted into corpora with scopes.

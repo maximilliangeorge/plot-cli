@@ -1,0 +1,10 @@
+parent 32fed9cd12c102da65f88be1590c941fbbb5cd24c5f527f134e63699efd1b7c3
+documents b368a400e9fb66d9488558e383a1f4bc3940ba71ce369db038f2da42a958a2f0
+code main 94ee1cef89c6804f60eb203aa82caa345b31ecb3
+scope benchmarks
+author claude with Maximillian
+date 2026-12-31T16:29:11Z
+
+How Plot is measured and compared with other ways of remembering
+
+Agreed with Maximillian on 2026-12-31, when the statements outside every corpus were sorted into corpora with scopes.

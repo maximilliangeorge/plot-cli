@@ -1,0 +1,18 @@
+parent f7683782c2d48d6ba7142dc8d62ccb65c19b30a30893dba993fdde94aed2ca19
+documents b368a400e9fb66d9488558e383a1f4bc3940ba71ce369db038f2da42a958a2f0
+code main 94ee1cef89c6804f60eb203aa82caa345b31ecb3
+scope rename
+takes 8ac3d42bef9948d7ee75ea32e39d10bb265955cac34e62a5969b1d4b7d3b4e6c
+takes b59383f77028c1ce9521fd675b2914c8a2268ac7f4c63ca5c71bceed97ac882d
+takes 2013b80bcab38ba8d23d54c334264805bc2a9e185c4c22a6bd2cb7e5656f12e1
+takes b32a1380ea606b3ba9256cfab4ca761166750b828423df87a5fb8af791fc3d50
+takes d2b61b0f4be4b7ad6a93f97c761024946ea70f11f9690659d5babe5a74fe6825
+takes 2b3040299c0f0b3eadbb63d0a1889407a4314ae35cb3e94d8fffce4b004ae0f1
+takes 26a121fd7d449495ca5dd6ef477147e4606791fa4b777bdddc82dfbbb71f82b2
+takes fdecf2695023ecc7480e48b0c27a1588d4c002ef723ab164b802e546ae3721ae
+author claude with Maximillian
+date 2026-12-31T16:29:10Z
+
+The change of name from gaggle to Plot: new names and places, and how old projects and installs are carried over
+
+Agreed with Maximillian on 2026-12-31, when the statements outside every corpus were sorted into corpora with scopes.

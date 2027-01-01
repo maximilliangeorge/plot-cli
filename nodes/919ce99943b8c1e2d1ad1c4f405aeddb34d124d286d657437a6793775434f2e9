@@ -1,0 +1,12 @@
+parent 9d1d702f77c793c587444b4e65a6a98851ed50ecfc5f1dd66424d7a6539f7997
+documents fa9b6be6bea4e2d252f30ab636f497007dcad171d2c4f9f7f9a360af74577eed
+code feat/folds 0b2f6b9efbc284f2c5d77f8cb8a47066d2d0d5ba
+ref src/commands.ts 0b2f6b9efbc284f2c5d77f8cb8a47066d2d0d5ba
+ref src/render.ts 0b2f6b9efbc284f2c5d77f8cb8a47066d2d0d5ba
+corpus scopes
+author claude
+date 2026-12-31T19:05:24Z
+
+plot grep --folded takes the person's whole message and prints, for each corpus, the statements left out that share most words with it
+
+Made on 2026-12-31 while Maximillian was away, who had asked for time to test and improve the unfolding. Made-up projects of the size of a real context history were played, in which a task needs a statement of a folded corpus. Where nothing in the scope led to that statement, sessions did not open the corpus, and those that searched chose words of the task and left out the kind of thing they were making. Given the whole message, Plot finds it without that choice. By corpus and not in one list, since the corpora that share a request's common words otherwise filled the top.

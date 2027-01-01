@@ -1,0 +1,10 @@
+parent 7ea8df328656dd7a769dde1937cb857db2fff66ce9d6c3bd50489c2a0aeea51a
+parent 8b16c73a096008c3997ac6b66ea79379481305b8fb566e9dd062d6bde9e519aa
+documents fa9b6be6bea4e2d252f30ab636f497007dcad171d2c4f9f7f9a360af74577eed
+code release/0.2.2 d89cfaf195da1f25ac5fc9d13c27ccc94fddb980
+author Maximillian George
+date 2027-01-01T15:02:13Z
+
+release/0.2.2 brings together 0.2.1 with its tidied context history and folds: corpora that fold under their scope, and the search for what the context leaves out
+
+The design and the spec are the folds branch's, since 0.2.1 had not changed them after the split. Every statement of both sides is kept: none contradicts one on the other side. What should show in the benchmark: nothing gets worse, since its projects fold nothing unless a session digests or folds a group itself.

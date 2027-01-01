@@ -1,0 +1,11 @@
+parent ddf6e8bc49fc16105552d826443e60e8d46bb451f8e16a18a6e6d3213a8792f3
+documents b07f19e0990cbf8e073f5096f6e28271d55f71118e0474e7153a16f1048cf9e9
+code feat/folds 1f183f5ca5826cd0eed7a37cecfd35f40309f884
+ref src/commands.ts 1f183f5ca5826cd0eed7a37cecfd35f40309f884
+corpus scopes
+author claude with Maximillian
+date 2026-12-31T16:34:50Z
+
+plot grep --corpus looks only in the named corpora and those inside them, and plot corpus opens several at once
+
+Maximillian on 2026-12-31, while folds were being built: tools to grep and peek at specific scopes might be needed. The whole context history can still be searched with plot grep alone, folded or not.
