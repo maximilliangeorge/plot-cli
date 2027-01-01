@@ -61,7 +61,7 @@ function digestMark(n: C.NodeView): string {
 // A line of the context: a digest carries what it stands for, a node shown
 // from a corpus carries the corpus.
 function contextLine(n: C.NodeView): string {
-  const tag = n.digestOf !== undefined ? `[${digestMark(n)}] ` : n.scopeOf !== undefined ? `[scope of ${n.scopeOf}] ` : n.corpora?.length ? `[${n.corpora.join(", ")}] ` : "";
+  const tag = n.digestOf !== undefined ? `[${digestMark(n)}] ` : n.scopeOf !== undefined ? `[scope of ${n.scopeOf}${n.fold ? ", folded" : ""}] ` : n.corpora?.length ? `[${n.corpora.join(", ")}] ` : "";
   return `${n.id} ${tag}${n.statement}${marks(n, false)}`;
 }
 
@@ -98,7 +98,7 @@ function fullNode(n: C.NodeView): string {
   if (n.from) lines.push(`from ${n.from}`);
   for (const c of n.corpora ?? []) lines.push(`corpus ${c}`);
   if (n.digestOf !== undefined) lines.push(digestMark(n));
-  if (n.scopeOf !== undefined) lines.push(`scope of ${n.scopeOf}`);
+  if (n.scopeOf !== undefined) lines.push(`scope of ${n.scopeOf}${n.fold ? ", folded" : ""}`);
   if (n.takes?.length) lines.push(`takes ${n.takes.join(" ")}`);
   if (n.confirms) lines.push(`confirms ${n.confirms}`);
   if (n.code) lines.push(`code ${n.code.branch ?? "(no branch)"} ${short(n.code.commit)}`);
@@ -119,11 +119,37 @@ function scopeBlock(scopes: C.CorpusScope[]): string {
   const under = (name: string | null, depth: number, above: string[]): string[] =>
     scopes
       .filter((c) => !above.includes(c.name) && (name === null ? !c.inside.some((x) => known.has(x)) : c.inside.includes(name)))
-      .flatMap((c) => [`${"  ".repeat(depth)}${c.name} (${c.nodes}): ${scopeText(c) || "no scope yet"}`, ...under(c.name, depth + 1, [...above, c.name])]);
-  return ["What each corpus holds. File a new statement in the one it fits best, the innermost one (--corpus <name>):", ...under(null, 1, [])].join("\n");
+      .flatMap((c) => [`${"  ".repeat(depth)}${c.name} (${c.nodes}${c.folded ? ", folded" : ""}): ${scopeText(c) || "no scope yet"}`, ...under(c.name, depth + 1, [...above, c.name])]);
+  return [
+    "What each corpus holds. File a new statement in the one it fits best, the innermost one (--corpus <name>):",
+    ...under(null, 1, []),
+    ...(scopes.some((c) => c.folded) ? ["The statements of a folded corpus are left out below. To read them: plot corpus <name>…. To find the ones your task touches: plot grep --folded \"<what you were asked, word for word>\""] : []),
+  ].join("\n");
 }
 
-type Filed = { name: string; nodes: number; scopes: { statement: string }[]; ask: "write" | "split" | "renew" | null; statements: { id: string; statement: string }[]; others: string[] };
+type Filed = { name: string; nodes: number; folded?: boolean; scopes: { statement: string }[]; ask: "write" | "split" | "renew" | null; statements: { id: string; statement: string }[]; others: string[] };
+
+// Of each corpus, plot grep --folded prints this many of the statements that a request touches.
+const TOUCHED_SHOWN = 3;
+
+// By corpus, the one with the closest statement first. Printed in one list, a long request filled it with the
+// corpora that share its common words, and the one statement of another corpus came last or was cut off.
+function foldedLines(nodes: C.NodeView[]): string {
+  const groups = new Map<string, C.NodeView[]>();
+  for (const n of nodes) {
+    const name = n.corpora?.filter(Boolean).join(", ") ?? "";
+    groups.set(name, [...(groups.get(name) ?? []), n]);
+  }
+  return (
+    [...groups]
+      .flatMap(([name, ns]) => [
+        `${name || "in no corpus"}:`,
+        ...ns.slice(0, TOUCHED_SHOWN).map((n) => `  ${n.id} ${n.statement}${marks(n, false)}`),
+        ...(ns.length > TOUCHED_SHOWN ? [`  and ${ns.length - TOUCHED_SHOWN} more${name ? `: plot corpus ${name.replaceAll(", ", " ")}` : ""}`] : []),
+      ])
+      .join("\n") || "Nothing the context leaves out shares a word with it."
+  );
+}
 
 function filedLines(f: Filed): string[] {
   const write = `plot commit --scope-of ${f.name} -m "<what kinds of statements belong in it>"`;
@@ -147,6 +173,7 @@ function filedLines(f: Filed): string[] {
         `  Filed there since the scope was written:`,
         ...list,
         `  If the scope does not name the kind of any of these, write it again now, covering them all: ${write}`,
+        ...(f.folded ? ["  The corpus is folded, and these are shown until its scope is written again. Leave that while one of them is a rule that every session has to see."] : []),
       ];
     default:
       return [`Filed in ${f.name}.`];
@@ -268,7 +295,7 @@ export function renderText(r: Result): string {
         const growth = c.sinceTidy === null ? ", not tidied yet" : c.sinceTidy ? `, ${c.sinceTidy} since the last tidy pass` : "";
         const unscoped = c.unscoped.length ? `; ${plural(c.unscoped.length, "corpus", "corpora")} without a scope (${c.unscoped.join(", ")})` : "";
         const stale = c.stale.length ? `, ${c.stale.length} stale (${c.stale.join(", ")})` : "";
-        lines.push(`Corpora: ${plural(c.digests, "digest")}${stale}; ${plural(c.naked, "naked node")}${growth}${unscoped}`);
+        lines.push(`Corpora: ${plural(c.digests, "digest")}${stale}${c.folded ? `, ${c.folded.length} folded under a scope (${c.folded.join(", ")})` : ""}; ${plural(c.naked, "naked node")}${growth}${unscoped}`);
       }
       const labels = Object.entries(r.labels);
       if (labels.length) lines.push(`Labels: ${labels.map(([l, n]) => `${l} ${n}`).join(", ")}`);
@@ -365,12 +392,14 @@ export function renderText(r: Result): string {
       const digests = (ds: { id: string; stale: boolean }[]) =>
         ds.length ? `digest ${ds.map((d) => `${d.id}${d.stale ? " (stale)" : ""}`).join(", ")}` : "no digest";
       const lines = r.corpora.flatMap((c) => [
-        `${c.name}  ${plural(c.nodes, "node")}  ${digests(c.digests)}${c.under.length ? `  under ${c.under.join(", ")}` : ""}`,
+        `${c.name}  ${plural(c.nodes, "node")}  ${c.folded ? "folded under its scope" : digests(c.digests)}${c.under.length ? `  under ${c.under.join(", ")}` : ""}`,
         ...c.scopes.map((s) => `  scope ${s.id}: ${s.statement}`),
       ]);
       lines.push(`(the top)  ${plural(r.top.naked, "naked node")}  ${digests(r.top.digests)}`);
       return lines.join("\n");
     }
+    case "corpora":
+      return r.corpora.map((c) => `${c.name}:\n${indent(renderText(c))}`).join("\n\n");
     case "corpus":
       return [
         ...(r.renamedFrom ? [`${r.renamedFrom} is now ${r.name}`] : []),
@@ -380,6 +409,7 @@ export function renderText(r: Result): string {
         ...r.nodes.map((n) => (n.digestOf !== undefined ? contextLine(n) : `${n.id} ${n.statement}${marks(n, false)}`)),
       ].join("\n");
     case "grep":
+      if (r.folded) return foldedLines(r.nodes);
       return r.nodes
         .map((n) => [`${n.id} ${n.statement}${marks(n)}`, ...n.matchingLines.map((l) => `    ${l.trim()}`)].join("\n"))
         .join("\n");

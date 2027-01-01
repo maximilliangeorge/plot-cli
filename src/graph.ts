@@ -35,6 +35,8 @@ export type NodeData = {
   // Set on a scope: the corpus whose statements it describes. The corpora a
   // scope names are the ones its corpus sits inside; it is in none itself.
   scope?: string;
+  // On a scope: the context shows it in place of the statements filed so far.
+  fold?: boolean;
   // On a digest or a scope: the nodes it places in its corpus.
   takes: string[];
   // On a chore: the digest it confirms as still covering its corpus.
@@ -79,7 +81,9 @@ export type Corpora = {
   inside: Map<string, string[]>;
   // Corpus → node → the node at whose commit it joined.
   joins: Map<string, Map<string, string>>;
-  // Nodes the context leaves out, because digests stand for them.
+  // Corpus → the statements it folds under its scope alone.
+  folded: Map<string, string[]>;
+  // Nodes the context leaves out, because digests or folded scopes stand for them.
   hidden: Set<string>;
 };
 
@@ -110,6 +114,7 @@ export function serializeNode(n: NodeData): string {
   for (const c of n.corpora) h.push(`corpus ${c}`);
   if (n.digest !== undefined) h.push(n.digest === TOP ? "digest" : `digest ${n.digest}`);
   if (n.scope !== undefined) h.push(`scope ${n.scope}`);
+  if (n.fold) h.push("fold");
   for (const t of n.takes) h.push(`takes ${t}`);
   if (n.confirms) h.push(`confirms ${n.confirms}`);
   for (const l of n.labels) h.push(`label ${l}`);
@@ -199,6 +204,9 @@ export function parseNode(id: string, text: string): Node {
         break;
       case "scope":
         n.scope = val;
+        break;
+      case "fold":
+        n.fold = true;
         break;
       case "takes":
         n.takes.push(val);
@@ -544,18 +552,29 @@ export class Graph {
     };
     for (const d of digests) d.stale = deep(d, new Set());
 
+    const scopes = new Map<string, Node[]>();
+    for (const n of nodes) if (n.scope !== undefined && live(n)) scopes.set(now(n.scope), [...(scopes.get(now(n.scope)) ?? []), n]);
+    // A corpus folds under its scope alone when the scope says so and no digest
+    // stands for it. What is filed after that scope is shown until the scope is
+    // written again, so nothing leaves the context without somebody looking.
+    const folds = new Map<string, Set<string>[]>();
+    for (const [c, ss] of scopes) {
+      if (ss.every((s) => s.fold) && !digests.some((d) => d.of === c)) folds.set(c, ss.map((s) => ancestors(s.id)));
+    }
     const hidden = new Set<string>();
     for (const [id, cs] of of) {
       const covered = cs.every((c) => {
         if (unfold.includes(c)) return false;
+        const at = joins.get(c)!.get(id)!;
+        // The digest of a corpus inside stays: a scope says nothing of what it comes to.
+        if (folds.has(c)) return byId.get(id)?.digest === undefined && folds.get(c)!.every((s) => s.has(at));
         const ds = digests.filter((d) => d.of === c);
-        return ds.length > 0 && ds.every((d) => covers.get(d.node.id)!.has(joins.get(c)!.get(id)!));
+        return ds.length > 0 && ds.every((d) => covers.get(d.node.id)!.has(at));
       });
       if (covered) hidden.add(id);
     }
-    const scopes = new Map<string, Node[]>();
-    for (const n of nodes) if (n.scope !== undefined && live(n)) scopes.set(now(n.scope), [...(scopes.get(now(n.scope)) ?? []), n]);
-    return { names: [...joins.keys()].filter((c) => c !== TOP).sort(), renamed, of, members, digests, scopes, inside: new Map([...places].map(([c, at]) => [c, [...at].filter((x) => x !== c)])), joins, hidden };
+    const folded = new Map([...folds.keys()].filter((c) => !unfold.includes(c)).map((c) => [c, members.get(c)!.filter((n) => hidden.has(n.id)).map((n) => n.id)]));
+    return { names: [...joins.keys()].filter((c) => c !== TOP).sort(), renamed, of, members, digests, scopes, inside: new Map([...places].map(([c, at]) => [c, [...at].filter((x) => x !== c)])), joins, folded, hidden };
   }
 
   // Two current digests of one corpus living in the same place.
