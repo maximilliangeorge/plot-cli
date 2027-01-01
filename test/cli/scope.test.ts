@@ -171,3 +171,14 @@ test("a digest of the outer corpus goes on holding its own statements when a par
   expect(shown).toContain("Refunds go through support");
   expect(shown).not.toContain("Plans renew each month");
 });
+
+test("writing the scope of a grown corpus again does not put off the split", () => {
+  const { p } = withBilling();
+  const file = (i: number) => p.ok(["commit", "-m", `Price number ${i} is fixed`, "--corpus", "billing"], text);
+  let out = "";
+  for (let i = 1; i <= 19; i++) {
+    out = file(i);
+    if (out.includes("Its scope says")) p.commit(`How customers are charged, as of price ${i}`, "--scope-of", "billing");
+  }
+  expect(out).toContain("Split it now");
+});
