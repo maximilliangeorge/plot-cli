@@ -340,3 +340,22 @@ test("the session-start notice asks for a list too long for one printout in page
   expect(out).not.toContain("--page 3");
   expect(out.indexOf("--page 2")).toBeLessThan(out.indexOf("Rules for every task"));
 });
+
+test("the session-start notice says how to read a folded corpus, only where there is one", () => {
+  const p = plotProject();
+  p.commit("Tours are at noon", "--corpus", "visits");
+  p.commit("When people visit", "--scope-of", "visits");
+  expect(sessionStart(p.dir)).not.toContain("marked folded");
+  p.commit("When people visit", "--scope-of", "visits", "--fold");
+  expect(sessionStart(p.dir)).toContain("A corpus marked folded shows only its scope");
+  expect(sessionStart(p.dir)).toContain('plot grep --folded "<their message>"');
+});
+
+test("the session-start notice says how to search what a digest stands for, only where there is one", () => {
+  const p = plotProject();
+  p.commit("Tours are at noon", "--corpus", "visits");
+  expect(sessionStart(p.dir)).not.toContain("grep --folded");
+  p.commit("Visits are by day", "--digest-of", "visits");
+  expect(sessionStart(p.dir)).toContain('plot grep --folded "<their message>"');
+  expect(sessionStart(p.dir)).not.toContain("marked folded");
+});

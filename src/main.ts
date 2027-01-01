@@ -36,10 +36,11 @@ const COMMANDS: Record<string, { options: Options; usage: string }> = {
       digest: { type: "boolean" },
       take: { type: "string", multiple: true },
       confirm: { type: "string" },
+      fold: { type: "boolean" },
       unfold: { type: "boolean" },
       twig: { type: "boolean" },
     },
-    usage: `plot commit -m "<statement>" [--body <text>] [--ref <file or URL>]… [--supersedes <node>]… [--unfold] [--chore] [--label <label>] [--twig] [--author <author>] [--corpus <name>]… [--digest-of <corpus> [--take <node>]… | --scope-of <corpus> [--corpus <outer>] [--take <node>]… | --digest | --confirm <digest>]`,
+    usage: `plot commit -m "<statement>" [--body <text>] [--ref <file or URL>]… [--supersedes <node>]… [--unfold] [--chore] [--label <label>] [--twig] [--author <author>] [--corpus <name>]… [--digest-of <corpus> [--take <node>]… | --scope-of <corpus> [--corpus <outer>] [--take <node>]… [--fold | --unfold] | --digest | --confirm <digest>]`,
   },
   "cherry-pick": { options: {}, usage: "plot cherry-pick <node>" },
   branch: {
@@ -73,9 +74,9 @@ const COMMANDS: Record<string, { options: Options; usage: string }> = {
     usage: "plot log [branch or node] [--all] [--label <l>]… [--without-label <l>]… [--author <a>] [--since <node>] [--after <date>] [--before <date>] [--no-chores]",
   },
   show: { options: {}, usage: "plot show <node>…" },
-  corpus: { options: {}, usage: "plot corpus [name]" },
+  corpus: { options: {}, usage: "plot corpus [name]…" },
   // Case never matters; -i is taken because agents type it out of habit, and a refusal they do not see reads as "nothing found".
-  grep: { options: { ...SCOPE, "ignore-case": { type: "boolean", short: "i" } }, usage: "plot grep <text>[\\|<text>]… [branch or node] [--all]" },
+  grep: { options: { ...SCOPE, corpus: { type: "string", multiple: true }, folded: { type: "boolean" }, "ignore-case": { type: "boolean", short: "i" } }, usage: "plot grep <text>[\\|<text>]… [branch or node] [--corpus <name>]… [--all] | --folded \"<a request, word for word>\"" },
   diff: { options: { doc: { type: "string" } }, usage: "plot diff <a> [b] | --doc <document> <node> [node]" },
   refs: { options: SCOPE, usage: "plot refs <file> [branch or node] [--all]" },
   drift: { options: SCOPE, usage: "plot drift [branch or node] [--all]" },
@@ -174,7 +175,7 @@ async function run(argv: string[], env: NodeJS.ProcessEnv): Promise<Result | "he
     case "show":
       return C.show(app, pos);
     case "corpus":
-      return C.corpus(app, pos[0]);
+      return C.corpus(app, pos);
     case "grep":
       return C.grep(app, pos[0], pos[1], o);
     case "diff":

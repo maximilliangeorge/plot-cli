@@ -41,6 +41,8 @@ export type NodeView = {
   digestOf?: string | null;
   // On a scope: the corpus it describes.
   scopeOf?: string;
+  // On a scope: whether it folds its corpus.
+  fold?: boolean;
   takes?: string[];
   confirms?: string;
   // On a current digest, where the command worked it out.
@@ -153,12 +155,13 @@ function view(app: App, n: Node, o: ViewOpts = {}): NodeView {
     if (d) v.digest = digestView(g, d);
   }
   if (n.scope !== undefined) v.scopeOf = now(n.scope);
+  if (n.fold) v.fold = true;
   if (n.takes.length) v.takes = n.takes.map((t) => g.short(t));
   if (n.confirms) v.confirms = g.short(n.confirms);
   return v;
 }
 
-export type CorpusScope = { name: string; inside: string[]; nodes: number; scopes: { id: string; statement: string }[] };
+export type CorpusScope = { name: string; inside: string[]; nodes: number; folded?: boolean; scopes: { id: string; statement: string }[] };
 
 // The corpora that hold a statement or have a scope or a digest, each with what belongs in it.
 function corpusScopes(app: App, corp: Corpora): CorpusScope[] {
@@ -167,6 +170,7 @@ function corpusScopes(app: App, corp: Corpora): CorpusScope[] {
       name,
       inside: corp.inside.get(name) ?? [],
       nodes: corp.members.get(name)!.length,
+      folded: corp.folded.has(name) || undefined,
       scopes: (corp.scopes.get(name) ?? []).map((n) => ({ id: app.graph.short(n.id), statement: n.statement })),
     }))
     .filter((c) => c.nodes || c.scopes.length || corp.digests.some((d) => d.of === c.name));
@@ -432,6 +436,7 @@ export function status(app: App) {
         ? {
             digests: corp.digests.length,
             stale: corp.digests.filter((d) => d.stale).map((d) => place(d.of)),
+            folded: corp.folded.size ? [...corp.folded.keys()].sort() : undefined,
             unscoped: corpusScopes(app, corp).filter((c) => !c.scopes.length).map((c) => c.name),
             naked: naked.length,
             // Naked nodes made since the last tidy pass; null before the first.
@@ -467,6 +472,7 @@ type NewNode = {
   corpora?: string[];
   digest?: string;
   scope?: string;
+  fold?: boolean;
   takes?: string[];
   confirms?: string;
 };
@@ -519,6 +525,7 @@ function makeNode(app: App, n: NewNode, documents: DocList | "head", parents2: s
     corpora: n.corpora ?? [],
     digest: n.digest,
     scope: n.scope,
+    fold: n.fold,
     takes: n.takes ?? [],
     confirms: n.confirms,
   });
@@ -591,6 +598,7 @@ export type CommitOpts = {
   digest?: boolean;
   take?: string[];
   confirm?: string;
+  fold?: boolean;
   unfold?: boolean;
   twig?: boolean;
 };
@@ -608,6 +616,8 @@ function corpusLines(app: App, o: CommitOpts, supersedes: string[], parents: str
   if (o.digest && o["digest-of"]) refuse("--digest is the digest of the top; --digest-of names a corpus", "use one of the two");
   const digest = o.digest ? TOP : o["digest-of"] !== undefined ? corpusName(o["digest-of"]) : undefined;
   let scope = o["scope-of"] !== undefined ? corpusName(o["scope-of"]) : undefined;
+  let fold: boolean | undefined;
+  if (o.fold && scope === undefined) refuse("--fold goes with the scope of a corpus, which is then shown in place of its statements", "plot commit --scope-of <corpus> --fold");
   if (scope !== undefined) {
     if (digest !== undefined) refuse("a scope is no digest: a corpus can have both, each in a commit of its own", `plot commit --scope-of ${scope} -m "<what belongs in it>"`);
     if (o.chore) refuse("a scope is no chore: later sessions read it", "leave out --chore");
@@ -631,15 +641,29 @@ function corpusLines(app: App, o: CommitOpts, supersedes: string[], parents: str
   for (const t of takes) if (!seen.has(t)) refuse(`${g.short(t)} is not on this path, so ${scope === undefined ? "a digest" : "a scope"} here cannot take it`, "plot log");
   for (const t of takes) if (g.node(t).scope !== undefined) refuse(`${g.short(t)} is a scope, which is in no corpus`, "plot corpus");
   if (scope !== undefined) {
-    for (const s of supersedes) if (g.node(s).scope === undefined) refuse(`${g.short(s)} is no scope, so a scope cannot replace it`, "supersede it with a plain statement");
+    for (const s of supersedes) {
+      if (g.node(s).scope !== undefined) continue;
+      if (g.node(s).digest === undefined || g.node(s).digest === TOP) refuse(`${g.short(s)} is no scope, so a scope cannot replace it`, "supersede it with a plain statement");
+      if (!o.fold) refuse(`${g.short(s)} is a digest, and only a scope that folds its corpus can take its place`, "add --fold");
+    }
     // A corpus has one scope, so a new one replaces what is there without being told.
     const it = { id: "(new)", parents, supersedes, corpora: [], takes: [], scope } as unknown as Node;
     const named = g.renames([...nodes, it]).get(scope) ?? scope;
-    for (const n of before.scopes.get(named) ?? []) if (!supersedes.includes(n.id)) supersedes.push(n.id);
+    const old = before.scopes.get(named) ?? [];
+    for (const s of supersedes) {
+      const d = before.digests.find((x) => x.node.id === s);
+      if (d && d.of !== named) refuse(`${g.short(s)} is the digest of ${d.of}, not of ${named}`, "plot corpus");
+    }
+    // A corpus stays folded when its scope is written again, until --unfold.
+    const digest = before.digests.find((d) => d.of === named && !supersedes.includes(d.node.id));
+    if (o.fold && digest) refuse(`${named} is folded under its digest ${g.short(digest.node.id)}`, `add --supersedes ${g.short(digest.node.id)} to fold it under its scope instead`);
+    fold = o.fold || (!o.unfold && old.length > 0 && old.every((n) => n.fold)) || undefined;
+    for (const n of old) if (!supersedes.includes(n.id)) supersedes.push(n.id);
     for (const [of, ns] of before.scopes) if (of !== named && ns.some((n) => supersedes.includes(n.id))) warnings.push(`${of} is now ${named}`);
     // It stays inside the corpus it was in, unless it is put elsewhere on purpose.
     if (!corpora.length) {
-      const at = supersedes.flatMap((s) => g.node(s).corpora).map((c) => before.renamed.get(c) ?? c);
+      const lived = before.digests.filter((d) => supersedes.includes(d.node.id)).flatMap((d) => d.places);
+      const at = [...supersedes.flatMap((s) => g.node(s).corpora), ...lived].filter((c) => c !== TOP).map((c) => before.renamed.get(c) ?? c);
       corpora = [...new Set(at)].filter((c) => c !== named);
     }
     // Kept under the current name: an old one would rename the corpus back.
@@ -665,7 +689,7 @@ function corpusLines(app: App, o: CommitOpts, supersedes: string[], parents: str
     if (places.size === 1) corpora = [...places][0]!.split("\n").filter(Boolean);
   }
 
-  const fake = { id: "(new)", parents, supersedes, chore: !!o.chore || !!confirms, corpora, digest, scope, takes, confirms } as Node;
+  const fake = { id: "(new)", parents, supersedes, chore: !!o.chore || !!confirms, corpora, digest, scope, fold, takes, confirms } as Node;
   const after = g.corpora([...nodes, fake]);
   const name = (n: Node) => (n === fake ? "this one" : g.short(n.id));
   const loop = g.corpusLoop(after);
@@ -694,7 +718,7 @@ function corpusLines(app: App, o: CommitOpts, supersedes: string[], parents: str
       if (old && theirs !== mine) warnings.push(`${g.short(s)} lived in ${theirs}; this digest is in ${mine}`);
     }
   }
-  return { corpora, digest, scope, takes, confirms };
+  return { corpora, digest, scope, fold, takes, confirms };
 }
 
 // A statement longer than this draws a notice: it probably holds several facts.
@@ -802,6 +826,12 @@ function filedIn(app: App, node: Node) {
 }
 
 export function commit(app: App, o: CommitOpts) {
+  // Folding a corpus, or bringing it back, says nothing new about what belongs in it, so its scope is kept as it was worded.
+  if (o.message === undefined && o["scope-of"] !== undefined && (o.fold || o.unfold)) {
+    const corp = app.graph.corpora(app.graph.path(app.wt.head()));
+    const at = corp.scopes.get(corp.renamed.get(o["scope-of"]) ?? o["scope-of"]);
+    if (at?.length === 1) o = { ...o, message: at[0]!.statement, body: o.body ?? at[0]!.body };
+  }
   const statement = checkStatement(o.message);
   const warnings: string[] = [];
   if (o["scope-of"] !== undefined) {
@@ -829,7 +859,8 @@ export function commit(app: App, o: CommitOpts) {
   // its premises hold. A chore, a new digest and a merge node supersede a
   // digest for reasons of their own.
   const plain = !merge && !o.chore && !o.digest && o["digest-of"] === undefined && o["scope-of"] === undefined && o.confirm === undefined;
-  if (o.unfold && !plain) refuse("--unfold goes with a plain statement that supersedes a digest", "leave out --unfold");
+  if (o.fold && o.unfold) refuse("--fold and --unfold say opposite things", "use one of the two");
+  if (o.unfold && !plain && o["scope-of"] === undefined) refuse("--unfold goes with a plain statement that supersedes a digest", "leave out --unfold");
   if (plain && supersedes.length) {
     const g = app.graph;
     const path = g.path(app.wt.head()!);
@@ -849,7 +880,7 @@ export function commit(app: App, o: CommitOpts) {
         );
       }
     }
-  } else if (o.unfold) {
+  } else if (o.unfold && plain) {
     refuse("--unfold goes with a plain statement that supersedes a digest", "leave out --unfold");
   }
   if (merge) {
@@ -1164,11 +1195,12 @@ export function context(
   const { nodes, label } = app.scope(target, o.all);
   const known = app.graph.corpora(nodes);
   for (const u of o.unfold ?? []) if (!known.names.includes(known.renamed.get(u) ?? u)) refuse(`no corpus named ${u} on ${label}`, "plot corpus");
-  const corp = app.graph.corpora(nodes, o.unfold);
+  const byLabels = !!(o.label?.length || o["without-label"]?.length);
+  // A label is asked for by itself and without the scopes, so what a scope folds is shown.
+  const corp = app.graph.corpora(nodes, [...(o.unfold ?? []), ...(byLabels ? known.folded.keys() : [])]);
   // A corpus shows as its digest's one line; the body is one `show` away.
   const ctx = byLabel(app.graph.context(nodes), o).filter((n) => !corp.hidden.has(n.id) && n.scope === undefined);
   // The scopes stand together, before the statements: they are the list of what is filed where.
-  const byLabels = !!(o.label?.length || o["without-label"]?.length);
   const scopes = corp.scopes.size && !byLabels ? corpusScopes(app, corp) : [];
   let expandFrom = 0;
   if (o.expand) {
@@ -1232,32 +1264,44 @@ export function show(app: App, targets: string[]) {
   };
 }
 
-// Every corpus on the head's path, or the statements of one.
-export function corpus(app: App, name: string | undefined) {
+// Every corpus on the head's path, or the statements of the ones that are named.
+export function corpus(app: App, names: string[]) {
+  if (names.length > 1) return { type: "corpora" as const, corpora: names.map((n) => oneCorpus(app, n)) };
+  return names.length ? oneCorpus(app, names[0]!) : corpusList(app);
+}
+
+function digestsIn(app: App, corp: Corpora, c: string) {
+  return corp.digests
+    .filter((d) => d.of === c)
+    .map((d) => ({ id: app.graph.short(d.node.id), statement: d.node.statement, stale: d.stale, in: d.places.map(place) }));
+}
+
+function corpusList(app: App) {
   const g = app.graph;
   const { nodes, label } = app.scope(undefined, false);
   const corp = g.corpora(nodes);
-  const digestsOf = (c: string) =>
-    corp.digests
-      .filter((d) => d.of === c)
-      .map((d) => ({ id: g.short(d.node.id), statement: d.node.statement, stale: d.stale, in: d.places.map(place) }));
-  if (name === undefined) {
-    return {
-      type: "corpus-list" as const,
-      scope: label,
-      // A corpus whose digest was undone and whose nodes went elsewhere is gone.
-      corpora: corp.names.filter((c) => corp.members.get(c)!.length || digestsOf(c).length || corp.scopes.has(c)).map((c) => ({
-        name: c,
-        scopes: (corp.scopes.get(c) ?? []).map((n) => ({ id: g.short(n.id), statement: n.statement })),
-        nodes: corp.members.get(c)!.length,
-        digests: digestsOf(c),
-        under: [...new Set([...corp.digests.filter((d) => d.of === c).flatMap((d) => d.places), ...(corp.inside.get(c) ?? [])])]
-          .filter((x, _, all) => x !== TOP || all.length === 1)
-          .map(place),
-      })),
-      top: { naked: corp.members.get(TOP)!.filter((n) => n.digest === undefined).length, digests: digestsOf(TOP) },
-    };
-  }
+  const digestsOf = (c: string) => digestsIn(app, corp, c);
+  return {
+    type: "corpus-list" as const,
+    scope: label,
+    // A corpus whose digest was undone and whose nodes went elsewhere is gone.
+    corpora: corp.names.filter((c) => corp.members.get(c)!.length || digestsOf(c).length || corp.scopes.has(c)).map((c) => ({
+      name: c,
+      scopes: (corp.scopes.get(c) ?? []).map((n) => ({ id: g.short(n.id), statement: n.statement })),
+      nodes: corp.members.get(c)!.length,
+      folded: corp.folded.has(c) || undefined,
+      digests: digestsOf(c),
+      under: [...new Set([...corp.digests.filter((d) => d.of === c).flatMap((d) => d.places), ...(corp.inside.get(c) ?? [])])]
+        .filter((x, _, all) => x !== TOP || all.length === 1)
+        .map(place),
+    })),
+    top: { naked: corp.members.get(TOP)!.filter((n) => n.digest === undefined).length, digests: digestsOf(TOP) },
+  };
+}
+
+function oneCorpus(app: App, name: string) {
+  const { nodes, label } = app.scope(undefined, false);
+  const corp = app.graph.corpora(nodes);
   const asked = name;
   name = corp.renamed.get(name) ?? name;
   if (!corp.names.includes(name)) refuse(`no corpus named ${name} on ${label}`, "plot corpus");
@@ -1273,7 +1317,25 @@ export function corpus(app: App, name: string | undefined) {
   };
 }
 
-export function grep(app: App, text: string | undefined, target: string | undefined, o: ScopeOpts) {
+// Words of a request that say nothing about its subject.
+const ASKING = new Set("can could would should will may must please want need make made get give let write add change new use used say tell show see also all any each every some one two our your you her his their there here how what where why well only just out".split(" "));
+
+// The statements that share words with a text, such as what the person asked for: the one that shares most first, where a word
+// that few statements have counts for more. A session that picks the words itself leaves out the one that matters, such as
+// what kind of thing it is making.
+function bearing(among: Node[], text: string): Node[] {
+  const split = (s: string) => [...new Set(s.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w.length > 2 && !COMMON.has(w) && !ASKING.has(w)).map((w) => (w.length > 3 ? w.replace(/s$/, "") : w)))];
+  const same = (a: string, b: string) => a === b || (Math.min(a.length, b.length) > 3 && (a.startsWith(b) || b.startsWith(a)));
+  const words = among.map((n) => split(n.statement));
+  const weights = split(text).map((w) => ({ w, weight: Math.log(1 + among.length / words.filter((ws) => ws.some((x) => same(x, w))).length) }));
+  return among
+    .map((n, i) => ({ n, score: weights.reduce((sum, { w, weight }) => (words[i]!.some((x) => same(x, w)) ? sum + weight : sum), 0) }))
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .map((x) => x.n);
+}
+
+export function grep(app: App, text: string | undefined, target: string | undefined, o: ScopeOpts & { corpus?: string[]; folded?: boolean }) {
   if (!text) refuse("give the text to search for", "plot grep <text>");
   const { nodes, label } = app.scope(target, o.all);
   const sup = app.graph.supersededBy(nodes);
@@ -1281,13 +1343,26 @@ export function grep(app: App, text: string | undefined, target: string | undefi
   const needles = text.toLowerCase().split("\\|").filter(Boolean);
   if (!needles.length) refuse("give the text to search for", "plot grep <text>");
   const matches = (s: string) => needles.some((x) => s.toLowerCase().includes(x));
-  const hits = nodes.filter((n) => matches(n.statement) || matches(n.body));
+  const corp = app.graph.corpora(nodes);
+  // The corpora that were asked for, and those inside them.
+  const asked = (o.corpus ?? []).map((c) => corp.renamed.get(c) ?? c);
+  for (const c of asked) if (!corp.names.includes(c)) refuse(`no corpus named ${c} on ${label}`, "plot corpus");
+  const within = new Set(asked);
+  for (let size = -1; size !== within.size; ) {
+    size = within.size;
+    for (const [c, at] of corp.inside) if (at.some((x) => within.has(x))) within.add(c);
+  }
+  const inside = (n: Node) => !within.size || !!corp.of.get(n.id)?.some((c) => within.has(c));
+  const hits = o.folded
+    ? bearing(app.graph.context(nodes).filter((n) => corp.hidden.has(n.id)), text).filter(inside)
+    : nodes.filter((n) => (matches(n.statement) || matches(n.body)) && inside(n));
   return {
     type: "grep" as const,
     scope: label,
     text,
+    folded: o.folded || undefined,
     nodes: hits.map((n) => {
-      const v = view(app, n, { refs: false, supersededBy: sup });
+      const v = view(app, n, { refs: false, supersededBy: sup, corp: o.folded ? corp : undefined });
       return { ...v, matchingLines: n.body.split("\n").filter(matches) };
     }),
   };
